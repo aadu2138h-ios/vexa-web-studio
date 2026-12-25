@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Reviews — Vexa Studio</title>
+  <meta name="description" content="Read verified client reviews and ratings for websites designed and launched by Vexa Studio, or share your own review.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M7 9L16 24L25 9' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M12.5 9L16 15L19.5 9' stroke='%23818CF8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Vexa Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5L12 19.5L20 5.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.2 5.5L12 10.6L14.8 5.5" stroke="#818CF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Vexa</span>
+        <span class="brand-tag">Studio</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#samples" class="nav-link">Samples</a></li>
+          <li><a href="order.html" class="nav-link">Order</a></li>
+          <li><a href="reviews.html" class="nav-link active">Reviews</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="admin.html" class="nav-link">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="order.html" class="btn btn-primary btn-sm btn-desktop-cta">Start a Project</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#samples" class="nav-link">Samples</a>
+        <a href="order.html" class="nav-link">Order</a>
+        <a href="reviews.html" class="nav-link active">Reviews</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+      </div>
+      <a href="order.html" class="btn btn-primary btn-block">Start a Project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">Verified Client Feedback</div>
+        <h1>Client Reviews &amp; Ratings</h1>
+        <p>See what founders, clinic directors, and retail owners say about launching their custom websites with Vexa.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Rating Overview Card -->
+        <div class="reviews-overview">
+          <div class="rating-big">
+            <div id="avgScoreValue" class="rating-score">4.8</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);font-weight:600;margin:4px 0 8px;">out of 5</div>
+            <div id="avgStarsDisplay" style="display:flex;justify-content:center;margin-bottom:8px;"></div>
+            <div id="totalReviewsCount" style="font-size:0.88rem;color:var(--text-secondary);font-weight:600;">Loading reviews...</div>
+          </div>
+
+          <div id="ratingBars" class="rating-bars" aria-label="Rating distribution"></div>
+        </div>
+
+        <!-- Star Filter Pills -->
+        <div class="samples-toolbar">
+          <div id="ratingFilterTabs" class="filter-tabs" role="tablist" aria-label="Filter reviews by star rating">
+            <button type="button" class="filter-tab active" data-star="all">All Ratings</button>
+            <button type="button" class="filter-tab" data-star="5">5 Stars</button>
+            <button type="button" class="filter-tab" data-star="4">4 Stars</button>
+            <button type="button" class="filter-tab" data-star="3">3 Stars</button>
+            <button type="button" class="filter-tab" data-star="2">2 Stars</button>
+            <button type="button" class="filter-tab" data-star="1">1 Star</button>
+          </div>
+          <div id="reviewsShownLabel" style="font-size:0.88rem;color:var(--text-muted);font-weight:600;"></div>
+        </div>
+
+        <div class="reviews-main-layout">
+          <!-- Reviews Cards List -->
+          <div id="reviewsGrid" class="reviews-page-grid" aria-live="polite">
+            <div class="card card-pad"><div class="skeleton" style="height:150px;"></div></div>
+            <div class="card card-pad"><div class="skeleton" style="height:150px;"></div></div>
+          </div>
+
+          <!-- Leave a Review Card -->
+          <aside class="card card-pad" style="position:sticky;top:calc(var(--header-height) + 20px);">
+            <h2 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.25rem;">Leave a Review</h2>
+            <p style="margin:0 0 18px;font-size:0.9rem;color:var(--text-secondary);">Launched a project with Vexa? Share your experience with future clients.</p>
+
+            <form id="reviewForm" style="display:flex;flex-direction:column;gap:14px;" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="revAuthor">Your Name <span class="req">*</span></label>
+                <input id="revAuthor" name="author_name" type="text" class="form-control" placeholder="Maya Lin" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="revCompany">Company / Brand</label>
+                <input id="revCompany" name="company" type="text" class="form-control" placeholder="Lumina Roasters">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="revWebsiteType">Website Type</label>
+                <select id="revWebsiteType" name="website_type" class="form-select">
+                  <option value="Business Website">Business Website</option>
+                  <option value="SaaS & Tech">SaaS &amp; Tech</option>
+                  <option value="E-Commerce">E-Commerce</option>
+                  <option value="Food & Cafe">Food &amp; Cafe</option>
+                  <option value="Fitness & Studio">Fitness &amp; Studio</option>
+                  <option value="Real Estate">Real Estate</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Custom Web App">Custom Web App</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Your Rating <span class="req">*</span></span>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div id="starPicker" class="star-picker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
+                    <button type="button" class="star-pick-btn active" data-value="1" aria-label="1 star">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                    </button>
+                    <button type="button" class="star-pick-btn active" data-value="2" aria-label="2 stars">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                    </button>
+                    <button type="button" class="star-pick-btn active" data-value="3" aria-label="3 stars">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                    </button>
+                    <button type="button" class="star-pick-btn active" data-value="4" aria-label="4 stars">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                    </button>
+                    <button type="button" class="star-pick-btn active" data-value="5" aria-label="5 stars">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                    </button>
+                  </div>
+                  <span id="starPickerLabel" style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);">5 / 5</span>
+                </div>
+                <input type="hidden" id="revRating" name="rating" value="5">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="revTitle">Review Headline</label>
+                <input id="revTitle" name="title" type="text" class="form-control" placeholder="Fast turnaround and crisp design">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="revComment">Your Review <span class="req">*</span></label>
+                <textarea id="revComment" name="comment" class="form-textarea" style="min-height:98px;" placeholder="What stood out about working with Vexa?" required></textarea>
+              </div>
+
+              <div id="reviewFormError" class="alert alert-error" style="display:none;" role="alert"></div>
+
+              <button type="submit" id="reviewSubmitBtn" class="btn btn-primary btn-block">Publish Review &rarr;</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="color:#FFFFFF;">
+            <span class="brand-mark" style="background:#4F46E5;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 5.5L12 19.5L20 5.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.2 5.5L12 10.6L14.8 5.5" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Vexa</span>
+          </a>
+          <p class="footer-brand-desc">Custom websites built cleanly for startups, studios, and ambitious local businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#samples">Live Samples</a></li>
+            <li><a href="order.html">Order a Website</a></li>
+            <li><a href="reviews.html">Client Reviews</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Packages</h4>
+          <ul class="footer-links">
+            <li><a href="order.html?package=Starter%20Landing">Starter Landing ($399)</a></li>
+            <li><a href="order.html?package=Business%20Pro">Business Pro ($699)</a></li>
+            <li><a href="order.html?package=E-Commerce%20Store">E-Commerce Store ($1,199)</a></li>
+            <li><a href="order.html?package=Custom%20Web%20App">Custom Web App ($1,699)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio Desk</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@vexa.studio">hello@vexa.studio</a></li>
+            <li>+1 (555) 234-8910</li>
+            <li><a href="admin.html">Admin Portal &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Vexa Studio. Crafted with precision.</span>
+        <span><a href="order.html">Start Your Website Project &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

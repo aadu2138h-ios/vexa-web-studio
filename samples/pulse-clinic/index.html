@@ -1,0 +1,3886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Dental &amp; Wellness — Gentle Cosmetic, Preventive &amp; Holistic Dentistry</title>
+  <meta name="description" content="Pulse Dental &amp; Wellness offers anxiety-free cosmetic dentistry, preventive care, clear aligners, and holistic biocompatible treatments with same-day 3D digital scans.">
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-soft: #F6FBFA;
+      --bg-mint: #EBFBF7;
+      --seafoam: #CCFBF1;
+      --teal: #0D9488;
+      --teal-bright: #14B8A6;
+      --teal-deep: #0F766E;
+      --navy: #0F2937;
+      --navy-soft: #234353;
+      --slate: #4A6370;
+      --slate-muted: #68808D;
+      --border: #DCECE9;
+      --border-strong: #BFE3DC;
+      --amber: #D97706;
+      --amber-light: #F59E0B;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-xl: 28px;
+      --r-pill: 9999px;
+      --shadow-sm: 0 2px 10px rgba(15, 41, 55, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 41, 55, 0.07);
+      --shadow-lg: 0 22px 54px rgba(13, 148, 136, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =============================================
+       VEXA STUDIO PREVIEW BAR
+    ============================================= */
+    .vexa-bar {
+      background: #0B1924;
+      color: #F8FAFC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .vexa-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 42px;
+      padding-block: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #E2E8F0;
+    }
+
+    .vexa-bar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+      flex-shrink: 0;
+    }
+
+    .vexa-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-weight: 600;
+      font-size: 12.5px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .vexa-link-back {
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .vexa-link-back:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .vexa-link-order {
+      background: var(--teal);
+      color: #FFFFFF;
+      border: 1px solid rgba(20, 184, 166, 0.5);
+    }
+
+    .vexa-link-order:hover {
+      background: var(--teal-bright);
+      color: #062825;
+      transform: translateY(-1px);
+    }
+
+    /* =============================================
+       CLINIC TOP INFO STRIP
+    ============================================= */
+    .clinic-strip {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--navy-soft);
+    }
+
+    .clinic-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-block: 9px;
+      flex-wrap: wrap;
+    }
+
+    .strip-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .strip-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .strip-urgent-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .strip-urgent-btn:hover {
+      background: var(--seafoam);
+      border-color: var(--teal);
+    }
+
+    .strip-urgent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .strip-insurance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--seafoam);
+      color: var(--teal-deep);
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* =============================================
+       STICKY HEADER & NAVIGATION
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(15, 41, 55, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-top: 2px;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      padding-block: 6px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-link:hover {
+      color: var(--teal-deep);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--r-pill);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 22px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--bg-mint);
+      color: var(--teal-deep);
+      border-color: var(--seafoam);
+    }
+
+    .btn-soft:hover {
+      background: var(--seafoam);
+      border-color: var(--teal-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13.5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 16px 24px 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-soft);
+    }
+
+    .mobile-nav-link:hover {
+      background: var(--seafoam);
+      color: var(--teal-deep);
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .hero {
+      position: relative;
+      padding-block: 56px 68px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(204, 251, 241, 0.65) 0%, rgba(204, 251, 241, 0) 45%),
+        radial-gradient(circle at 12% 85%, rgba(240, 253, 250, 0.95) 0%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(180deg, #FFFFFF 0%, #F6FBFA 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-grid > *,
+    .booking-grid > *,
+    .exp-lower-grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-mint);
+      border: 1px solid var(--seafoam);
+      color: var(--teal-deep);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+
+    .pulse-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--teal-bright);
+      opacity: 0.45;
+      animation: pulseBeat 2.4s ease-out infinite;
+    }
+
+    @keyframes pulseBeat {
+      0% { transform: scale(0.8); opacity: 0.7; }
+      75% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .hero h1 .accent {
+      color: var(--teal);
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 17.5px;
+      color: var(--slate);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--r-pill);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-soft);
+    }
+
+    .highlight-chip svg {
+      width: 15px;
+      height: 15px;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .quick-slot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: var(--r-pill);
+      background: var(--seafoam);
+      color: var(--teal-deep);
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .quick-slot-btn:hover {
+      background: #B8F5E8;
+      transform: translateY(-1px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-val {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 3px;
+    }
+
+    .hero-visual {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    /* =============================================
+       COMFORT STANDARDS BAND
+    ============================================= */
+    .standards-band {
+      padding-block: 36px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .standard-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .standard-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--seafoam);
+      color: var(--teal-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .standard-item h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .standard-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* =============================================
+       SHARED SECTION HEADER
+    ============================================= */
+    .section {
+      padding-block: 80px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal-deep);
+      background: var(--seafoam);
+      padding: 5px 13px;
+      border-radius: var(--r-pill);
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--slate);
+    }
+
+    /* =============================================
+       INTERACTIVE SERVICES TABS
+    ============================================= */
+    .tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: var(--r-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: var(--bg-soft);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24);
+    }
+
+    .tab-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      animation: fadeSlideUp 0.35s var(--ease);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .treatment-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    .treatment-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .treatment-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .treatment-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-mint);
+      border: 1px solid var(--seafoam);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-deep);
+      flex-shrink: 0;
+    }
+
+    .duration-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy-soft);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .treatment-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .treatment-desc {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--slate);
+    }
+
+    .treatment-meta {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px 14px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-deep);
+    }
+
+    .meta-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .included-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--slate-muted);
+      margin: 0 0 10px;
+    }
+
+    .included-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .included-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--navy-soft);
+    }
+
+    .included-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--teal);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .treatment-btn {
+      width: 100%;
+    }
+
+    /* =============================================
+       DOCTORS SECTION
+    ============================================= */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .doctor-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .doctor-portrait-box {
+      background: linear-gradient(160deg, var(--bg-soft) 0%, var(--seafoam) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .doctor-portrait-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .doctor-board-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .doctor-name {
+      margin: 0 0 3px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .doctor-cred {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-bottom: 6px;
+    }
+
+    .doctor-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+
+    .doctor-langs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--navy-soft);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 6px 10px;
+      margin-bottom: 12px;
+    }
+
+    .doctor-langs svg {
+      width: 14px;
+      height: 14px;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .specialty-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .specialty-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal-deep);
+      background: var(--bg-mint);
+      border: 1px solid var(--seafoam);
+      border-radius: var(--r-pill);
+      padding: 3px 9px;
+    }
+
+    .doctor-bio {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    /* =============================================
+       PATIENT EXPERIENCE, TESTIMONIALS & FAQ
+    ============================================= */
+    .trust-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rating-big {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--amber-light);
+    }
+
+    .stars-row svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .rating-caption {
+      font-size: 13.5px;
+      color: var(--slate);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .comfort-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-mint);
+      border: 1px solid var(--seafoam);
+      color: var(--teal-deep);
+      padding: 10px 16px;
+      border-radius: var(--r-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .testimonial-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial-quote {
+      margin: 14px 0 18px;
+      font-size: 15px;
+      color: var(--navy-soft);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .patient-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .patient-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      background: var(--bg-mint);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    .exp-lower-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .insurance-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--r-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .insurance-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.35) 0%, rgba(20, 184, 166, 0) 70%);
+      pointer-events: none;
+    }
+
+    .insurance-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seafoam);
+      margin-bottom: 10px;
+    }
+
+    .insurance-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .insurance-card p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .insurers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .insurer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(204, 251, 241, 0.16);
+      font-size: 13px;
+      font-weight: 600;
+      color: #F0FDFA;
+    }
+
+    .insurer-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--teal-bright);
+      flex-shrink: 0;
+    }
+
+    .billing-promise {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.34);
+      font-size: 13.5px;
+      color: #E6FFFA;
+    }
+
+    .faq-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-box h3 {
+      margin: 0 0 18px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--bg-soft);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      background: #FFFFFF;
+      border-color: var(--teal-bright);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .faq-trigger svg {
+      width: 18px;
+      height: 18px;
+      color: var(--teal);
+      flex-shrink: 0;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .faq-item.open .faq-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    /* =============================================
+       APPOINTMENT BOOKING SECTION
+    ============================================= */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .booking-sidebar {
+      display: grid;
+      gap: 20px;
+    }
+
+    .summary-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-rows {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-key {
+      color: var(--slate);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      color: var(--navy);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .summary-val.empty {
+      color: var(--teal-deep);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .clinic-info-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .clinic-info-card h4 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .info-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .info-line svg {
+      width: 17px;
+      height: 17px;
+      color: var(--teal);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .reassure-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: var(--bg-mint);
+      border: 1px solid var(--seafoam);
+      color: var(--teal-deep);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .booking-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-form-header {
+      margin-bottom: 22px;
+    }
+
+    .booking-form-header h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .booking-form-header p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--slate);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .req {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy);
+      font-size: 14.5px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-control:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.14);
+    }
+
+    .field-control.flash-highlight {
+      border-color: var(--teal);
+      background: var(--bg-mint);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
+    }
+
+    .field-control.is-invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    textarea.field-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .visit-type-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .visit-chip {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .visit-chip:hover {
+      border-color: var(--teal-bright);
+    }
+
+    .visit-chip.active {
+      background: var(--seafoam);
+      border-color: var(--teal);
+      color: var(--teal-deep);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
+    }
+
+    .quick-dates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .date-shortcut {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .date-shortcut:hover {
+      border-color: var(--teal);
+      color: var(--teal-deep);
+      background: var(--bg-mint);
+    }
+
+    .time-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .time-chip {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .time-chip span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-muted);
+    }
+
+    .time-chip:hover {
+      border-color: var(--teal);
+      background: var(--bg-soft);
+    }
+
+    .time-chip.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+    }
+
+    .time-chip.active span {
+      color: #CCFBF1;
+    }
+
+    .comfort-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .comfort-tag {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .comfort-tag.active {
+      background: var(--seafoam);
+      border-color: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    .submit-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-note {
+      font-size: 12.5px;
+      color: var(--slate);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =============================================
+       CONFIRMED APPOINTMENT CARD
+    ============================================= */
+    .confirm-card {
+      display: none;
+      animation: fadeSlideUp 0.4s var(--ease);
+    }
+
+    .confirm-card.visible {
+      display: block;
+    }
+
+    .confirm-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .confirm-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--seafoam);
+      color: var(--teal-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .confirm-header h3 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .confirm-header p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--slate);
+    }
+
+    .ref-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-mint);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .ref-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-deep);
+    }
+
+    .ref-code {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .copy-ref-btn {
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--teal);
+      background: #FFFFFF;
+      color: var(--teal-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-ref-btn:hover {
+      background: var(--seafoam);
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .receipt-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+    }
+
+    .receipt-item strong {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--slate-muted);
+      margin-bottom: 3px;
+    }
+
+    .receipt-item span {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      background: var(--navy);
+      color: #E2E8F0;
+      padding-block: 56px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand p {
+      margin: 14px 0 0;
+      font-size: 14px;
+      color: #B4C6D0;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--seafoam);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #9FB3BF;
+    }
+
+    .footer-bottom a {
+      color: var(--seafoam);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       RESPONSIVE BREAKPOINTS (DOWN TO 375px)
+    ============================================= */
+    @media (max-width: 1120px) {
+      .doctors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .standards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .treatments-grid,
+      .testimonials-grid,
+      .exp-lower-grid,
+      .booking-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .treatments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-desktop,
+      .header-actions .btn-primary {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .section {
+        padding-block: 56px;
+      }
+
+      .hero {
+        padding-block: 34px 48px;
+      }
+
+      .hero-metrics,
+      .standards-grid,
+      .treatments-grid,
+      .doctors-grid,
+      .form-grid,
+      .visit-type-group,
+      .time-slots-grid,
+      .receipt-grid,
+      .insurers-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .time-slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tabs-bar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tab-btn {
+        justify-content: center;
+        padding: 10px 10px;
+        font-size: 13px;
+      }
+
+      .booking-card,
+      .insurance-card,
+      .faq-box {
+        padding: 20px;
+      }
+
+      .vexa-bar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .vexa-bar-links {
+        justify-content: center;
+      }
+
+      .clinic-strip-inner {
+        justify-content: center;
+      }
+
+      .strip-group {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .strip-item {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero-ctas .btn,
+      .quick-slot-btn,
+      .confirm-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vexa Studio Preview Bar -->
+  <aside class="vexa-bar" aria-label="Vexa Studio sample preview bar">
+    <div class="container vexa-bar-inner">
+      <div class="vexa-bar-label">
+        <span class="vexa-bar-dot" aria-hidden="true"></span>
+        <span>Built by Vexa · Sample Preview</span>
+      </div>
+      <div class="vexa-bar-links">
+        <a class="vexa-link vexa-link-back" href="../../index.html">← Back to Vexa Home</a>
+        <a class="vexa-link vexa-link-order" href="../../order.html?sample=pulse-clinic">Order Similar Website →</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Clinic Top Info Strip -->
+  <div class="clinic-strip">
+    <div class="container clinic-strip-inner">
+      <div class="strip-group">
+        <span class="strip-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          Mon–Fri: 8:00 AM – 7:00 PM · Sat: 9:00 AM – 4:00 PM
+        </span>
+        <button type="button" class="strip-urgent-btn" id="urgent-strip-btn">
+          <span class="strip-urgent-dot" aria-hidden="true"></span>
+          Same-Day Emergency Care: (555) 412-8890
+        </button>
+      </div>
+      <div class="strip-group">
+        <span class="strip-insurance-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          Insurance Friendly · PPO &amp; HSA/FSA Accepted
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pulse Dental and Wellness Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="14" fill="#CCFBF1"></rect>
+          <path d="M16 14C12.5 14 10 17.2 10.6 21.3C11.3 25.8 13.7 28.4 14.9 33.8C15.5 36.4 17.8 37.5 19.3 35.6C21 33.4 22.3 29.7 24 29.7C25.7 29.7 27 33.4 28.7 35.6C30.2 37.5 32.5 36.4 33.1 33.8C34.3 28.4 36.7 25.8 37.4 21.3C38 17.2 35.5 14 32 14C28.8 14 26.8 15.8 24 15.8C21.2 15.8 19.2 14 16 14Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.3" stroke-linejoin="round"></path>
+          <path d="M24 10C26.5 10 29 11.4 30.2 13.6C27.5 14.3 25.3 13.4 24 11.4C24 10.9 24 10.4 24 10Z" fill="#14B8A6"></path>
+          <polyline points="14 23 19 23 21.2 19.5 23.8 26.2 26.3 21.2 28.2 23 34 23" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Pulse</span>
+          <span class="brand-sub">Dental &amp; Wellness</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a class="nav-link" href="#treatments">Treatments</a>
+        <a class="nav-link" href="#doctors">Our Doctors</a>
+        <a class="nav-link" href="#experience">Patient Experience</a>
+        <a class="nav-link" href="#book-visit">Book Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#book-visit">Book Appointment</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-nav-list">
+        <a class="mobile-nav-link" href="#treatments">Treatments</a>
+        <a class="mobile-nav-link" href="#doctors">Our Doctors</a>
+        <a class="mobile-nav-link" href="#experience">Patient Experience</a>
+        <a class="mobile-nav-link" href="#book-visit">Book Visit</a>
+      </div>
+      <a class="btn btn-primary" style="width:100%;" href="#book-visit">Book Appointment</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            Accepting New Patients · Gentle Sanctuary Care
+          </div>
+          <h1>Calm, modern dentistry built around <span class="accent">your comfort</span>.</h1>
+          <p class="hero-lead">
+            Experience unhurried appointments, whisper-quiet AirFlow hygiene, and biocompatible cosmetic care inside a soothing wellness clinic designed to take the stress out of dental visits.
+          </p>
+
+          <div class="hero-badges">
+            <span class="highlight-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+              3D Optical Scans (No Putty Molds)
+            </span>
+            <span class="highlight-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              Anxiety-Free Comfort Suites
+            </span>
+            <span class="highlight-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Holistic &amp; BPA-Free Materials
+            </span>
+          </div>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#book-visit">Book Appointment</a>
+            <a class="btn btn-secondary" href="#treatments">Explore Treatments</a>
+            <button type="button" class="quick-slot-btn" id="hero-quick-slot">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Next Open Today: 02:15 PM →
+            </button>
+          </div>
+
+          <div class="hero-metrics" aria-label="Clinic trust metrics">
+            <div class="metric-box">
+              <span class="metric-val">12,400+</span>
+              <span class="metric-label">Smiles Cared For</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">99.2%</span>
+              <span class="metric-label">Comfort Rating</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">Same-Day</span>
+              <span class="metric-label">Digital Scans</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bespoke Inline SVG Modern Clinic & Smile Wellness Illustration -->
+        <div class="hero-visual">
+          <svg class="hero-svg" viewBox="0 0 560 490" fill="none" role="img" aria-label="Modern serene dental wellness suite illustration showing 3D smile scan harmony, botanical comfort environment, and pulse health telemetry">
+            <defs>
+              <linearGradient id="bgSky" x1="0" y1="0" x2="560" y2="490" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F6FBFA"></stop>
+                <stop offset="100%" stop-color="#E1FAF4"></stop>
+              </linearGradient>
+              <linearGradient id="tealCardGrad" x1="140" y1="80" x2="420" y2="380" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0D9488"></stop>
+                <stop offset="100%" stop-color="#0F2937"></stop>
+              </linearGradient>
+              <linearGradient id="toothGlow" x1="210" y1="120" x2="350" y2="310" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"></stop>
+                <stop offset="100%" stop-color="#CCFBF1"></stop>
+              </linearGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F2937" flood-opacity="0.10"></feDropShadow>
+              </filter>
+            </defs>
+
+            <!-- Soft Clinical Backdrop -->
+            <rect width="560" height="490" rx="20" fill="url(#bgSky)"></rect>
+
+            <!-- Subtle Architectural Sun Arch & Dot Matrix -->
+            <path d="M90 420 V190 C90 95 170 36 280 36 C390 36 470 95 470 190 V420" fill="#FFFFFF" opacity="0.72" stroke="#D2ECE7" stroke-width="2"></path>
+            <g fill="#14B8A6" opacity="0.24">
+              <circle cx="52" cy="70" r="3"></circle><circle cx="72" cy="70" r="3"></circle><circle cx="92" cy="70" r="3"></circle>
+              <circle cx="52" cy="90" r="3"></circle><circle cx="72" cy="90" r="3"></circle><circle cx="92" cy="90" r="3"></circle>
+              <circle cx="468" cy="400" r="3"></circle><circle cx="488" cy="400" r="3"></circle><circle cx="508" cy="400" r="3"></circle>
+              <circle cx="468" cy="420" r="3"></circle><circle cx="488" cy="420" r="3"></circle><circle cx="508" cy="420" r="3"></circle>
+            </g>
+
+            <!-- Botanical Wellness Foliage Left -->
+            <g transform="translate(54, 290)">
+              <path d="M40 130 C42 82 26 42 8 18 C32 24 54 46 56 88 Z" fill="#14B8A6" opacity="0.32"></path>
+              <path d="M48 130 C56 76 80 34 106 10 C84 44 68 82 62 130 Z" fill="#0D9488" opacity="0.45"></path>
+              <path d="M36 130 C16 95 4 64 2 44 C19 58 34 86 44 130 Z" fill="#0F766E" opacity="0.3"></path>
+              <rect x="26" y="124" width="48" height="44" rx="12" fill="#FFFFFF" stroke="#BFE3DC" stroke-width="2"></rect>
+              <line x1="26" y1="138" x2="74" y2="138" stroke="#CCFBF1" stroke-width="3"></line>
+            </g>
+
+            <!-- Botanical Wellness Foliage Right -->
+            <g transform="translate(428, 250)">
+              <path d="M45 170 C40 120 18 88 2 72 C24 76 46 98 54 142 Z" fill="#14B8A6" opacity="0.34"></path>
+              <path d="M52 170 C62 110 86 64 108 42 C88 74 72 116 64 170 Z" fill="#0D9488" opacity="0.4"></path>
+              <rect x="30" y="164" width="48" height="44" rx="12" fill="#FFFFFF" stroke="#BFE3DC" stroke-width="2"></rect>
+            </g>
+
+            <!-- Central 3D Smile & Bio-Scan Console -->
+            <g filter="url(#softShadow)">
+              <rect x="142" y="76" width="276" height="328" rx="28" fill="#FFFFFF" stroke="#CBEAE4" stroke-width="2"></rect>
+            </g>
+
+            <!-- Console Header -->
+            <rect x="164" y="96" width="232" height="36" rx="18" fill="#F2FBF9" stroke="#DCECE9"></rect>
+            <circle cx="184" cy="114" r="5" fill="#14B8A6"></circle>
+            <text x="198" y="118" fill="#0F2937" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3D HARMONY SCAN · SUITE 02</text>
+
+            <!-- Concentric 3D Scan Rings -->
+            <circle cx="280" cy="236" r="88" stroke="#CCFBF1" stroke-width="2" stroke-dasharray="6 6"></circle>
+            <circle cx="280" cy="236" r="68" stroke="#99F6E4" stroke-width="1.5"></circle>
+
+            <!-- Stylized Holistic Tooth & Leaf Emblem -->
+            <path d="M235 190 C216 190 202 208 206 232 C210 258 223 272 230 302 C233 317 246 322 254 311 C264 298 271 278 280 278 C289 278 296 298 306 311 C314 322 327 317 330 302 C337 272 350 258 354 232 C358 208 344 190 325 190 C306 190 296 200 280 200 C264 200 254 190 235 190 Z" fill="url(#toothGlow)" stroke="#0D9488" stroke-width="3.2" stroke-linejoin="round"></path>
+
+            <!-- Optical Spark & Leaf Crown -->
+            <path d="M280 162 C295 162 310 171 317 183 C300 187 288 182 280 170 Z" fill="#14B8A6"></path>
+            <path d="M225 224 Q252 214 280 224 Q308 234 335 224" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4 4" fill="none"></path>
+
+            <!-- Live Pulse Heartbeat Wave -->
+            <path d="M180 350 L224 350 L236 328 L250 368 L264 336 L276 350 L380 350" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+            <circle cx="380" cy="350" r="4.5" fill="#14B8A6"></circle>
+            <text x="280" y="378" text-anchor="middle" fill="#4A6370" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ENAMEL INTEGRITY 98.9% · CALM CARE</text>
+
+            <!-- Floating Card Top-Left: Comfort Suite -->
+            <g filter="url(#softShadow)">
+              <rect x="14" y="132" width="196" height="72" rx="16" fill="#0F2937"></rect>
+              <circle cx="42" cy="168" r="15" fill="#14B8A6" opacity="0.24"></circle>
+              <path d="M36 168 L40 172 L49 163" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="66" y="162" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Calm Suite Ready</text>
+              <text x="66" y="180" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Warm mist · Quiet audio</text>
+            </g>
+
+            <!-- Floating Card Bottom-Right: Same-Day Digital Care -->
+            <g filter="url(#softShadow)">
+              <rect x="342" y="396" width="200" height="74" rx="16" fill="#FFFFFF" stroke="#BFE3DC" stroke-width="1.5"></rect>
+              <rect x="358" y="413" width="38" height="38" rx="11" fill="#CCFBF1"></rect>
+              <path d="M377 423 V441 M368 432 H386" stroke="#0D9488" stroke-width="2.8" stroke-linecap="round"></path>
+              <text x="406" y="428" fill="#0F2937" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800">99.2% Comfort</text>
+              <text x="406" y="445" fill="#0F766E" font-family="system-ui, sans-serif" font-size="11" font-weight="600">1,840+ Verified Reviews</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comfort Philosophy Strip -->
+    <section class="standards-band" aria-label="Clinical comfort standards">
+      <div class="container standards-grid">
+        <div class="standard-item">
+          <div class="standard-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3>60-Minute Unhurried Visits</h3>
+            <p>Zero double-booking. Time to explain every 3D scan calmly.</p>
+          </div>
+        </div>
+        <div class="standard-item">
+          <div class="standard-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Warm-Water AirFlow®</h3>
+            <p>Gentle Swiss mist replaces cold scraping during cleanings.</p>
+          </div>
+        </div>
+        <div class="standard-item">
+          <div class="standard-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Biocompatible &amp; BPA-Free</h3>
+            <p>Mercury-safe, non-toxic materials matched to whole-body health.</p>
+          </div>
+        </div>
+        <div class="standard-item">
+          <div class="standard-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+              <line x1="6" y1="12" x2="10" y2="12"></line>
+            </svg>
+          </div>
+          <div>
+            <h3>Upfront Cost Clarity</h3>
+            <p>Verified insurance estimates before any treatment begins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Services Tabs -->
+    <section class="section section-soft" id="treatments">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Transparent Treatments</span>
+          <h2>Thoughtful care tailored to your smile goals</h2>
+          <p>Explore our clinical specialties below. Every estimate shows comfort technology used, session length, and what is included—with one-click pre-selection into your booking.</p>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tabs-bar" role="tablist" aria-label="Dental treatment categories">
+            <button type="button" class="tab-btn" role="tab" id="tab-preventive" aria-selected="true" data-category="Preventive Care">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Preventive Care
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-cosmetic" aria-selected="false" data-category="Cosmetic Dentistry">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              Cosmetic Dentistry
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-aligners" aria-selected="false" data-category="Aligners &amp; Ortho">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              </svg>
+              Aligners &amp; Ortho
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-holistic" aria-selected="false" data-category="Holistic Wellness">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              Holistic Wellness
+            </button>
+          </div>
+        </div>
+
+        <div class="treatments-grid" id="treatments-panel" role="tabpanel" aria-labelledby="tab-preventive">
+          <!-- Dynamically populated cleanly by JS so data & booking select stay synchronized -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor Profiles -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Our Specialists</span>
+          <h2>Board-certified clinicians who truly listen</h2>
+          <p>Choose a specialist aligned with your goals, or let us pair you with the first available doctor for your preferred time.</p>
+        </div>
+
+        <div class="doctors-grid">
+          <!-- Doctor 1 -->
+          <article class="doctor-card">
+            <div class="doctor-portrait-box">
+              <span class="doctor-board-tag">Board Certified</span>
+              <svg class="doctor-portrait-svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Portrait illustration of Dr. Elena Vance">
+                <circle cx="120" cy="108" r="72" fill="#FFFFFF" opacity="0.72"></circle>
+                <path d="M72 95 C72 52 168 52 168 95 L172 138 C172 146 154 148 148 142 L92 142 C86 148 68 146 68 138 Z" fill="#234353"></path>
+                <path d="M62 200 C66 156 88 142 120 142 C152 142 174 156 178 200 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"></path>
+                <path d="M100 144 L120 176 L140 144" fill="#CCFBF1"></path>
+                <rect x="109" y="120" width="22" height="26" rx="10" fill="#F4C7A8"></rect>
+                <ellipse cx="120" cy="96" rx="33" ry="38" fill="#F8D2B8"></ellipse>
+                <path d="M86 82 C94 56 146 56 154 84 C138 74 104 72 86 82 Z" fill="#234353"></path>
+                <circle cx="107" cy="94" r="3" fill="#0F2937"></circle>
+                <circle cx="133" cy="94" r="3" fill="#0F2937"></circle>
+                <path d="M108 110 Q120 119 132 110" stroke="#0F2937" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+                <path d="M98 150 C96 172 104 184 120 184 C136 184 144 172 142 150" stroke="#0D9488" stroke-width="2.6" fill="none"></path>
+                <circle cx="142" cy="176" r="5" fill="#0D9488"></circle>
+              </svg>
+            </div>
+            <h3 class="doctor-name">Dr. Elena Vance</h3>
+            <div class="doctor-cred">DDS, FAGD · NYU Dentistry</div>
+            <div class="doctor-role">Lead Cosmetic &amp; Restorative Dentist</div>
+            <div class="doctor-langs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              English, Spanish
+            </div>
+            <div class="specialty-chips">
+              <span class="specialty-chip">Porcelain Veneers</span>
+              <span class="specialty-chip">Biomimetic Bonding</span>
+              <span class="specialty-chip">Smile Design</span>
+            </div>
+            <p class="doctor-bio">Known for conservative, natural-looking artistry that preserves healthy enamel without over-treatment.</p>
+            <button type="button" class="btn btn-soft btn-sm book-doctor-btn" data-doctor="Dr. Elena Vance, DDS">Book with Dr. Vance →</button>
+          </article>
+
+          <!-- Doctor 2 -->
+          <article class="doctor-card">
+            <div class="doctor-portrait-box">
+              <span class="doctor-board-tag">ABO Certified</span>
+              <svg class="doctor-portrait-svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Portrait illustration of Dr. Marcus Chen">
+                <circle cx="120" cy="108" r="72" fill="#FFFFFF" opacity="0.72"></circle>
+                <path d="M62 200 C66 156 88 142 120 142 C152 142 174 156 178 200 Z" fill="#0F766E"></path>
+                <path d="M102 142 L120 170 L138 142 Z" fill="#FFFFFF"></path>
+                <rect x="109" y="120" width="22" height="26" rx="10" fill="#F2C8A4"></rect>
+                <ellipse cx="120" cy="96" rx="32" ry="37" fill="#F7D3B3"></ellipse>
+                <path d="M87 86 C86 58 106 50 124 52 C142 54 154 64 153 86 C140 72 104 70 87 86 Z" fill="#0F2937"></path>
+                <!-- Subtle eyewear -->
+                <rect x="96" y="87" width="19" height="14" rx="5" stroke="#0F2937" stroke-width="2" fill="rgba(255,255,255,0.35)"></rect>
+                <rect x="125" y="87" width="19" height="14" rx="5" stroke="#0F2937" stroke-width="2" fill="rgba(255,255,255,0.35)"></rect>
+                <line x1="115" y1="94" x2="125" y2="94" stroke="#0F2937" stroke-width="2"></line>
+                <circle cx="105.5" cy="94" r="2.4" fill="#0F2937"></circle>
+                <circle cx="134.5" cy="94" r="2.4" fill="#0F2937"></circle>
+                <path d="M109 112 Q120 119 131 112" stroke="#0F2937" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+              </svg>
+            </div>
+            <h3 class="doctor-name">Dr. Marcus Chen</h3>
+            <div class="doctor-cred">DMD, MS · Harvard Dental</div>
+            <div class="doctor-role">Orthodontics &amp; Clear Aligner Specialist</div>
+            <div class="doctor-langs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              English, Mandarin
+            </div>
+            <div class="specialty-chips">
+              <span class="specialty-chip">Clear Aligners</span>
+              <span class="specialty-chip">TMJ Bite Harmony</span>
+              <span class="specialty-chip">3D Ortho</span>
+            </div>
+            <p class="doctor-bio">Combines precision 3D force modeling with gentle clear aligners for balanced bites and jaw comfort.</p>
+            <button type="button" class="btn btn-soft btn-sm book-doctor-btn" data-doctor="Dr. Marcus Chen, DMD">Book with Dr. Chen →</button>
+          </article>
+
+          <!-- Doctor 3 -->
+          <article class="doctor-card">
+            <div class="doctor-portrait-box">
+              <span class="doctor-board-tag">IAOMT Accredited</span>
+              <svg class="doctor-portrait-svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Portrait illustration of Dr. Priya Nair">
+                <circle cx="120" cy="108" r="72" fill="#FFFFFF" opacity="0.72"></circle>
+                <path d="M75 94 C73 54 167 54 165 94 L168 150 L72 150 Z" fill="#172B3A"></path>
+                <path d="M62 200 C66 156 88 142 120 142 C152 142 174 156 178 200 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"></path>
+                <path d="M102 144 L120 174 L138 144" fill="#CCFBF1"></path>
+                <rect x="109" y="120" width="22" height="26" rx="10" fill="#D49A74"></rect>
+                <ellipse cx="120" cy="96" rx="32" ry="37" fill="#DEA783"></ellipse>
+                <path d="M87 88 C94 60 146 60 153 88 C139 74 102 74 87 88 Z" fill="#172B3A"></path>
+                <circle cx="107" cy="94" r="2.8" fill="#0F2937"></circle>
+                <circle cx="133" cy="94" r="2.8" fill="#0F2937"></circle>
+                <path d="M108 110 Q120 119 132 110" stroke="#0F2937" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+                <path d="M150 162 C158 162 164 167 164 174 C157 176 151 172 150 162 Z" fill="#14B8A6"></path>
+              </svg>
+            </div>
+            <h3 class="doctor-name">Dr. Priya Nair</h3>
+            <div class="doctor-cred">DDS, FIAOMT · UCSF Dentistry</div>
+            <div class="doctor-role">Holistic &amp; Preventive Wellness Director</div>
+            <div class="doctor-langs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              English, Hindi, Tamil
+            </div>
+            <div class="specialty-chips">
+              <span class="specialty-chip">SMART Safe Care</span>
+              <span class="specialty-chip">Ozone Therapy</span>
+              <span class="specialty-chip">Airway Wellness</span>
+            </div>
+            <p class="doctor-bio">Champions mercury-safe, airway-focused care that supports immune health and calm restorative sleep.</p>
+            <button type="button" class="btn btn-soft btn-sm book-doctor-btn" data-doctor="Dr. Priya Nair, DDS">Book with Dr. Nair →</button>
+          </article>
+
+          <!-- Doctor 4 -->
+          <article class="doctor-card">
+            <div class="doctor-portrait-box">
+              <span class="doctor-board-tag">Sedation Certified</span>
+              <svg class="doctor-portrait-svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Portrait illustration of Dr. Julian Brooks">
+                <circle cx="120" cy="108" r="72" fill="#FFFFFF" opacity="0.72"></circle>
+                <path d="M62 200 C66 156 88 142 120 142 C152 142 174 156 178 200 Z" fill="#14B8A6" opacity="0.22" stroke="#0D9488" stroke-width="2.5"></path>
+                <path d="M102 144 L120 174 L138 144" fill="#FFFFFF"></path>
+                <rect x="109" y="120" width="22" height="26" rx="10" fill="#A96E4B"></rect>
+                <ellipse cx="120" cy="96" rx="32" ry="37" fill="#B97B56"></ellipse>
+                <path d="M88 80 C88 55 152 55 152 80 C142 70 98 70 88 80 Z" fill="#172B3A"></path>
+                <circle cx="107" cy="94" r="2.8" fill="#0F2937"></circle>
+                <circle cx="133" cy="94" r="2.8" fill="#0F2937"></circle>
+                <path d="M108 110 Q120 119 132 110" stroke="#0F2937" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+                <path d="M98 150 C96 172 104 184 120 184 C136 184 144 172 142 150" stroke="#0F2937" stroke-width="2.4" fill="none"></path>
+              </svg>
+            </div>
+            <h3 class="doctor-name">Dr. Julian Brooks</h3>
+            <div class="doctor-cred">DMD · Penn Dental Medicine</div>
+            <div class="doctor-role">Gentle Comfort &amp; Laser Care Specialist</div>
+            <div class="doctor-langs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              English, French
+            </div>
+            <div class="specialty-chips">
+              <span class="specialty-chip">Anxiety-Free Care</span>
+              <span class="specialty-chip">Solea® Laser</span>
+              <span class="specialty-chip">Urgent Relief</span>
+            </div>
+            <p class="doctor-bio">Helps nervous patients rebuild dental confidence using drill-quiet lasers and gentle numbing protocols.</p>
+            <button type="button" class="btn btn-soft btn-sm book-doctor-btn" data-doctor="Dr. Julian Brooks, DMD">Book with Dr. Brooks →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Experience, Testimonials & Insurance/FAQ -->
+    <section class="section section-soft" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Patient Experience</span>
+          <h2>Why anxious patients actually look forward to visiting</h2>
+          <p>Warm blankets, noise-cancelling audio, upfront pricing, and gentle clinicians who pause whenever you raise a hand.</p>
+        </div>
+
+        <div class="trust-banner">
+          <div class="rating-summary">
+            <span class="rating-big">4.96</span>
+            <div>
+              <div class="stars-row" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              </div>
+              <div class="rating-caption">Based on 1,840+ verified post-visit patient surveys</div>
+            </div>
+          </div>
+
+          <div class="comfort-stat-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            99.2% reported zero pain or anxiety during care
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars-row" aria-label="5 stars">
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+            </div>
+            <p class="testimonial-quote">
+              “I avoided dentists for six years out of sheer panic. Dr. Brooks walked me through my 3D scan on screen, offered quiet headphones, and used the warm-water cleaning. I didn’t feel a single sting.”
+            </p>
+            <div class="testimonial-footer">
+              <span class="patient-name">Maya R. · Verified Visit</span>
+              <span class="patient-tag">AirFlow® Hygiene</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars-row" aria-label="5 stars">
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+            </div>
+            <p class="testimonial-quote">
+              “Seeing the digital mockup before starting clear aligners made the decision effortless. Their billing coordinator verified my PPO coverage and HSA split down to the dollar before day one.”
+            </p>
+            <div class="testimonial-footer">
+              <span class="patient-name">Daniel K. · Verified Visit</span>
+              <span class="patient-tag">Clear Aligners</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars-row" aria-label="5 stars">
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+              <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.7 15.3 17.5 10 14.7 4.7 17.5 5.8 11.7 1.5 7.6 7.4 6.8"></polygon></svg>
+            </div>
+            <p class="testimonial-quote">
+              “Dr. Nair replaced an old silver filling safely with medical air filtration and biocompatible ceramic, and Dr. Vance blended the shade so perfectly I can’t even tell which tooth was treated.”
+            </p>
+            <div class="testimonial-footer">
+              <span class="patient-name">Sophia L. · Verified Visit</span>
+              <span class="patient-tag">Holistic Ceramic Care</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Insurance + Interactive FAQ Accordion -->
+        <div class="exp-lower-grid">
+          <aside class="insurance-card" aria-label="Accepted insurance and payment transparency">
+            <span class="insurance-kicker">Insurance &amp; Flexible Care</span>
+            <h3>In-network clarity with zero billing surprises</h3>
+            <p>
+              We file all PPO claims on your behalf and verify your exact out-of-pocket estimate prior to your visit. Uninsured? Ask about our Pulse Wellness Annual Plan ($32/mo).
+            </p>
+            <div class="insurers-grid">
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Delta Dental PPO
+              </div>
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Cigna &amp; Aetna
+              </div>
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                MetLife &amp; Guardian
+              </div>
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                BlueCross BlueShield
+              </div>
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                HSA / FSA Cards
+              </div>
+              <div class="insurer-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                0% APR Financing
+              </div>
+            </div>
+            <div class="billing-promise">
+              <strong>No-Surprise Guarantee:</strong> You receive a plain-English cost breakdown before any scan or procedure outside your covered preventive exam.
+            </div>
+          </aside>
+
+          <div class="faq-box">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list" id="faq-accordion">
+              <div class="faq-item open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>I feel anxious at the dentist — how do you make visits comfortable?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-panel">
+                  Every suite includes noise-cancelling headphones, warm aromatherapy towels, extra-strength topical numbing gel before any local care, and a raise-your-hand pause signal. We also offer mild nitrous relaxation and Solea® laser treatments that often require zero shots or drilling noise.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What happens during a New Patient Wellness Visit?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-panel">
+                  Your first 60-minute visit starts with an unhurried conversation with your doctor, followed by a radiation-light 3D optical tooth scan (no messy putty molds!), gentle AirFlow® biofilm hygiene, and a tour of your digital images together on screen.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Do you accept my dental insurance and HSA/FSA benefits?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-panel">
+                  Yes. We work with all major PPO plans (including Delta Dental, Cigna, Aetna, MetLife, Guardian, and BCBS) and accept HSA/FSA cards directly. Most PPO plans cover preventive cleanings and exams at 100%.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What makes Pulse a holistic &amp; biocompatible clinic?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-panel">
+                  We exclusively use BPA-free, metal-free ceramic and nano-hybrid composites, follow IAOMT SMART safety protocols for removing old mercury fillings, offer medical-grade ozone gum care, and evaluate oral health alongside airway and sleep quality.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can I book a same-day appointment for tooth pain or a chipped tooth?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-panel">
+                  Yes—we hold daily emergency buffer slots specifically for urgent toothaches, lost crowns, or chipped teeth. Select “Urgent Consultation” in the booking form below or call (555) 412-8890 for immediate triage.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Appointment Booking Form -->
+    <section class="section" id="book-visit">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Book Your Visit</span>
+          <h2>Reserve your appointment in under 60 seconds</h2>
+          <p>Select your treatment, preferred specialist, and time slot below. No upfront deposit required, and rescheduling is always free.</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Left Live Summary & Clinic Info -->
+          <div class="booking-sidebar">
+            <div class="summary-card" aria-live="polite">
+              <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Live Visit Summary
+              </h3>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span class="summary-key">Treatment</span>
+                  <span class="summary-val" id="sum-service">Comprehensive Wellness Exam &amp; 3D Scan</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Specialist</span>
+                  <span class="summary-val" id="sum-doctor">Any Available Specialist</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Visit Type</span>
+                  <span class="summary-val" id="sum-visit-type">New Patient</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Date</span>
+                  <span class="summary-val" id="sum-date">Select a date</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Time Slot</span>
+                  <span class="summary-val empty" id="sum-time">Choose a time chip →</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="clinic-info-card">
+              <h4>Pulse Dental &amp; Wellness Sanctuary</h4>
+              <div class="info-list">
+                <div class="info-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>480 Harborview Medical Way, Suite 300<br>Validated parking &amp; ground-floor elevator access</span>
+                </div>
+                <div class="info-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>Direct Care Line: (555) 412-8890<br>care@pulsedentalwellness.com</span>
+                </div>
+                <div class="info-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                  <span>Mon–Fri: 8:00 AM – 7:00 PM<br>Saturday: 9:00 AM – 4:00 PM</span>
+                </div>
+              </div>
+              <div class="reassure-note">
+                Free PPO benefit verification before you arrive · Zero cancellation fee with 24h notice.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Booking Form & Confirmation Container -->
+          <div class="booking-card">
+            <form id="booking-form" novalidate>
+              <div class="booking-form-header">
+                <h3>Patient Appointment Request</h3>
+                <p>Fields marked <span class="req">*</span> ensure instant confirmation and a personalized suite setup.</p>
+              </div>
+
+              <div class="form-grid">
+                <!-- Select Service -->
+                <div class="field-group field-full">
+                  <label class="field-label" for="booking-service">
+                    <span>Select Service / Treatment <span class="req">*</span></span>
+                  </label>
+                  <select class="field-control" id="booking-service" required>
+                    <!-- Populated via JS from treatments catalog -->
+                  </select>
+                  <span class="error-msg" id="err-service">Please choose a treatment or consultation.</span>
+                </div>
+
+                <!-- Preferred Doctor -->
+                <div class="field-group">
+                  <label class="field-label" for="booking-doctor">Preferred Doctor</label>
+                  <select class="field-control" id="booking-doctor">
+                    <option value="Any Available Specialist">Any Available Specialist</option>
+                    <option value="Dr. Elena Vance, DDS">Dr. Elena Vance, DDS (Cosmetic &amp; Restorative)</option>
+                    <option value="Dr. Marcus Chen, DMD">Dr. Marcus Chen, DMD (Aligners &amp; Ortho)</option>
+                    <option value="Dr. Priya Nair, DDS">Dr. Priya Nair, DDS (Holistic Wellness)</option>
+                    <option value="Dr. Julian Brooks, DMD">Dr. Julian Brooks, DMD (Comfort &amp; Laser)</option>
+                  </select>
+                </div>
+
+                <!-- Preferred Date -->
+                <div class="field-group">
+                  <label class="field-label" for="booking-date">
+                    <span>Preferred Date <span class="req">*</span></span>
+                  </label>
+                  <input class="field-control" type="date" id="booking-date" required>
+                  <div class="quick-dates" aria-label="Quick date options">
+                    <button type="button" class="date-shortcut" data-days="1">Tomorrow</button>
+                    <button type="button" class="date-shortcut" data-days="3">In 3 Days</button>
+                    <button type="button" class="date-shortcut" data-days="7">Next Week</button>
+                  </div>
+                  <span class="error-msg" id="err-date">Please pick today or a future appointment date.</span>
+                </div>
+
+                <!-- Visit Type -->
+                <div class="field-group field-full">
+                  <span class="field-label" id="visit-type-label"><span>Visit Type <span class="req">*</span></span></span>
+                  <div class="visit-type-group" role="radiogroup" aria-labelledby="visit-type-label">
+                    <button type="button" class="visit-chip active" role="radio" aria-checked="true" data-visit-type="New Patient">New Patient</button>
+                    <button type="button" class="visit-chip" role="radio" aria-checked="false" data-visit-type="Returning Patient">Returning Patient</button>
+                    <button type="button" class="visit-chip" role="radio" aria-checked="false" data-visit-type="Urgent Consultation">Urgent Consultation</button>
+                  </div>
+                </div>
+
+                <!-- Time Slot Picker -->
+                <div class="field-group field-full">
+                  <span class="field-label" id="time-slot-label">
+                    <span>Preferred Time Slot <span class="req">*</span></span>
+                    <span style="font-size:12px;font-weight:600;color:var(--teal-deep);" id="slot-availability-hint">6 calm-care openings available</span>
+                  </span>
+                  <div class="time-slots-grid" role="radiogroup" aria-labelledby="time-slot-label" id="time-slots-grid">
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="09:30 AM">
+                      09:30 AM
+                      <span>Morning Suite</span>
+                    </button>
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="11:00 AM">
+                      11:00 AM
+                      <span>Quiet Midday</span>
+                    </button>
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="01:30 PM">
+                      01:30 PM
+                      <span>Afternoon</span>
+                    </button>
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="02:15 PM">
+                      02:15 PM
+                      <span>Next Open Today</span>
+                    </button>
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="03:45 PM">
+                      03:45 PM
+                      <span>After Work</span>
+                    </button>
+                    <button type="button" class="time-chip" role="radio" aria-checked="false" data-time="04:30 PM">
+                      04:30 PM
+                      <span>Late Afternoon</span>
+                    </button>
+                  </div>
+                  <span class="error-msg" id="err-time">Please select a preferred time slot.</span>
+                </div>
+
+                <!-- Patient Name -->
+                <div class="field-group field-full">
+                  <label class="field-label" for="booking-name"><span>Patient Full Name <span class="req">*</span></span></label>
+                  <input class="field-control" type="text" id="booking-name" placeholder="e.g. Jordan Mercer" autocomplete="name" required>
+                  <span class="error-msg" id="err-name">Please enter your full name (at least 2 characters).</span>
+                </div>
+
+                <!-- Email -->
+                <div class="field-group">
+                  <label class="field-label" for="booking-email"><span>Email Address <span class="req">*</span></span></label>
+                  <input class="field-control" type="email" id="booking-email" placeholder="jordan@example.com" autocomplete="email" required>
+                  <span class="error-msg" id="err-email">Please enter a valid email address.</span>
+                </div>
+
+                <!-- Phone -->
+                <div class="field-group">
+                  <label class="field-label" for="booking-phone"><span>Phone Number <span class="req">*</span></span></label>
+                  <input class="field-control" type="tel" id="booking-phone" placeholder="(555) 234-5678" autocomplete="tel" required>
+                  <span class="error-msg" id="err-phone">Please enter a valid phone number (at least 7 digits).</span>
+                </div>
+
+                <!-- Notes -->
+                <div class="field-group field-full">
+                  <label class="field-label" for="booking-notes">
+                    <span>Notes or Comfort Preferences</span>
+                    <span style="font-size:12px;font-weight:500;color:var(--slate-muted);">Optional</span>
+                  </label>
+                  <div class="comfort-tags" aria-label="Quick comfort preferences">
+                    <button type="button" class="comfort-tag" data-note="Extra numbing gel requested">+ Extra Numbing Gel</button>
+                    <button type="button" class="comfort-tag" data-note="Noise-cancelling headphones">+ Quiet Headphones</button>
+                    <button type="button" class="comfort-tag" data-note="Verify PPO insurance prior to visit">+ Verify PPO Insurance</button>
+                  </div>
+                  <textarea class="field-control" id="booking-notes" placeholder="Share any dental anxiety, sensitivity areas, insurance carrier, or questions for your doctor..."></textarea>
+                </div>
+              </div>
+
+              <div class="submit-row">
+                <span class="privacy-note">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  Private &amp; encrypted patient booking
+                </span>
+                <button type="submit" class="btn btn-primary" id="booking-submit-btn">Confirm Appointment →</button>
+              </div>
+            </form>
+
+            <!-- Confirmed Appointment Card -->
+            <div class="confirm-card" id="confirm-card" aria-live="polite">
+              <div class="confirm-header">
+                <div class="confirm-check" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Your appointment is confirmed!</h3>
+                  <p>We have reserved your comfort suite and prepared your digital check-in packet.</p>
+                </div>
+              </div>
+
+              <div class="ref-banner">
+                <div>
+                  <div class="ref-label">Booking Reference Number</div>
+                  <div class="ref-code" id="conf-ref">PLS-00000</div>
+                </div>
+                <button type="button" class="copy-ref-btn" id="copy-ref-btn">Copy Reference</button>
+              </div>
+
+              <div class="receipt-grid">
+                <div class="receipt-item">
+                  <strong>Patient</strong>
+                  <span id="conf-name">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Visit Type</strong>
+                  <span id="conf-visit-type">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Selected Service</strong>
+                  <span id="conf-service">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Specialist</strong>
+                  <span id="conf-doctor">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Date</strong>
+                  <span id="conf-date">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Time Slot</strong>
+                  <span id="conf-time">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Contact</strong>
+                  <span id="conf-contact">—</span>
+                </div>
+                <div class="receipt-item">
+                  <strong>Clinic Suite</strong>
+                  <span>480 Harborview Way, Ste 300</span>
+                </div>
+              </div>
+
+              <p id="conf-notes-wrap" style="display:none;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--navy-soft);margin:0 0 22px;">
+                <strong style="color:var(--teal-deep);">Comfort Notes:</strong> <span id="conf-notes"></span>
+              </p>
+
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-primary" id="download-ics-btn">Add to Calendar (.ics)</button>
+                <button type="button" class="btn btn-secondary" id="book-another-btn">Book Another Visit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="Pulse Dental and Wellness">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="14" fill="#CCFBF1"></rect>
+              <path d="M16 14C12.5 14 10 17.2 10.6 21.3C11.3 25.8 13.7 28.4 14.9 33.8C15.5 36.4 17.8 37.5 19.3 35.6C21 33.4 22.3 29.7 24 29.7C25.7 29.7 27 33.4 28.7 35.6C30.2 37.5 32.5 36.4 33.1 33.8C34.3 28.4 36.7 25.8 37.4 21.3C38 17.2 35.5 14 32 14C28.8 14 26.8 15.8 24 15.8C21.2 15.8 19.2 14 16 14Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.3" stroke-linejoin="round"></path>
+              <polyline points="14 23 19 23 21.2 19.5 23.8 26.2 26.3 21.2 28.2 23 34 23" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name" style="color:#FFFFFF;">Pulse</span>
+              <span class="brand-sub" style="color:#99F6E4;">Dental &amp; Wellness</span>
+            </span>
+          </a>
+          <p>
+            Modern cosmetic dentistry, preventive hygiene, and holistic biocompatible care crafted around patient calm and transparency.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#treatments">Treatments &amp; Pricing</a></li>
+            <li><a href="#doctors">Our Specialists</a></li>
+            <li><a href="#experience">Patient Comfort &amp; FAQ</a></li>
+            <li><a href="#book-visit">Book an Appointment</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Hours</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 8:00 AM – 7:00 PM</li>
+            <li>Saturday: 9:00 AM – 4:00 PM</li>
+            <li>Sunday: Urgent On-Call</li>
+            <li>Same-Day Digital Scans</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Location</h4>
+          <ul class="footer-links">
+            <li>480 Harborview Medical Way, Ste 300</li>
+            <li>(555) 412-8890</li>
+            <li>care@pulsedentalwellness.com</li>
+            <li><a href="../../order.html?sample=pulse-clinic">Order a Clinic Website like this →</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Pulse Dental &amp; Wellness · Demo Showcase Site</span>
+        <span>Built by <a href="../../index.html">Vexa Studio</a> · <a href="../../order.html?sample=pulse-clinic">Order Similar Website →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TREATMENTS = {
+        'Preventive Care': [
+          {
+            id: 'Comprehensive Wellness Exam & 3D Scan',
+            title: 'Comprehensive Wellness Exam & 3D Scan',
+            duration: '60 min',
+            tech: '3D iTero® Optical Scan + Low-Dose Imaging',
+            price: '$195 · $0 with most PPO plans',
+            desc: 'An unhurried full-mouth diagnostic review using gentle optical mapping instead of putty trays.',
+            included: [
+              'Oral cancer & gum pocket screening',
+              'Full-arch 3D enamel & bite map',
+              'Chairside scan walkthrough on screen',
+              'Personalized long-term wellness plan'
+            ],
+            icon: 'shield'
+          },
+          {
+            id: 'Gentle AirFlow® Biofilm Hygiene',
+            title: 'Gentle AirFlow® Biofilm Hygiene',
+            duration: '45 min',
+            tech: 'Swiss Guided Biofilm Warm Mist',
+            price: '$165 · Usually 100% PPO Covered',
+            desc: 'A warm, gentle erythritol mist lifts plaque and coffee stains softly without cold scraping.',
+            included: [
+              'Body-temperature water mist cleaning',
+              'Piezo ultrasonic micro-polishing',
+              'Nano-hydroxyapatite enamel mineral boost',
+              'Soothing botanical lip & gum balm'
+            ],
+            icon: 'droplet'
+          },
+          {
+            id: 'Pediatric & Teen Gentle Checkup',
+            title: 'Pediatric & Teen Gentle Checkup',
+            duration: '40 min',
+            tech: 'Cavity-Detect Light + Comfort Intro',
+            price: '$135 · Family Insurance Accepted',
+            desc: 'Confidence-building preventive care designed to keep young smiles healthy and anxiety-free.',
+            included: [
+              'Show-and-tell gentle tool introduction',
+              'Light-based early enamel scan',
+              'BPA-free protective molar sealant check',
+              'Fun brushing & nutrition coaching'
+            ],
+            icon: 'heart'
+          }
+        ],
+        'Cosmetic Dentistry': [
+          {
+            id: 'Botanical Sensitivity-Free Whitening',
+            title: 'Botanical Sensitivity-Free Whitening',
+            duration: '60 min',
+            tech: 'Cold-Light LED + Desensitizing Gel',
+            price: '$380 · Includes Home Touch-Up Pen',
+            desc: 'Brighten up to 6 shades comfortably in a single session with potassium-nitrate mineral protection.',
+            included: [
+              'Custom shade photography & gum shield',
+              'Three 15-minute cold-light cycles',
+              'Post-care enamel remineralizing seal',
+              'Take-home maintenance whitening pen'
+            ],
+            icon: 'sparkle'
+          },
+          {
+            id: 'Ultra-Thin Porcelain Veneers',
+            title: 'Ultra-Thin Porcelain Veneers',
+            duration: '2 Visits (60–90 min)',
+            tech: 'Digital Smile Trial + 3D Mockup',
+            price: '$1,350 / tooth · 0% APR Financing',
+            desc: 'Hand-layered, minimal-prep ceramic veneers tailored to your facial proportions and natural translucency.',
+            included: [
+              '3D smile simulation preview before prep',
+              'Enamel-preserving conservative shaping',
+              'Master ceramist custom shading',
+              '5-year clinical craft warranty'
+            ],
+            icon: 'smile'
+          },
+          {
+            id: 'Biomimetic Composite Bonding',
+            title: 'Biomimetic Composite Bonding',
+            duration: '50 min',
+            tech: 'BPA-Free Nano-Ceramic Layering',
+            price: '$340 – $480 / tooth',
+            desc: 'Seamless single-visit artistry to close small gaps, repair chipped edges, and balance tooth symmetry.',
+            included: [
+              'Zero-drilling additive edge sculpting',
+              'Multi-shade natural enamel blending',
+              'Immediate bite polish & bite check',
+              'Stain-resistant nano-ceramic finish'
+            ],
+            icon: 'layers'
+          }
+        ],
+        'Aligners & Ortho': [
+          {
+            id: 'Clear Aligner Smile Therapy',
+            title: 'Clear Aligner Smile Therapy',
+            duration: '6–14 mos · 30 min consult',
+            tech: 'iTero® 3D Outcome Simulator',
+            price: 'From $3,200 · $149/mo HSA Eligible',
+            desc: 'Virtually invisible, scalloped comfort aligners designed by our orthodontist for predictable movement.',
+            included: [
+              'Instant before/after 3D smile simulation',
+              'Custom laser-trimmed comfort trays',
+              'Bi-monthly digital or in-suite check-ins',
+              'Complimentary final retainers & whitening'
+            ],
+            icon: 'align'
+          },
+          {
+            id: 'TMJ & Bite Harmony Relief',
+            title: 'TMJ & Bite Harmony Relief',
+            duration: '50 min',
+            tech: 'Digital Occlusal Force Mapping',
+            price: '$290 Consult · Orthotic from $650',
+            desc: 'Relieve morning jaw tension, headaches, and nighttime grinding through calibrated bite balance.',
+            included: [
+              'Digital jaw & clenching pressure scan',
+              'Custom ultra-slim comfort night guard',
+              'Trigger-point relaxation home guide',
+              'Follow-up bite calibration visit'
+            ],
+            icon: 'wave'
+          },
+          {
+            id: 'Retainer Refresh & Smile Maintenance',
+            title: 'Retainer Refresh & Smile Maintenance',
+            duration: '25 min',
+            tech: '3D Optical Scan (No Putty Molds)',
+            price: '$260 / set · Ready in 48 Hours',
+            desc: 'Protect your orthodontic investment with crystal-clear, precision-milled retainers stored digitally.',
+            included: [
+              'Fast 5-minute 3D arch scan',
+              '2 sets BPA-free clear retainers',
+              'Cloud scan saved for effortless reorders',
+              'Complimentary ultrasonic guard clean'
+            ],
+            icon: 'refresh'
+          }
+        ],
+        'Holistic Wellness': [
+          {
+            id: 'SMART Safe Amalgam Removal',
+            title: 'SMART Safe Amalgam Removal',
+            duration: '75 min',
+            tech: 'IAOMT Isolation + Medical Air Filtration',
+            price: '$390 – $540 / tooth',
+            desc: 'Strict mercury-safe removal protocol protecting both patient and clinician, restored with biocompatible ceramic.',
+            included: [
+              'High-volume aerosol & air filtration',
+              'Dental dam barrier & oxygen support',
+              'Chlorella detox pre-rinse protocol',
+              'BPA-free ceramic or composite restoration'
+            ],
+            icon: 'leaf'
+          },
+          {
+            id: 'Ozone & Laser Gum Therapy',
+            title: 'Ozone & Laser Gum Therapy',
+            duration: '45 min',
+            tech: 'Solea® Laser + Medical Ozone Water',
+            price: '$245 / quadrant',
+            desc: 'Harness oxygenating ozone and gentle laser energy to soothe inflamed gums without scalpels or sutures.',
+            included: [
+              'Microbiome gum health evaluation',
+              'Medical-grade ozonated pocket rinse',
+              'Painless laser tissue bio-stimulation',
+              'Botanical home recovery oral rinse'
+            ],
+            icon: 'sparkle'
+          },
+          {
+            id: 'Airway, Snoring & Sleep Wellness',
+            title: 'Airway, Snoring & Sleep Wellness',
+            duration: '55 min',
+            tech: '3D Airway Volume CBCT Analysis',
+            price: '$275 Evaluation · Medical Billing Support',
+            desc: 'Identify narrow airway patterns contributing to snoring or daytime fatigue with non-CPAP oral options.',
+            included: [
+              '3D nasal & pharyngeal airway scan',
+              'Custom quiet sleep appliance evaluation',
+              'Tongue posture & nasal breathing plan',
+              'Coordination with your sleep physician'
+            ],
+            icon: 'moon'
+          }
+        ]
+      };
+
+      var ICONS = {
+        shield: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>',
+        droplet: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
+        heart: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+        sparkle: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"></path></svg>',
+        smile: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>',
+        layers: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
+        align: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"></rect><line x1="8" y1="8" x2="8" y2="16"></line><line x1="12" y1="8" x2="12" y2="16"></line><line x1="16" y1="8" x2="16" y2="16"></line></svg>',
+        wave: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 5 14 19 17 12 22 12"></polyline></svg>',
+        refresh: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>',
+        leaf: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>',
+        moon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      };
+
+      var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+      // DOM elements
+      var headerEl = document.getElementById('site-header');
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var treatmentsPanel = document.getElementById('treatments-panel');
+      var serviceSelect = document.getElementById('booking-service');
+      var doctorSelect = document.getElementById('booking-doctor');
+      var dateInput = document.getElementById('booking-date');
+      var nameInput = document.getElementById('booking-name');
+      var emailInput = document.getElementById('booking-email');
+      var phoneInput = document.getElementById('booking-phone');
+      var notesInput = document.getElementById('booking-notes');
+      var bookingForm = document.getElementById('booking-form');
+      var confirmCard = document.getElementById('confirm-card');
+      var visitChips = Array.prototype.slice.call(document.querySelectorAll('.visit-chip'));
+      var timeChips = Array.prototype.slice.call(document.querySelectorAll('.time-chip'));
+      var comfortTags = Array.prototype.slice.call(document.querySelectorAll('.comfort-tag'));
+      var quickDateBtns = Array.prototype.slice.call(document.querySelectorAll('.date-shortcut'));
+
+      // Booking state
+      var state = {
+        visitType: 'New Patient',
+        timeSlot: '',
+        lastConfirmation: null
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function toISODateLocal(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        var d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function addDays(base, days) {
+        var copy = new Date(base.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function formatHumanDate(iso) {
+        if (!iso) return 'Select a date';
+        var parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function flashControl(el) {
+        if (!el) return;
+        el.classList.remove('flash-highlight');
+        void el.offsetWidth;
+        el.classList.add('flash-highlight');
+        window.setTimeout(function () {
+          el.classList.remove('flash-highlight');
+        }, 1200);
+      }
+
+      // Sticky header shadow
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 12) {
+          headerEl.classList.add('scrolled');
+        } else {
+          headerEl.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      // Mobile menu toggle
+      menuToggle.addEventListener('click', function () {
+        var isOpen = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      Array.prototype.slice.call(mobileDrawer.querySelectorAll('a')).forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Populate Service <select> cleanly from TREATMENTS
+      function populateServiceSelect() {
+        var html = '';
+        Object.keys(TREATMENTS).forEach(function (category) {
+          html += '<optgroup label="' + escapeHtml(category) + '">';
+          TREATMENTS[category].forEach(function (item) {
+            html += '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(item.title) + ' (' + escapeHtml(item.duration) + ')</option>';
+          });
+          html += '</optgroup>';
+        });
+        html += '<optgroup label="Urgent Care">';
+        html += '<option value="Same-Day Urgent Dental Relief">Same-Day Urgent Dental Relief (30–45 min)</option>';
+        html += '</optgroup>';
+        serviceSelect.innerHTML = html;
+      }
+
+      // Render active treatment tab cards
+      function renderTreatments(category, tabId) {
+        var list = TREATMENTS[category] || [];
+        treatmentsPanel.setAttribute('aria-labelledby', tabId || 'tab-preventive');
+
+        // Re-trigger animation smoothly
+        treatmentsPanel.style.animation = 'none';
+        void treatmentsPanel.offsetWidth;
+        treatmentsPanel.style.animation = '';
+
+        var cardsHtml = list.map(function (item) {
+          var bullets = item.included.map(function (line) {
+            return '<li>' + CHECK_SVG + '<span>' + escapeHtml(line) + '</span></li>';
+          }).join('');
+
+          return (
+            '<article class="treatment-card">' +
+              '<div class="treatment-top">' +
+                '<div class="treatment-icon" aria-hidden="true">' + (ICONS[item.icon] || ICONS.shield) + '</div>' +
+                '<span class="duration-pill">' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>' +
+                  escapeHtml(item.duration) +
+                '</span>' +
+              '</div>' +
+              '<h3>' + escapeHtml(item.title) + '</h3>' +
+              '<p class="treatment-desc">' + escapeHtml(item.desc) + '</p>' +
+              '<div class="treatment-meta">' +
+                '<div class="meta-row">' +
+                  '<span class="meta-label">Comfort Tech Used</span>' +
+                  '<span class="meta-val">' + escapeHtml(item.tech) + '</span>' +
+                '</div>' +
+                '<div class="meta-row">' +
+                  '<span class="meta-label">Transparent Estimate</span>' +
+                  '<span class="meta-val">' + escapeHtml(item.price) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="included-title">What’s Included</p>' +
+              '<ul class="included-list">' + bullets + '</ul>' +
+              '<button type="button" class="btn btn-primary btn-sm treatment-btn" data-book-service="' + escapeHtml(item.id) + '">' +
+                'Book This Treatment →' +
+              '</button>' +
+            '</article>'
+          );
+        }).join('');
+
+        treatmentsPanel.innerHTML = cardsHtml;
+      }
+
+      // Service Tabs click & keyboard navigation
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          tabButtons.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          renderTreatments(btn.getAttribute('data-category'), btn.id);
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          var nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+          if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            tabButtons[nextIdx].focus();
+            tabButtons[nextIdx].click();
+          }
+        });
+      });
+
+      // Delegate "Book This Treatment" clicks
+      treatmentsPanel.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-book-service]');
+        if (!btn) return;
+        var chosenService = btn.getAttribute('data-book-service');
+        ensureFormVisible();
+        serviceSelect.value = chosenService;
+        updateLiveSummary();
+        scrollToBooking();
+        window.setTimeout(function () {
+          flashControl(serviceSelect);
+        }, 350);
+      });
+
+      // "Book with Dr. ..." quick buttons
+      Array.prototype.slice.call(document.querySelectorAll('.book-doctor-btn')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var doc = btn.getAttribute('data-doctor');
+          ensureFormVisible();
+          doctorSelect.value = doc;
+          updateLiveSummary();
+          scrollToBooking();
+          window.setTimeout(function () {
+            flashControl(doctorSelect);
+          }, 350);
+        });
+      });
+
+      // Top urgent care quick trigger
+      document.getElementById('urgent-strip-btn').addEventListener('click', function () {
+        ensureFormVisible();
+        serviceSelect.value = 'Same-Day Urgent Dental Relief';
+        setVisitType('Urgent Consultation');
+        setPreferredDateOffset(0);
+        selectTimeSlot('02:15 PM');
+        updateLiveSummary();
+        scrollToBooking();
+        window.setTimeout(function () {
+          flashControl(serviceSelect);
+        }, 350);
+      });
+
+      // Hero next open slot chip
+      document.getElementById('hero-quick-slot').addEventListener('click', function () {
+        ensureFormVisible();
+        setPreferredDateOffset(0);
+        selectTimeSlot('02:15 PM');
+        updateLiveSummary();
+        scrollToBooking();
+      });
+
+      function scrollToBooking() {
+        var target = document.getElementById('book-visit');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function ensureFormVisible() {
+        confirmCard.classList.remove('visible');
+        bookingForm.style.display = 'block';
+      }
+
+      // Visit Type chips
+      function setVisitType(type) {
+        state.visitType = type;
+        visitChips.forEach(function (chip) {
+          var isMatch = chip.getAttribute('data-visit-type') === type;
+          chip.classList.toggle('active', isMatch);
+          chip.setAttribute('aria-checked', String(isMatch));
+        });
+        var hint = document.getElementById('slot-availability-hint');
+        if (type === 'Urgent Consultation') {
+          hint.textContent = 'Priority same-day relief slots highlighted';
+        } else if (type === 'Returning Patient') {
+          hint.textContent = '6 express hygiene & follow-up openings';
+        } else {
+          hint.textContent = '6 calm-care 60-min openings available';
+        }
+        updateLiveSummary();
+      }
+
+      visitChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          setVisitType(chip.getAttribute('data-visit-type'));
+        });
+      });
+
+      // Time Slot chips
+      function selectTimeSlot(timeStr) {
+        state.timeSlot = timeStr;
+        timeChips.forEach(function (chip) {
+          var isMatch = chip.getAttribute('data-time') === timeStr;
+          chip.classList.toggle('active', isMatch);
+          chip.setAttribute('aria-checked', String(isMatch));
+        });
+        clearFieldError('time');
+        updateLiveSummary();
+      }
+
+      timeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectTimeSlot(chip.getAttribute('data-time'));
+        });
+      });
+
+      // Quick Comfort Preference tags
+      comfortTags.forEach(function (tag) {
+        tag.addEventListener('click', function () {
+          var phrase = tag.getAttribute('data-note');
+          var isActive = tag.classList.toggle('active');
+          var current = notesInput.value.trim();
+          if (isActive) {
+            if (current.indexOf(phrase) === -1) {
+              notesInput.value = current ? current + '; ' + phrase : phrase;
+            }
+          } else {
+            var pieces = current.split(';').map(function (s) { return s.trim(); }).filter(function (s) {
+              return s && s !== phrase;
+            });
+            notesInput.value = pieces.join('; ');
+          }
+        });
+      });
+
+      // Date defaults & shortcuts
+      function initDates() {
+        var today = new Date();
+        var todayIso = toISODateLocal(today);
+        var tomorrowIso = toISODateLocal(addDays(today, 1));
+        dateInput.min = todayIso;
+        dateInput.value = tomorrowIso;
+      }
+
+      function setPreferredDateOffset(days) {
+        var target = addDays(new Date(), days);
+        dateInput.value = toISODateLocal(target);
+        clearFieldError('date');
+        updateLiveSummary();
+      }
+
+      quickDateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var days = Number(btn.getAttribute('data-days')) || 1;
+          setPreferredDateOffset(days);
+        });
+      });
+
+      // Live summary sync
+      function updateLiveSummary() {
+        document.getElementById('sum-service').textContent = serviceSelect.value || '—';
+        document.getElementById('sum-doctor').textContent = doctorSelect.value || 'Any Available Specialist';
+        document.getElementById('sum-visit-type').textContent = state.visitType;
+        document.getElementById('sum-date').textContent = formatHumanDate(dateInput.value);
+
+        var sumTimeEl = document.getElementById('sum-time');
+        if (state.timeSlot) {
+          sumTimeEl.textContent = state.timeSlot;
+          sumTimeEl.classList.remove('empty');
+        } else {
+          sumTimeEl.textContent = 'Choose a time chip →';
+          sumTimeEl.classList.add('empty');
+        }
+      }
+
+      serviceSelect.addEventListener('change', function () {
+        clearFieldError('service');
+        updateLiveSummary();
+      });
+
+      doctorSelect.addEventListener('change', updateLiveSummary);
+      dateInput.addEventListener('change', function () {
+        clearFieldError('date');
+        updateLiveSummary();
+      });
+
+      // FAQ Accordion
+      var faqTriggers = Array.prototype.slice.call(document.querySelectorAll('.faq-trigger'));
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.closest('.faq-item');
+          var currentlyOpen = item.classList.contains('open');
+
+          Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function (other) {
+            other.classList.remove('open');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!currentlyOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Validation helpers
+      function setFieldError(key, controlEl, show) {
+        var errEl = document.getElementById('err-' + key);
+        if (errEl) errEl.classList.toggle('visible', show);
+        if (controlEl) controlEl.classList.toggle('is-invalid', show);
+      }
+
+      function clearFieldError(key) {
+        var map = {
+          service: serviceSelect,
+          date: dateInput,
+          name: nameInput,
+          email: emailInput,
+          phone: phoneInput
+        };
+        setFieldError(key, map[key] || null, false);
+      }
+
+      nameInput.addEventListener('input', function () { clearFieldError('name'); });
+      emailInput.addEventListener('input', function () { clearFieldError('email'); });
+      phoneInput.addEventListener('input', function () { clearFieldError('phone'); });
+
+      function validateForm() {
+        var firstBad = null;
+        var valid = true;
+
+        if (!serviceSelect.value) {
+          setFieldError('service', serviceSelect, true);
+          firstBad = firstBad || serviceSelect;
+          valid = false;
+        } else {
+          setFieldError('service', serviceSelect, false);
+        }
+
+        var todayIso = toISODateLocal(new Date());
+        if (!dateInput.value || dateInput.value < todayIso) {
+          setFieldError('date', dateInput, true);
+          firstBad = firstBad || dateInput;
+          valid = false;
+        } else {
+          setFieldError('date', dateInput, false);
+        }
+
+        if (!state.timeSlot) {
+          setFieldError('time', null, true);
+          firstBad = firstBad || document.getElementById('time-slots-grid');
+          valid = false;
+        } else {
+          setFieldError('time', null, false);
+        }
+
+        var cleanName = nameInput.value.trim();
+        if (cleanName.length < 2) {
+          setFieldError('name', nameInput, true);
+          firstBad = firstBad || nameInput;
+          valid = false;
+        } else {
+          setFieldError('name', nameInput, false);
+        }
+
+        var emailVal = emailInput.value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailPattern.test(emailVal)) {
+          setFieldError('email', emailInput, true);
+          firstBad = firstBad || emailInput;
+          valid = false;
+        } else {
+          setFieldError('email', emailInput, false);
+        }
+
+        var digits = phoneInput.value.replace(/\D/g, '');
+        if (digits.length < 7) {
+          setFieldError('phone', phoneInput, true);
+          firstBad = firstBad || phoneInput;
+          valid = false;
+        } else {
+          setFieldError('phone', phoneInput, false);
+        }
+
+        if (!valid && firstBad) {
+          firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof firstBad.focus === 'function') firstBad.focus();
+        }
+        return valid;
+      }
+
+      function generateRefNumber() {
+        var num = Math.floor(10000 + Math.random() * 90000);
+        return 'PLS-' + num;
+      }
+
+      // Handle Booking Form Submission
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        var refCode = generateRefNumber();
+        var booking = {
+          ref: refCode,
+          service: serviceSelect.value,
+          doctor: doctorSelect.value,
+          visitType: state.visitType,
+          dateIso: dateInput.value,
+          dateHuman: formatHumanDate(dateInput.value),
+          time: state.timeSlot,
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          notes: notesInput.value.trim()
+        };
+
+        state.lastConfirmation = booking;
+
+        document.getElementById('conf-ref').textContent = booking.ref;
+        document.getElementById('conf-name').textContent = booking.name;
+        document.getElementById('conf-visit-type').textContent = booking.visitType;
+        document.getElementById('conf-service').textContent = booking.service;
+        document.getElementById('conf-doctor').textContent = booking.doctor;
+        document.getElementById('conf-date').textContent = booking.dateHuman;
+        document.getElementById('conf-time').textContent = booking.time;
+        document.getElementById('conf-contact').textContent = booking.phone + ' · ' + booking.email;
+
+        var notesWrap = document.getElementById('conf-notes-wrap');
+        if (booking.notes) {
+          document.getElementById('conf-notes').textContent = booking.notes;
+          notesWrap.style.display = 'block';
+        } else {
+          notesWrap.style.display = 'none';
+        }
+
+        bookingForm.style.display = 'none';
+        confirmCard.classList.add('visible');
+        confirmCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Copy Reference button
+      var copyRefBtn = document.getElementById('copy-ref-btn');
+      copyRefBtn.addEventListener('click', function () {
+        var code = document.getElementById('conf-ref').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            copyRefBtn.textContent = 'Copied ✓';
+            window.setTimeout(function () { copyRefBtn.textContent = 'Copy Reference'; }, 1800);
+          }).catch(function () {
+            copyRefBtn.textContent = code;
+          });
+        } else {
+          copyRefBtn.textContent = code;
+        }
+      });
+
+      // Generate offline .ics calendar reminder
+      document.getElementById('download-ics-btn').addEventListener('click', function () {
+        var b = state.lastConfirmation;
+        if (!b) return;
+        var ymd = b.dateIso.replace(/-/g, '');
+        var timeMatch = b.time.match(/^(\d{2}):(\d{2})\s(AM|PM)$/);
+        var hour = 9;
+        var min = 30;
+        if (timeMatch) {
+          hour = parseInt(timeMatch[1], 10);
+          min = parseInt(timeMatch[2], 10);
+          if (timeMatch[3] === 'PM' && hour !== 12) hour += 12;
+          if (timeMatch[3] === 'AM' && hour === 12) hour = 0;
+        }
+        var startStr = ymd + 'T' + String(hour).padStart(2, '0') + String(min).padStart(2, '0') + '00';
+        var endHour = hour + 1;
+        var endStr = ymd + 'T' + String(endHour).padStart(2, '0') + String(min).padStart(2, '0') + '00';
+
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Pulse Dental & Wellness//Booking//EN',
+          'BEGIN:VEVENT',
+          'UID:' + b.ref + '@pulsedentalwellness.local',
+          'DTSTART:' + startStr,
+          'DTEND:' + endStr,
+          'SUMMARY:Pulse Dental & Wellness — ' + b.service,
+          'LOCATION:480 Harborview Medical Way\\, Suite 300',
+          'DESCRIPTION:Ref ' + b.ref + ' | Specialist: ' + b.doctor + ' | Visit: ' + b.visitType,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = b.ref + '-pulse-dental.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      // Book Another Visit reset
+      document.getElementById('book-another-btn').addEventListener('click', function () {
+        bookingForm.reset();
+        initDates();
+        setVisitType('New Patient');
+        state.timeSlot = '';
+        timeChips.forEach(function (c) {
+          c.classList.remove('active');
+          c.setAttribute('aria-checked', 'false');
+        });
+        comfortTags.forEach(function (t) { t.classList.remove('active'); });
+        updateLiveSummary();
+        ensureFormVisible();
+      });
+
+      // Initialize
+      populateServiceSelect();
+      renderTreatments('Preventive Care', 'tab-preventive');
+      initDates();
+      updateLiveSummary();
+    })();
+  </script>
+</body>
+</html>

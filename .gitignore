@@ -1,0 +1,9 @@
+vexa.db
+vexa.db-wal
+vexa.db-shm
+vexa.db-journal
+__pycache__/
+*.pyc
+Thumbs.db
+Desktop.ini
+.DS_Store

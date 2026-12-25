@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenith Performance Club — Athletic Training, Conditioning &amp; Recovery</title>
+  <style>
+    :root {
+      --bg-base: #0D0F12;
+      --bg-elevated: #12151B;
+      --bg-card: #161A20;
+      --bg-card-hover: #1C2129;
+      --bg-preview: #07090B;
+      --lime: #A3E635;
+      --lime-dark: #84CC16;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --lime-soft: rgba(163, 230, 53, 0.12);
+      --lime-glow: rgba(163, 230, 53, 0.28);
+      --chalk: #F8FAFC;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --border-subtle: rgba(248, 250, 252, 0.09);
+      --border-strong: rgba(248, 250, 252, 0.18);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --warn: #FBBF24;
+      --font-display: 'Bahnschrift', 'Arial Narrow', 'Impact', 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Cascadia Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --container: 1200px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      background: var(--bg-base);
+      color: var(--chalk);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(163, 230, 53, 0.08), transparent 36%),
+        radial-gradient(circle at 12% 38%, rgba(16, 185, 129, 0.06), transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--chalk);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Vexa Studio Preview Bar */
+    .vexa-preview-bar {
+      background: var(--bg-preview);
+      border-bottom: 1px solid rgba(163, 230, 53, 0.22);
+      padding: 8px 16px;
+      font-size: 12.5px;
+      position: relative;
+      z-index: 120;
+    }
+
+    .vexa-preview-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--slate-300);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .vexa-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+      flex-shrink: 0;
+    }
+
+    .vexa-preview-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .vexa-link-back {
+      color: var(--slate-300);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .vexa-link-back:hover {
+      color: var(--chalk);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vexa-link-order {
+      color: #090B0E;
+      background: var(--lime);
+      border: 1px solid var(--lime);
+    }
+
+    .vexa-link-order:hover {
+      background: var(--lime-dark);
+      border-color: var(--lime-dark);
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--chalk);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-300);
+      transition: color var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--lime);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--chalk);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #090C10;
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 0% 100%);
+      padding-right: 26px;
+    }
+
+    .btn-primary:hover {
+      background: #BEF264;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -6px var(--lime-glow);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--chalk);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.06);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 12px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--chalk);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 16px 20px 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      color: var(--slate-200);
+    }
+
+    .mobile-nav-list a:hover {
+      background: rgba(163, 230, 53, 0.1);
+      color: var(--lime);
+    }
+
+    /* Section Foundations */
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--lime);
+      display: inline-block;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      line-height: 1.02;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 800;
+    }
+
+    .section-desc {
+      max-width: 520px;
+      color: var(--slate-400);
+      font-size: 15.5px;
+      margin: 0;
+    }
+
+    .diagonal-divider {
+      height: 28px;
+      width: 100%;
+      background: linear-gradient(
+        -45deg,
+        transparent 25%,
+        rgba(163, 230, 53, 0.12) 25%,
+        rgba(163, 230, 53, 0.12) 50%,
+        transparent 50%,
+        transparent 75%,
+        rgba(163, 230, 53, 0.12) 75%
+      );
+      background-size: 14px 14px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 76px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      background: rgba(22, 26, 32, 0.9);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .pulse-ring {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseDot 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 6.2vw, 74px);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent {
+      color: var(--lime);
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--slate-300);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 24px;
+    }
+
+    .stat-box {
+      background: rgba(22, 26, 32, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--lime);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--chalk);
+      letter-spacing: 0.02em;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--slate-400);
+      margin-top: 2px;
+    }
+
+    /* Hero Kinetic Visual & Capacity HUD */
+    .hero-visual-panel {
+      background: linear-gradient(155deg, #161A20 0%, #0E1116 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-visual-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--emerald), var(--lime));
+      border-top-right-radius: var(--radius-lg);
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate-400);
+    }
+
+    .hud-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--lime);
+      background: var(--lime-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .biomech-canvas {
+      background: #0A0C0F;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .capacity-meter-card {
+      background: rgba(13, 15, 18, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .cap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cap-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-200);
+    }
+
+    .cap-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .cap-bar-track {
+      height: 8px;
+      background: #1F252E;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .cap-bar-fill {
+      height: 100%;
+      width: 62%;
+      background: linear-gradient(90deg, var(--emerald), var(--lime));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .cap-zones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cap-zone-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      color: var(--slate-300);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    .cap-zone-btn:hover, .cap-zone-btn.active {
+      border-color: var(--lime);
+      background: rgba(163, 230, 53, 0.08);
+      color: var(--chalk);
+    }
+
+    .cap-zone-pct {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--lime);
+    }
+
+    /* Disciplines Section */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .discipline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .discipline-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 28px 28px 0;
+      border-color: transparent rgba(163, 230, 53, 0.28) transparent transparent;
+      transition: var(--transition);
+    }
+
+    .discipline-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(163, 230, 53, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .discipline-card:hover::after {
+      border-color: transparent var(--lime) transparent transparent;
+    }
+
+    .disc-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(163, 230, 53, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(163, 230, 53, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .disc-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .discipline-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--chalk);
+    }
+
+    .discipline-card p {
+      font-size: 14px;
+      color: var(--slate-400);
+      margin: 0 0 18px;
+      flex-grow: 1;
+    }
+
+    .disc-specs {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--slate-300);
+    }
+
+    .disc-specs li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .disc-specs li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--lime);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .disc-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: gap var(--transition);
+    }
+
+    .disc-jump:hover {
+      gap: 10px;
+    }
+
+    /* Interactive Schedule Section */
+    .schedule-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .schedule-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--slate-400);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--slate-300);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--chalk);
+    }
+
+    .pill-btn.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #090C10;
+    }
+
+    .pill-btn.cat-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #05120D;
+    }
+
+    .schedule-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--slate-300);
+    }
+
+    .booked-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: var(--lime-soft);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: 999px;
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .schedule-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .class-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1.5fr) minmax(0, 1fr) 150px 155px;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .class-row[data-cat="HIIT"] { border-left-color: var(--lime); }
+    .class-row[data-cat="Strength"] { border-left-color: #38BDF8; }
+    .class-row[data-cat="Recovery"] { border-left-color: var(--emerald); }
+
+    .class-row:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .class-row.is-booked {
+      border-color: rgba(163, 230, 53, 0.55);
+      background: linear-gradient(90deg, rgba(163, 230, 53, 0.06), var(--bg-card) 55%);
+    }
+
+    .class-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .class-day-tag {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.1);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .class-time {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--chalk);
+    }
+
+    .class-duration {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    .class-main-col h3 {
+      font-size: 20px;
+      margin-bottom: 5px;
+      color: var(--chalk);
+    }
+
+    .class-sub {
+      font-size: 13px;
+      color: var(--slate-400);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .cat-HIIT { background: rgba(163, 230, 53, 0.15); color: var(--lime); }
+    .cat-Strength { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; }
+    .cat-Recovery { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+
+    .class-coach-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13.5px;
+    }
+
+    .class-coach-name {
+      font-weight: 700;
+      color: var(--slate-200);
+    }
+
+    .class-zone {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    .class-spots-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .spots-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .spots-open { color: var(--emerald); }
+    .spots-low { color: var(--warn); }
+    .spots-full { color: var(--danger); }
+
+    .intensity-pips {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .pip {
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      background: #272E38;
+    }
+
+    .pip.filled {
+      background: var(--lime);
+    }
+
+    .reserve-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--lime);
+      background: transparent;
+      color: var(--lime);
+    }
+
+    .reserve-btn:hover:not(:disabled) {
+      background: var(--lime);
+      color: #090C10;
+    }
+
+    .reserve-btn.booked {
+      background: var(--lime);
+      color: #090C10;
+      border-color: var(--lime);
+    }
+
+    .reserve-btn.booked:hover {
+      background: #D9F99D;
+    }
+
+    .reserve-btn:disabled {
+      border-color: var(--border-subtle);
+      color: var(--slate-500);
+      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .empty-schedule {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--slate-400);
+    }
+
+    /* Coaches Section */
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .coach-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .coach-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(163, 230, 53, 0.45);
+    }
+
+    .coach-portrait {
+      position: relative;
+      background: #0A0C10;
+      border-bottom: 1px solid var(--border-subtle);
+      aspect-ratio: 4 / 3.5;
+      overflow: hidden;
+    }
+
+    .coach-badge-float {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(13, 15, 18, 0.88);
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 9px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .coach-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .coach-name {
+      font-size: 22px;
+      color: var(--chalk);
+      margin-bottom: 4px;
+    }
+
+    .coach-creds {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .coach-bio {
+      font-size: 13.5px;
+      color: var(--slate-400);
+      margin: 0 0 16px;
+      flex-grow: 1;
+    }
+
+    .coach-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--slate-300);
+    }
+
+    .coach-stat {
+      font-family: var(--font-mono);
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    /* Membership & Trial Pass Section */
+    .membership-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 64px;
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tier-card.featured {
+      border: 1.5px solid var(--lime);
+      background: linear-gradient(170deg, rgba(163, 230, 53, 0.08) 0%, var(--bg-card) 48%);
+      box-shadow: 0 24px 60px -24px rgba(163, 230, 53, 0.25);
+    }
+
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--lime);
+      color: #090C10;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 4px 11px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .tier-name {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .tier-sub {
+      font-size: 13.5px;
+      color: var(--slate-400);
+      margin-bottom: 20px;
+    }
+
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tier-amount {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--chalk);
+      line-height: 1;
+    }
+
+    .tier-period {
+      font-size: 13px;
+      color: var(--slate-400);
+    }
+
+    .tier-features {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--slate-300);
+      flex-grow: 1;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tier-check {
+      color: var(--lime);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Trial Pass Split Card */
+    .trial-shell {
+      background: linear-gradient(135deg, #161A20 0%, #0F1217 100%);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trial-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--lime), var(--emerald));
+    }
+
+    .trial-info h3 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      margin-bottom: 14px;
+    }
+
+    .trial-info p {
+      color: var(--slate-300);
+      font-size: 15px;
+      margin: 0 0 22px;
+    }
+
+    .trial-perks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trial-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--slate-200);
+    }
+
+    .perk-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--lime-soft);
+      border: 1px solid rgba(163, 230, 53, 0.4);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .trial-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-300);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      background: #0B0D10;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--chalk);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.16);
+    }
+
+    .form-field input.invalid,
+    .form-field select.invalid {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.05);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .selected-tier-banner {
+      grid-column: 1 / -1;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 12.5px;
+      color: var(--lime);
+      font-weight: 600;
+    }
+
+    .selected-tier-banner.visible {
+      display: flex;
+    }
+
+    .clear-tier-btn {
+      background: none;
+      border: none;
+      color: var(--slate-300);
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Confirmation Pass Card */
+    .pass-card {
+      display: none;
+      background: #0A0C10;
+      border: 1.5px solid var(--lime);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+    }
+
+    .pass-card.visible {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pass-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lime);
+      background: var(--lime-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pass-code-box {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--chalk);
+      background: #161A20;
+      padding: 6px 12px;
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      border-radius: var(--radius-sm);
+    }
+
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .pass-item-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate-400);
+    }
+
+    .pass-item-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--chalk);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .pass-barcode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #080A0C;
+      border-top: 1px solid var(--border-subtle);
+      padding: 52px 0 32px;
+      font-size: 13.5px;
+      color: var(--slate-400);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chalk);
+      margin: 0 0 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    /* Toast Notification */
+    .toast-region {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #14181F;
+      border: 1px solid var(--lime);
+      border-left: 4px solid var(--lime);
+      color: var(--chalk);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: toastIn 0.24s ease;
+    }
+
+    .toast.toast-info {
+      border-color: var(--emerald);
+      border-left-color: var(--emerald);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .disciplines-grid,
+      .coaches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .class-row {
+        grid-template-columns: 125px minmax(0, 1.3fr) minmax(0, 1fr) 130px;
+      }
+
+      .class-action-col {
+        grid-column: 1 / -1;
+      }
+
+      .tiers-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .trial-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 36px 0 58px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 60px 0;
+      }
+
+      .disciplines-grid,
+      .coaches-grid,
+      .trial-form,
+      .pass-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cap-zones {
+        grid-template-columns: 1fr;
+      }
+
+      .class-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 16px;
+      }
+
+      .trial-shell {
+        padding: 24px 18px;
+      }
+
+      .vexa-preview-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .toast-region {
+        right: 16px;
+        left: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vexa Studio Preview Bar -->
+  <div class="vexa-preview-bar" role="region" aria-label="Vexa Studio Sample Preview Bar">
+    <div class="vexa-preview-inner">
+      <div class="vexa-preview-label">
+        <span class="vexa-dot" aria-hidden="true"></span>
+        <span>Built by Vexa · Sample Preview</span>
+      </div>
+      <div class="vexa-preview-links">
+        <a class="vexa-link vexa-link-back" href="../../index.html">&larr; Back to Vexa Home</a>
+        <a class="vexa-link vexa-link-order" href="../../order.html?sample=zenith-fitness">Order Similar Website &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Zenith Performance Club Home">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="zenithBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A3E635"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <polygon points="6,4 38,4 42,10 38,40 6,40 2,34" fill="#161A20" stroke="url(#zenithBrandGrad)" stroke-width="2.2"/>
+          <polyline points="11,14 31,14 14,30 33,30" fill="none" stroke="url(#zenithBrandGrad)" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle cx="33" cy="14" r="2.2" fill="#F8FAFC"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Zenith</span>
+          <span class="brand-sub">Performance Club</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#disciplines">Disciplines</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#coaches">Coaches</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#trial-pass">Trial Pass</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#trial-pass">Claim 7-Day Pass</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#disciplines">Disciplines</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#trial-pass">Trial Pass</a></li>
+      </ul>
+      <a class="btn btn-primary" style="width: 100%;" href="#trial-pass">Claim 7-Day Pass</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            <span>OPEN DAILY 05:00 – 23:00 · BIOMETRIC LAB</span>
+          </div>
+          <h1 class="hero-title">
+            BUILT FOR <span class="accent">RELENTLESS</span> HUMAN OUTPUT.
+          </h1>
+          <p class="hero-lead">
+            Where Olympic barbell mechanics, lactate-threshold conditioning, and sub-zero contrast recovery operate under one roof. Train with live force-plate telemetry and elite performance coaches.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#trial-pass">Claim 7-Day Pass</a>
+            <a class="btn btn-secondary" href="#schedule">View Live Schedule</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-val">18,000 sq ft</div>
+              <div class="stat-label">Performance &amp; Turf Lab</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">VO2 &amp; Cryo</div>
+              <div class="stat-label">Diagnostics + Thermal Suite</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">4.9&#9733; Rating</div>
+              <div class="stat-label">840+ Verified Athletes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-layered Biomechanics SVG & Live Capacity Meter -->
+        <div class="hero-visual-panel">
+          <div class="hud-header">
+            <span>ZENITH LAB // BIOMECHANICS TELEMETRY</span>
+            <span class="hud-live-badge"><span class="pulse-ring" style="width:6px;height:6px;"></span> LIVE SYNC</span>
+          </div>
+          <div class="biomech-canvas">
+            <svg viewBox="0 0 560 360" aria-label="Kinetic athlete biomechanics and telemetry illustration">
+              <defs>
+                <linearGradient id="heroGridFade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#A3E635" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="athleteFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F8FAFC"/>
+                  <stop offset="100%" stop-color="#94A3B8"/>
+                </linearGradient>
+                <linearGradient id="limeSweep" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+                  <stop offset="60%" stop-color="#A3E635" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#A3E635" stop-opacity="1"/>
+                </linearGradient>
+                <radialGradient id="coreGlow" cx="52%" cy="48%" r="42%">
+                  <stop offset="0%" stop-color="#A3E635" stop-opacity="0.22"/>
+                  <stop offset="65%" stop-color="#10B981" stop-opacity="0.07"/>
+                  <stop offset="100%" stop-color="#0A0C0F" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Backdrop & Telemetry Grid -->
+              <rect width="560" height="360" fill="#090B0E"/>
+              <rect width="560" height="360" fill="url(#coreGlow)"/>
+              <g stroke="rgba(248,250,252,0.06)" stroke-width="1">
+                <line x1="0" y1="60" x2="560" y2="60"/>
+                <line x1="0" y1="120" x2="560" y2="120"/>
+                <line x1="0" y1="180" x2="560" y2="180"/>
+                <line x1="0" y1="240" x2="560" y2="240"/>
+                <line x1="0" y1="300" x2="560" y2="300"/>
+                <line x1="80" y1="0" x2="80" y2="360"/>
+                <line x1="160" y1="0" x2="160" y2="360"/>
+                <line x1="240" y1="0" x2="240" y2="360"/>
+                <line x1="320" y1="0" x2="320" y2="360"/>
+                <line x1="400" y1="0" x2="400" y2="360"/>
+                <line x1="480" y1="0" x2="480" y2="360"/>
+              </g>
+
+              <!-- Radar & Force Vector Rings -->
+              <circle cx="285" cy="175" r="134" fill="none" stroke="rgba(163,230,53,0.16)" stroke-dasharray="6 6" stroke-width="1.4"/>
+              <circle cx="285" cy="175" r="96" fill="none" stroke="rgba(16,185,129,0.28)" stroke-width="1.2"/>
+              <path d="M168 232 A134 134 0 0 1 402 118" fill="none" stroke="#A3E635" stroke-width="2.5"/>
+
+              <!-- Diagonal Kinetic Speed Streaks -->
+              <polygon points="35,286 245,190 250,196 42,294" fill="url(#limeSweep)" opacity="0.7"/>
+              <polygon points="75,308 265,220 268,225 80,313" fill="url(#limeSweep)" opacity="0.45"/>
+              <polygon points="340,122 520,38 525,44 345,128" fill="#10B981" opacity="0.35"/>
+
+              <!-- Ground Force Plate Baseline -->
+              <rect x="64" y="292" width="432" height="4" fill="#1E252E"/>
+              <rect x="195" y="290" width="136" height="8" rx="2" fill="#A3E635"/>
+              <path d="M210 290 Q263 246 316 290" fill="url(#heroGridFade)" stroke="#10B981" stroke-width="1.5"/>
+
+              <!-- Stylized Geometric Sprinter Silhouette -->
+              <g>
+                <!-- Head -->
+                <circle cx="332" cy="84" r="19" fill="url(#athleteFill)"/>
+                <path d="M318 76 Q336 65 348 80" fill="none" stroke="#A3E635" stroke-width="2.5"/>
+                <!-- Torso & Core -->
+                <polygon points="322,108 352,120 296,204 264,188" fill="url(#athleteFill)"/>
+                <!-- Forward Drive Arm -->
+                <polygon points="338,118 398,108 408,70 394,66 384,96 332,105" fill="#E2E8F0"/>
+                <!-- Rear Drive Arm -->
+                <polygon points="315,114 252,144 218,126 226,113 255,128 308,101" fill="#CBD5E1"/>
+                <!-- Lead Knee / Leg -->
+                <polygon points="292,198 378,204 358,282 340,280 356,218 282,212" fill="url(#athleteFill)"/>
+                <!-- Push-off Rear Leg -->
+                <polygon points="274,194 212,248 164,288 182,292 228,258 292,208" fill="#94A3B8"/>
+                <!-- Kinetic Shoe Accents -->
+                <polygon points="336,280 368,280 374,290 334,290" fill="#A3E635"/>
+                <polygon points="156,286 188,290 184,300 150,295" fill="#10B981"/>
+              </g>
+
+              <!-- Biomechanical Joint Nodes & Trajectory Lines -->
+              <g stroke="#A3E635" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.9">
+                <line x1="332" y1="84" x2="334" y2="115"/>
+                <line x1="334" y1="115" x2="282" y2="198"/>
+                <line x1="282" y1="198" x2="365" y2="210"/>
+                <line x1="365" y1="210" x2="352" y2="285"/>
+                <line x1="282" y1="198" x2="220" y2="252"/>
+                <line x1="220" y1="252" x2="170" y2="292"/>
+              </g>
+              <g fill="#0D0F12" stroke="#A3E635" stroke-width="2.4">
+                <circle cx="334" cy="115" r="5"/>
+                <circle cx="394" cy="100" r="4.5"/>
+                <circle cx="282" cy="198" r="5.5"/>
+                <circle cx="366" cy="210" r="5"/>
+                <circle cx="220" cy="252" r="4.5"/>
+              </g>
+
+              <!-- VO2 Waveform Panel Overlay -->
+              <g transform="translate(22, 22)">
+                <rect width="154" height="62" rx="6" fill="rgba(16,20,26,0.9)" stroke="rgba(163,230,53,0.35)"/>
+                <text x="12" y="20" fill="#94A3B8" font-family="Consolas, monospace" font-size="10" font-weight="700">PEAK POWER</text>
+                <text x="12" y="42" fill="#A3E635" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800">1,420 W</text>
+                <polyline points="96,46 106,40 114,44 123,24 132,36 142,18" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <g transform="translate(396, 206)">
+                <rect width="142" height="58" rx="6" fill="rgba(16,20,26,0.9)" stroke="rgba(16,185,129,0.4)"/>
+                <text x="12" y="20" fill="#94A3B8" font-family="Consolas, monospace" font-size="10" font-weight="700">VO2 MAX / HR</text>
+                <text x="12" y="42" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800">68.4 · 174 BPM</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Studio Capacity Meter -->
+          <div class="capacity-meter-card">
+            <div class="cap-top">
+              <span class="cap-title" id="capZoneTitle">Club-Wide Floor Capacity</span>
+              <span class="cap-status" id="capStatusLabel">62% · Optimal Flow</span>
+            </div>
+            <div class="cap-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" id="capProgressBar">
+              <div class="cap-bar-fill" id="capBarFill"></div>
+            </div>
+            <div class="cap-zones" role="group" aria-label="Select studio zone capacity">
+              <button type="button" class="cap-zone-btn active" data-zone="Club-Wide Floor Capacity" data-pct="62" data-note="62% · Optimal Flow">
+                <span>All Zones</span><span class="cap-zone-pct">62%</span>
+              </button>
+              <button type="button" class="cap-zone-btn" data-zone="Olympic Lifting Bays" data-pct="74" data-note="74% · 3 Platforms Open">
+                <span>Lifting Bays</span><span class="cap-zone-pct">74%</span>
+              </button>
+              <button type="button" class="cap-zone-btn" data-zone="Metabolic Turf Arena" data-pct="55" data-note="55% · Sleds &amp; Bikes Open">
+                <span>Turf Arena</span><span class="cap-zone-pct">55%</span>
+              </button>
+              <button type="button" class="cap-zone-btn" data-zone="Cryo &amp; Sauna Suite" data-pct="38" data-note="38% · Zero Wait">
+                <span>Thermal Suite</span><span class="cap-zone-pct">38%</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diagonal-divider" aria-hidden="true"></div>
+
+    <!-- Training Disciplines & Recovery Suite -->
+    <section id="disciplines">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Four Performance Pillars</div>
+            <h2>Disciplines &amp; Recovery Suite</h2>
+          </div>
+          <p class="section-desc">
+            Every training block pairs high-output mechanical loading with structured parasympathetic recovery so progress compounds week after week.
+          </p>
+        </div>
+
+        <div class="disciplines-grid">
+          <!-- Pillar 1 -->
+          <article class="discipline-card">
+            <div class="disc-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M3 15h4l3-8 4 14 3-9 2.5 3H25" stroke="#A3E635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="7" r="2.2" fill="#10B981"/>
+              </svg>
+            </div>
+            <div class="disc-tag">HIIT · Zone 4–5 Engine</div>
+            <h3>Metabolic Conditioning</h3>
+            <p>Threshold intervals combining sled pushes, assault bikes, SkiErgs, and curved sprint tracks engineered for aerobic and anaerobic power.</p>
+            <ul class="disc-specs">
+              <li>50-min high-output blocks</li>
+              <li>Live heart-rate telemetry boards</li>
+              <li>Lactate clearance pacing</li>
+            </ul>
+            <button type="button" class="disc-jump" data-filter-cat="HIIT">Filter HIIT Classes &rarr;</button>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="discipline-card">
+            <div class="disc-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="2" y="9" width="4" height="10" rx="1" fill="#A3E635"/>
+                <rect x="6.5" y="6" width="3" height="16" rx="1" fill="#10B981"/>
+                <rect x="18.5" y="6" width="3" height="16" rx="1" fill="#10B981"/>
+                <rect x="22" y="9" width="4" height="10" rx="1" fill="#A3E635"/>
+                <line x1="9.5" y1="14" x2="18.5" y2="14" stroke="#F8FAFC" stroke-width="2.6"/>
+              </svg>
+            </div>
+            <div class="disc-tag">Strength · Force Lab</div>
+            <h3>Olympic Strength</h3>
+            <p>Competition-grade Eleiko platforms with bar-velocity sensors and dual force plates for explosive clean, snatch, squat, and deadlift cycles.</p>
+            <ul class="disc-specs">
+              <li>60-min coached lifting blocks</li>
+              <li>Velocity-based load tracking</li>
+              <li>8-athlete cap per platform bay</li>
+            </ul>
+            <button type="button" class="disc-jump" data-filter-cat="Strength">Filter Strength Classes &rarr;</button>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="discipline-card">
+            <div class="disc-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="10" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M9 17c2-4 8-4 10 0M14 7v7" stroke="#A3E635" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="2.2" fill="#F8FAFC"/>
+              </svg>
+            </div>
+            <div class="disc-tag">Recovery · Joint Longevity</div>
+            <h3>Mobility &amp; Breathwork</h3>
+            <p>Controlled articular rotations, loaded end-range tissue resilience, and nasal CO2-tolerance down-regulation to restore movement quality.</p>
+            <ul class="disc-specs">
+              <li>45-min guided decompression</li>
+              <li>Thoracic &amp; hip capsule work</li>
+              <li>HRV nervous-system reset</li>
+            </ul>
+            <button type="button" class="disc-jump" data-filter-cat="Recovery">Filter Recovery Classes &rarr;</button>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="discipline-card">
+            <div class="disc-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 4v20M7 8l14 12M21 8L7 20" stroke="#A3E635" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="4" fill="#0D0F12" stroke="#10B981" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <div class="disc-tag">Recovery · Thermal Contrast</div>
+            <h3>Cold Plunge &amp; Sauna</h3>
+            <p>Dual 38&deg;F filtered cold plunges paired with a 195&deg;F Finnish cedar sauna, whole-body cryotherapy chamber, and compression boots.</p>
+            <ul class="disc-specs">
+              <li>38&deg;F Cold / 195&deg;F Sauna contrast</li>
+              <li>Guided respiratory protocols</li>
+              <li>Normatec pneumatic lounge</li>
+            </ul>
+            <button type="button" class="disc-jump" data-filter-cat="Recovery">Book Thermal Session &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Weekly Class Schedule -->
+    <section id="schedule" class="schedule-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Live Weekly Timetable</div>
+            <h2>Interactive Class Schedule</h2>
+          </div>
+          <p class="section-desc">
+            Filter by day or training intensity and reserve your spot in real time. Every session caps headcount to preserve coaching precision.
+          </p>
+        </div>
+
+        <div class="schedule-controls">
+          <div class="filter-row">
+            <div class="filter-group" id="dayFilters" role="group" aria-label="Filter schedule by day">
+              <span class="filter-label">Day</span>
+              <button type="button" class="pill-btn active" data-day="All">All</button>
+              <button type="button" class="pill-btn" data-day="Mon">Mon</button>
+              <button type="button" class="pill-btn" data-day="Tue">Tue</button>
+              <button type="button" class="pill-btn" data-day="Wed">Wed</button>
+              <button type="button" class="pill-btn" data-day="Thu">Thu</button>
+              <button type="button" class="pill-btn" data-day="Fri">Fri</button>
+              <button type="button" class="pill-btn" data-day="Sat">Sat</button>
+              <button type="button" class="pill-btn" data-day="Sun">Sun</button>
+            </div>
+            <div class="schedule-meta">
+              <span id="visibleCountLabel">Showing 14 sessions</span>
+              <span class="booked-counter" id="bookedCountBadge">Reserved: 0</span>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" id="catFilters" role="group" aria-label="Filter schedule by discipline">
+              <span class="filter-label">Focus</span>
+              <button type="button" class="pill-btn cat-pill active" data-cat="All">All</button>
+              <button type="button" class="pill-btn cat-pill" data-cat="Strength">Strength</button>
+              <button type="button" class="pill-btn cat-pill" data-cat="HIIT">HIIT</button>
+              <button type="button" class="pill-btn cat-pill" data-cat="Recovery">Recovery</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-list" id="scheduleList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Elite Coaching Roster -->
+    <section id="coaches">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Performance Faculty</div>
+            <h2>Meet Your Coaches</h2>
+          </div>
+          <p class="section-desc">
+            Former collegiate athletes, strength physiologists, and sports rehab specialists dedicated to measurable progress without burnout.
+          </p>
+        </div>
+
+        <div class="coaches-grid">
+          <!-- Coach 1 -->
+          <article class="coach-card">
+            <div class="coach-portrait">
+              <span class="coach-badge-float">Olympic Lifting</span>
+              <svg viewBox="0 0 320 280" aria-label="Stylized athlete portrait of Coach Marcus Vance">
+                <defs>
+                  <linearGradient id="c1Bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1B222C"/>
+                    <stop offset="100%" stop-color="#0B0D10"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="280" fill="url(#c1Bg)"/>
+                <polygon points="0,280 180,280 320,120 320,280" fill="rgba(163,230,53,0.1)"/>
+                <circle cx="160" cy="115" r="78" fill="none" stroke="rgba(163,230,53,0.22)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <!-- Shoulders & Compression Jersey -->
+                <path d="M52 280 C62 206, 102 186, 160 186 C218 186, 258 206, 268 280 Z" fill="#1F2732"/>
+                <path d="M126 186 L160 226 L194 186" fill="none" stroke="#A3E635" stroke-width="4"/>
+                <!-- Neck & Face -->
+                <rect x="142" y="150" width="36" height="44" rx="10" fill="#B67E5C"/>
+                <path d="M122 108 C122 72, 198 72, 198 108 L194 144 C190 166, 174 174, 160 174 C146 174, 130 166, 126 144 Z" fill="#C98E6B"/>
+                <!-- Hair & Fade -->
+                <path d="M121 106 C120 66, 200 62, 199 106 C190 86, 130 86, 121 106 Z" fill="#14181F"/>
+                <!-- Jawline & Focused Brow -->
+                <path d="M136 116 L152 120 M168 120 L184 116" stroke="#181C24" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M142 150 Q160 156 178 150" fill="none" stroke="#8C593B" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="coach-body">
+              <h3 class="coach-name">Marcus Vance</h3>
+              <div class="coach-creds">CSCS · USAW-L2 · Force Lab Director</div>
+              <p class="coach-bio">Former national weightlifting finalist specializing in bar-velocity profiling, posterior-chain power, and injury-proof squat mechanics.</p>
+              <div class="coach-footer">
+                <span>11 yrs Pro Coaching</span>
+                <span class="coach-stat">Strength &amp; Velocity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coach 2 -->
+          <article class="coach-card">
+            <div class="coach-portrait">
+              <span class="coach-badge-float">Metabolic Engine</span>
+              <svg viewBox="0 0 320 280" aria-label="Stylized athlete portrait of Coach Elena Rostova">
+                <defs>
+                  <linearGradient id="c2Bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#142322"/>
+                    <stop offset="100%" stop-color="#0B0D10"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="280" fill="url(#c2Bg)"/>
+                <polygon points="0,180 320,40 320,85 0,225" fill="rgba(16,185,129,0.12)"/>
+                <!-- High Ponytail & Hair -->
+                <path d="M188 76 C225 70, 240 120, 222 158 C210 132, 200 105, 184 96 Z" fill="#1F242D"/>
+                <!-- Athletic Tank -->
+                <path d="M68 280 C76 212, 110 190, 160 190 C210 190, 244 212, 252 280 Z" fill="#19212B"/>
+                <polygon points="118,194 142,280 112,280 96,210" fill="#10B981" opacity="0.85"/>
+                <polygon points="202,194 178,280 208,280 224,210" fill="#A3E635" opacity="0.85"/>
+                <!-- Neck & Face -->
+                <rect x="145" y="152" width="30" height="44" rx="9" fill="#E8B89A"/>
+                <path d="M126 108 C126 72, 194 72, 194 108 L190 142 C186 163, 173 171, 160 171 C147 171, 134 163, 130 142 Z" fill="#F2C6AA"/>
+                <path d="M124 108 C124 68, 196 68, 196 108 C184 82, 136 82, 124 108 Z" fill="#232833"/>
+                <path d="M138 116 L152 119 M168 119 L182 116" stroke="#232833" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M148 149 Q160 154 172 149" fill="none" stroke="#B67F62" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="coach-body">
+              <h3 class="coach-name">Elena Rostova</h3>
+              <div class="coach-creds">MS Exercise Physiology · EXOS-XPS</div>
+              <p class="coach-bio">Ex-D1 400m hurdler engineering threshold conditioning blocks, VO2 max interval progressions, and hybrid race prep.</p>
+              <div class="coach-footer">
+                <span>VO2 Lab Lead</span>
+                <span class="coach-stat">HIIT &amp; Sprint</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coach 3 -->
+          <article class="coach-card">
+            <div class="coach-portrait">
+              <span class="coach-badge-float">Rehab &amp; Mobility</span>
+              <svg viewBox="0 0 320 280" aria-label="Stylized athlete portrait of Coach Devon Brooks">
+                <defs>
+                  <linearGradient id="c3Bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1E242E"/>
+                    <stop offset="100%" stop-color="#0B0D10"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="280" fill="url(#c3Bg)"/>
+                <circle cx="160" cy="130" r="95" fill="none" stroke="rgba(163,230,53,0.18)" stroke-width="2"/>
+                <!-- Athletic Zip Jacket -->
+                <path d="M56 280 C66 206, 108 188, 160 188 C212 188, 254 206, 264 280 Z" fill="#171C23"/>
+                <line x1="160" y1="194" x2="160" y2="280" stroke="#A3E635" stroke-width="3"/>
+                <path d="M126 188 L142 204 L178 204 L194 188" fill="none" stroke="#F8FAFC" stroke-width="2.2"/>
+                <!-- Neck & Face -->
+                <rect x="142" y="150" width="36" height="44" rx="10" fill="#784C35"/>
+                <path d="M122 108 C122 72, 198 72, 198 108 L194 143 C190 165, 174 174, 160 174 C146 174, 130 165, 126 143 Z" fill="#8C593E"/>
+                <!-- Locs / Textured Crown -->
+                <path d="M120 106 C118 68, 202 68, 200 106 C192 88, 128 88, 120 106 Z" fill="#13161C"/>
+                <circle cx="132" cy="78" r="9" fill="#13161C"/>
+                <circle cx="150" cy="72" r="10" fill="#13161C"/>
+                <circle cx="170" cy="72" r="10" fill="#13161C"/>
+                <circle cx="188" cy="78" r="9" fill="#13161C"/>
+                <!-- Athletic Beard & Brow -->
+                <path d="M127 136 C132 167, 188 167, 193 136 C188 158, 132 158, 127 136 Z" fill="#15181F"/>
+                <path d="M138 115 L152 118 M168 118 L182 115" stroke="#15181F" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="coach-body">
+              <h3 class="coach-name">Dr. Devon Brooks</h3>
+              <div class="coach-creds">DPT · FRCms · Kinetic Rehab</div>
+              <p class="coach-bio">Doctor of Physical Therapy rebuilding rotational spine mechanics, shoulder stability, and pain-free deep ranges under load.</p>
+              <div class="coach-footer">
+                <span>Sports Med Specialist</span>
+                <span class="coach-stat">Mobility &amp; Prehab</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coach 4 -->
+          <article class="coach-card">
+            <div class="coach-portrait">
+              <span class="coach-badge-float">Thermal &amp; Breath</span>
+              <svg viewBox="0 0 320 280" aria-label="Stylized athlete portrait of Coach Kenji Sato">
+                <defs>
+                  <linearGradient id="c4Bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#17222B"/>
+                    <stop offset="100%" stop-color="#0B0D10"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="280" fill="url(#c4Bg)"/>
+                <path d="M0 230 Q160 175 320 230 L320 280 L0 280 Z" fill="rgba(16,185,129,0.14)"/>
+                <!-- Hoodie Collar & Performance Tee -->
+                <path d="M62 280 C70 208, 108 188, 160 188 C212 188, 250 208, 258 280 Z" fill="#1E2530"/>
+                <path d="M126 190 C138 214, 182 214, 194 190" fill="none" stroke="#10B981" stroke-width="3.5"/>
+                <!-- Neck & Face -->
+                <rect x="143" y="151" width="34" height="44" rx="10" fill="#DBA984"/>
+                <path d="M124 108 C124 72, 196 72, 196 108 L192 143 C188 164, 173 172, 160 172 C147 172, 132 164, 128 143 Z" fill="#E8B792"/>
+                <!-- Swept Hair -->
+                <path d="M122 108 C120 68, 184 56, 200 94 C196 104, 188 94, 174 88 C154 80, 132 88, 122 108 Z" fill="#141820"/>
+                <path d="M138 117 L153 119 M167 119 L182 117" stroke="#1A1E26" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M148 149 Q160 153 172 149" fill="none" stroke="#A67452" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="coach-body">
+              <h3 class="coach-name">Kenji Sato</h3>
+              <div class="coach-creds">NASM-PES · Breath &amp; Thermal Lead</div>
+              <p class="coach-bio">Ultra-endurance athlete guiding contrast cold immersion, Finnish sauna adaptation, and parasympathetic HRV recovery protocols.</p>
+              <div class="coach-footer">
+                <span>9 yrs Contrast Coaching</span>
+                <span class="coach-stat">Cryo &amp; Breathwork</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Tiers & Interactive Trial Pass Form -->
+    <section id="membership" class="membership-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Club Access Plans</div>
+            <h2>Membership Tiers</h2>
+          </div>
+          <p class="section-desc">
+            Zero annual lock-in contracts. Every tier includes Locker Valet, electrolyte bar access, and biometric performance tracking.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <!-- Tier 1 -->
+          <article class="tier-card">
+            <h3 class="tier-name">Foundation</h3>
+            <p class="tier-sub">Open lab access + baseline analytics</p>
+            <div class="tier-price">
+              <span class="tier-amount">$189</span>
+              <span class="tier-period">/ month</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check">&#10003;</span> Unlimited 18,000 sq ft Strength &amp; Turf Lab</li>
+              <li><span class="tier-check">&#10003;</span> 4 coached Strength or HIIT classes / mo</li>
+              <li><span class="tier-check">&#10003;</span> Onboarding Force-Plate Movement Screen</li>
+              <li><span class="tier-check">&#10003;</span> Complimentary Normatec recovery lounge</li>
+            </ul>
+            <button type="button" class="btn btn-secondary select-tier-btn" data-tier="Foundation ($189/mo)" data-goal="Strength & Power">Select Foundation</button>
+          </article>
+
+          <!-- Tier 2 -->
+          <article class="tier-card featured">
+            <span class="tier-tag">Most Popular</span>
+            <h3 class="tier-name">Apex Unlimited</h3>
+            <p class="tier-sub">All classes + full Thermal Recovery Suite</p>
+            <div class="tier-price">
+              <span class="tier-amount">$279</span>
+              <span class="tier-period">/ month</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check">&#10003;</span> Unlimited Strength, HIIT &amp; Mobility classes</li>
+              <li><span class="tier-check">&#10003;</span> Unlimited Cold Plunge (38&deg;F) &amp; Sauna (195&deg;F)</li>
+              <li><span class="tier-check">&#10003;</span> Quarterly VO2 Max &amp; Lactate Threshold test</li>
+              <li><span class="tier-check">&#10003;</span> Priority 7-day advance class booking</li>
+              <li><span class="tier-check">&#10003;</span> 2 guest day passes every month</li>
+            </ul>
+            <button type="button" class="btn btn-primary select-tier-btn" data-tier="Apex Unlimited ($279/mo)" data-goal="Full Apex Assessment">Claim With 7-Day Trial</button>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="tier-card">
+            <h3 class="tier-name">Black Lab Private</h3>
+            <p class="tier-sub">1-on-1 coaching + custom periodization</p>
+            <div class="tier-price">
+              <span class="tier-amount">$490</span>
+              <span class="tier-period">/ month</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check">&#10003;</span> Everything inside Apex Unlimited</li>
+              <li><span class="tier-check">&#10003;</span> 4 private 1-on-1 performance coach sessions</li>
+              <li><span class="tier-check">&#10003;</span> Monthly Whole-Body Cryo &amp; DEXA review</li>
+              <li><span class="tier-check">&#10003;</span> Dedicated overnight locker &amp; gear laundry</li>
+            </ul>
+            <button type="button" class="btn btn-secondary select-tier-btn" data-tier="Black Lab Private ($490/mo)" data-goal="Athletic Speed & VO2">Select Black Lab</button>
+          </article>
+        </div>
+
+        <!-- Interactive 7-Day Trial Pass Form -->
+        <div class="trial-shell" id="trial-pass">
+          <div class="trial-info">
+            <div class="eyebrow">All-Access Lab Guest Pass</div>
+            <h3>Claim Your 7-Day Trial Pass</h3>
+            <p>
+              Experience Zenith before committing. Your digital guest pass unlocks open lifting bays, two coached classes, a contrast sauna/plunge session, and a 20-minute coach movement assessment.
+            </p>
+            <ul class="trial-perks">
+              <li><span class="perk-badge">01</span> Instant digital pass code issued on submission</li>
+              <li><span class="perk-badge">02</span> 7 consecutive days starting on your first check-in</li>
+              <li><span class="perk-badge">03</span> Zero credit card required to activate guest access</li>
+            </ul>
+          </div>
+
+          <div>
+            <form class="trial-form" id="trialForm" novalidate>
+              <div class="selected-tier-banner" id="selectedTierBanner">
+                <span id="selectedTierText">Interested Tier: Apex Unlimited</span>
+                <button type="button" class="clear-tier-btn" id="clearTierBtn">Clear</button>
+              </div>
+
+              <div class="form-field">
+                <label for="trialName">Full Name *</label>
+                <input id="trialName" name="name" type="text" placeholder="Jordan Mercer" autocomplete="name" required>
+                <span class="field-error" id="errName"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="trialEmail">Email Address *</label>
+                <input id="trialEmail" name="email" type="email" placeholder="jordan@example.com" autocomplete="email" required>
+                <span class="field-error" id="errEmail"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="trialPhone">Phone Number *</label>
+                <input id="trialPhone" name="phone" type="tel" placeholder="(555) 392-4810" autocomplete="tel" required>
+                <span class="field-error" id="errPhone"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="trialGoal">Primary Goal *</label>
+                <select id="trialGoal" name="goal" required>
+                  <option value="">Choose focus...</option>
+                  <option value="Strength & Power">Strength &amp; Power</option>
+                  <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
+                  <option value="Athletic Speed & VO2">Athletic Speed &amp; VO2</option>
+                  <option value="Mobility & Recovery">Mobility &amp; Recovery</option>
+                  <option value="Full Apex Assessment">Full Apex Assessment</option>
+                </select>
+                <span class="field-error" id="errGoal"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="trialTime">Preferred Assessment Time *</label>
+                <select id="trialTime" name="time" required>
+                  <option value="">Select preferred window...</option>
+                  <option value="Early Morning (05:30 – 08:30)">Early Morning (05:30 – 08:30)</option>
+                  <option value="Midday Lab (11:30 – 14:30)">Midday Lab (11:30 – 14:30)</option>
+                  <option value="Evening Peak (17:00 – 20:30)">Evening Peak (17:00 – 20:30)</option>
+                  <option value="Weekend Session (08:00 – 13:00)">Weekend Session (08:00 – 13:00)</option>
+                </select>
+                <span class="field-error" id="errTime"></span>
+              </div>
+
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 14px 24px;">
+                  Generate Instant 7-Day Pass &rarr;
+                </button>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation Pass Card -->
+            <div class="pass-card" id="passCard" aria-live="polite">
+              <div class="pass-top">
+                <span class="pass-status">&#10003; 7-DAY PASS ACTIVATED</span>
+                <span class="pass-code-box" id="passCodeDisplay">ZNT-7D-0000</span>
+              </div>
+              <div class="pass-grid">
+                <div>
+                  <div class="pass-item-label">Athlete Name</div>
+                  <div class="pass-item-val" id="passNameVal">—</div>
+                </div>
+                <div>
+                  <div class="pass-item-label">Primary Goal</div>
+                  <div class="pass-item-val" id="passGoalVal">—</div>
+                </div>
+                <div>
+                  <div class="pass-item-label">Assessment Window</div>
+                  <div class="pass-item-val" id="passTimeVal">—</div>
+                </div>
+                <div>
+                  <div class="pass-item-label">Contact Verified</div>
+                  <div class="pass-item-val" id="passContactVal">—</div>
+                </div>
+              </div>
+              <div class="pass-barcode-row">
+                <svg width="150" height="34" viewBox="0 0 150 34" aria-hidden="true">
+                  <rect width="150" height="34" fill="#161A20" rx="3"/>
+                  <g fill="#A3E635">
+                    <rect x="8" y="6" width="3" height="22"/>
+                    <rect x="14" y="6" width="1.5" height="22"/>
+                    <rect x="19" y="6" width="4" height="22"/>
+                    <rect x="27" y="6" width="2" height="22"/>
+                    <rect x="33" y="6" width="5" height="22"/>
+                    <rect x="42" y="6" width="1.5" height="22"/>
+                    <rect x="47" y="6" width="3" height="22"/>
+                    <rect x="54" y="6" width="2" height="22"/>
+                    <rect x="60" y="6" width="4.5" height="22"/>
+                    <rect x="68" y="6" width="1.5" height="22"/>
+                    <rect x="74" y="6" width="3" height="22"/>
+                    <rect x="81" y="6" width="5" height="22"/>
+                    <rect x="90" y="6" width="2" height="22"/>
+                    <rect x="96" y="6" width="3.5" height="22"/>
+                    <rect x="103" y="6" width="1.5" height="22"/>
+                    <rect x="109" y="6" width="4" height="22"/>
+                    <rect x="117" y="6" width="2" height="22"/>
+                    <rect x="123" y="6" width="3" height="22"/>
+                    <rect x="130" y="6" width="4" height="22"/>
+                    <rect x="138" y="6" width="2.5" height="22"/>
+                  </g>
+                </svg>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="copyPassBtn">Copy Pass Code</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="resetPassBtn">Register Another</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 14px;">
+            <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+              <polygon points="6,4 38,4 42,10 38,40 6,40 2,34" fill="#161A20" stroke="#A3E635" stroke-width="2.2"/>
+              <polyline points="11,14 31,14 14,30 33,30" fill="none" stroke="#A3E635" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Zenith</span>
+              <span class="brand-sub">Performance Club</span>
+            </span>
+          </div>
+          <p style="margin: 0; max-width: 300px;">
+            410 Foundry District, Suite 100<br>
+            Mon–Sun · 05:00 – 23:00<br>
+            concierge@zenithclub.fit · (555) 840-2910
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Training</h4>
+          <ul class="footer-links">
+            <li><a href="#disciplines">Metabolic Conditioning</a></li>
+            <li><a href="#disciplines">Olympic Strength Lab</a></li>
+            <li><a href="#disciplines">Mobility &amp; Breathwork</a></li>
+            <li><a href="#disciplines">Cold Plunge &amp; Sauna</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Club</h4>
+          <ul class="footer-links">
+            <li><a href="#schedule">Weekly Schedule</a></li>
+            <li><a href="#coaches">Performance Coaches</a></li>
+            <li><a href="#membership">Membership Tiers</a></li>
+            <li><a href="#trial-pass">7-Day Trial Pass</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Sample Website</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html">&larr; Back to Vexa Studio</a></li>
+            <li><a href="../../order.html?sample=zenith-fitness">Order a Fitness Site Like This &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zenith Performance Club. Sample showcase built by Vexa.</span>
+        <span style="font-family: var(--font-mono); color: var(--lime);">DESIGNED FOR PEAK OUTPUT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Mobile Navigation Drawer
+      var mobileToggle = document.getElementById('mobileToggle');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileToggle.addEventListener('click', function () {
+        var isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMobileDrawer);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeMobileDrawer();
+        }
+      });
+
+      // Live Capacity Zone Switcher
+      var capZoneTitle = document.getElementById('capZoneTitle');
+      var capStatusLabel = document.getElementById('capStatusLabel');
+      var capBarFill = document.getElementById('capBarFill');
+      var capProgressBar = document.getElementById('capProgressBar');
+      var zoneButtons = document.querySelectorAll('.cap-zone-btn');
+
+      zoneButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          zoneButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var zone = btn.getAttribute('data-zone');
+          var pct = btn.getAttribute('data-pct');
+          var note = btn.getAttribute('data-note');
+          capZoneTitle.textContent = zone;
+          capStatusLabel.textContent = note;
+          capBarFill.style.width = pct + '%';
+          capProgressBar.setAttribute('aria-valuenow', pct);
+        });
+      });
+
+      // Toast Notification Helper
+      var toastRegion = document.getElementById('toastRegion');
+
+      function showToast(message, variant) {
+        var toast = document.createElement('div');
+        toast.className = 'toast' + (variant === 'info' ? ' toast-info' : '');
+        toast.setAttribute('role', 'status');
+
+        var icon = document.createElement('span');
+        icon.style.color = variant === 'info' ? '#10B981' : '#A3E635';
+        icon.textContent = variant === 'info' ? '●' : '✓';
+
+        var text = document.createElement('span');
+        text.textContent = message;
+
+        toast.appendChild(icon);
+        toast.appendChild(text);
+        toastRegion.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 220);
+        }, 3200);
+      }
+
+      // Weekly Class Schedule Data & Interactive Filtering
+      var scheduleData = [
+        { id: 'c1', day: 'Mon', time: '06:00 AM', duration: '50 min', name: 'Apex Engine 50', cat: 'HIIT', intensity: 5, coach: 'Elena Rostova', zone: 'Metabolic Turf Arena', spots: 4, booked: false },
+        { id: 'c2', day: 'Mon', time: '05:30 PM', duration: '60 min', name: 'Olympic Clean & Squat', cat: 'Strength', intensity: 4, coach: 'Marcus Vance', zone: 'Platform Bay A', spots: 3, booked: false },
+        { id: 'c3', day: 'Tue', time: '07:00 AM', duration: '45 min', name: 'Spine & Hip Mechanics', cat: 'Recovery', intensity: 2, coach: 'Dr. Devon Brooks', zone: 'Mobility Loft', spots: 6, booked: false },
+        { id: 'c4', day: 'Tue', time: '06:00 PM', duration: '50 min', name: 'Lactate Sled Circuit', cat: 'HIIT', intensity: 5, coach: 'Elena Rostova', zone: 'Metabolic Turf Arena', spots: 2, booked: false },
+        { id: 'c5', day: 'Wed', time: '06:30 AM', duration: '60 min', name: 'Velocity Deadlift Lab', cat: 'Strength', intensity: 4, coach: 'Marcus Vance', zone: 'Force Plate Bay', spots: 5, booked: false },
+        { id: 'c6', day: 'Wed', time: '07:15 PM', duration: '45 min', name: 'Contrast Plunge & Breath', cat: 'Recovery', intensity: 2, coach: 'Kenji Sato', zone: 'Thermal Contrast Suite', spots: 3, booked: false },
+        { id: 'c7', day: 'Thu', time: '06:00 AM', duration: '50 min', name: 'VO2 Max Repeats', cat: 'HIIT', intensity: 5, coach: 'Elena Rostova', zone: 'MetLab Studio', spots: 5, booked: false },
+        { id: 'c8', day: 'Thu', time: '05:45 PM', duration: '60 min', name: 'Upper Power & Snatch', cat: 'Strength', intensity: 4, coach: 'Marcus Vance', zone: 'Platform Bay B', spots: 2, booked: false },
+        { id: 'c9', day: 'Fri', time: '07:00 AM', duration: '50 min', name: 'Hybrid Turf Gauntlet', cat: 'HIIT', intensity: 5, coach: 'Elena Rostova', zone: 'Metabolic Turf Arena', spots: 1, booked: false },
+        { id: 'c10', day: 'Fri', time: '05:30 PM', duration: '45 min', name: 'Fascia & Down-Regulation', cat: 'Recovery', intensity: 1, coach: 'Dr. Devon Brooks', zone: 'Mobility Loft', spots: 7, booked: false },
+        { id: 'c11', day: 'Sat', time: '08:30 AM', duration: '60 min', name: 'Weekend Barbell Complex', cat: 'Strength', intensity: 4, coach: 'Marcus Vance', zone: 'Platform Bay A', spots: 4, booked: false },
+        { id: 'c12', day: 'Sat', time: '10:00 AM', duration: '55 min', name: 'Team Engine Throwdown', cat: 'HIIT', intensity: 5, coach: 'Elena Rostova', zone: 'Metabolic Turf Arena', spots: 0, booked: false },
+        { id: 'c13', day: 'Sun', time: '09:30 AM', duration: '50 min', name: 'Sunday Contrast & Sauna', cat: 'Recovery', intensity: 2, coach: 'Kenji Sato', zone: 'Thermal Contrast Suite', spots: 4, booked: false },
+        { id: 'c14', day: 'Sun', time: '11:00 AM', duration: '45 min', name: 'End-Range Joint Armor', cat: 'Recovery', intensity: 2, coach: 'Dr. Devon Brooks', zone: 'Mobility Loft', spots: 8, booked: false }
+      ];
+
+      var selectedDay = 'All';
+      var selectedCat = 'All';
+
+      var scheduleList = document.getElementById('scheduleList');
+      var dayFilterBtns = document.querySelectorAll('#dayFilters .pill-btn');
+      var catFilterBtns = document.querySelectorAll('#catFilters .pill-btn');
+      var visibleCountLabel = document.getElementById('visibleCountLabel');
+      var bookedCountBadge = document.getElementById('bookedCountBadge');
+
+      function updateBookedCounter() {
+        var totalBooked = scheduleData.filter(function (item) { return item.booked; }).length;
+        bookedCountBadge.textContent = 'Reserved: ' + totalBooked;
+      }
+
+      function renderIntensityPips(level) {
+        var html = '<div class="intensity-pips" aria-label="Intensity ' + level + ' of 5">';
+        for (var i = 1; i <= 5; i++) {
+          html += '<span class="pip' + (i <= level ? ' filled' : '') + '"></span>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderSchedule() {
+        var filtered = scheduleData.filter(function (item) {
+          var matchDay = selectedDay === 'All' || item.day === selectedDay;
+          var matchCat = selectedCat === 'All' || item.cat === selectedCat;
+          return matchDay && matchCat;
+        });
+
+        visibleCountLabel.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' session' : ' sessions');
+        updateBookedCounter();
+
+        if (filtered.length === 0) {
+          scheduleList.innerHTML =
+            '<div class="empty-schedule">' +
+            '<p style="margin:0 0 12px; color:#E2E8F0; font-weight:700;">No classes match ' + selectedDay + ' + ' + selectedCat + '.</p>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Show All Sessions</button>' +
+            '</div>';
+          var resetBtn = document.getElementById('resetFiltersBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              setFilters('All', 'All');
+            });
+          }
+          return;
+        }
+
+        scheduleList.innerHTML = filtered.map(function (cls) {
+          var spotsClass = cls.spots === 0 && !cls.booked ? 'spots-full' : (cls.spots <= 2 ? 'spots-low' : 'spots-open');
+          var spotsLabel = cls.booked
+            ? 'Spot Confirmed'
+            : (cls.spots === 0 ? 'Class Full' : cls.spots + (cls.spots === 1 ? ' spot left' : ' spots left'));
+
+          var btnDisabled = cls.spots === 0 && !cls.booked ? ' disabled' : '';
+          var btnText = cls.booked ? 'Reserved ✓ (Cancel)' : (cls.spots === 0 ? 'Full' : 'Reserve Spot');
+
+          return (
+            '<article class="class-row' + (cls.booked ? ' is-booked' : '') + '" data-cat="' + cls.cat + '">' +
+              '<div class="class-time-col">' +
+                '<span class="class-day-tag">' + cls.day.toUpperCase() + '</span>' +
+                '<span class="class-time">' + cls.time + '</span>' +
+                '<span class="class-duration">' + cls.duration + '</span>' +
+              '</div>' +
+              '<div class="class-main-col">' +
+                '<h3>' + cls.name + '</h3>' +
+                '<div class="class-sub">' +
+                  '<span class="cat-badge cat-' + cls.cat + '">' + cls.cat + '</span>' +
+                  '<span>Intensity ' + cls.intensity + '/5</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="class-coach-col">' +
+                '<span class="class-coach-name">' + cls.coach + '</span>' +
+                '<span class="class-zone">' + cls.zone + '</span>' +
+              '</div>' +
+              '<div class="class-spots-col">' +
+                '<span class="spots-text ' + spotsClass + '">' + spotsLabel + '</span>' +
+                renderIntensityPips(cls.intensity) +
+              '</div>' +
+              '<div class="class-action-col">' +
+                '<button type="button" class="reserve-btn' + (cls.booked ? ' booked' : '') + '" data-id="' + cls.id + '"' + btnDisabled + '>' +
+                  btnText +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function setFilters(day, cat) {
+        if (day !== null) {
+          selectedDay = day;
+          dayFilterBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-day') === day);
+          });
+        }
+        if (cat !== null) {
+          selectedCat = cat;
+          catFilterBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+          });
+        }
+        renderSchedule();
+      }
+
+      dayFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFilters(btn.getAttribute('data-day'), null);
+        });
+      });
+
+      catFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFilters(null, btn.getAttribute('data-cat'));
+        });
+      });
+
+      scheduleList.addEventListener('click', function (event) {
+        var btn = event.target.closest('.reserve-btn');
+        if (!btn || btn.disabled) return;
+        var id = btn.getAttribute('data-id');
+        var target = scheduleData.find(function (c) { return c.id === id; });
+        if (!target) return;
+
+        if (target.booked) {
+          target.booked = false;
+          target.spots += 1;
+          showToast('Cancelled reservation for ' + target.name + ' (' + target.day + ' ' + target.time + ').', 'info');
+        } else if (target.spots > 0) {
+          target.booked = true;
+          target.spots -= 1;
+          showToast('Spot reserved: ' + target.name + ' · ' + target.day + ' ' + target.time + '.', 'success');
+        }
+        renderSchedule();
+      });
+
+      // Jump from Discipline Cards directly into Filtered Schedule
+      document.querySelectorAll('.disc-jump').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter-cat');
+          setFilters('All', cat);
+          var schedEl = document.getElementById('schedule');
+          if (schedEl) {
+            schedEl.scrollIntoView({ behavior: 'smooth' });
+          }
+          showToast('Filtered schedule to ' + cat + ' sessions.', 'info');
+        });
+      });
+
+      renderSchedule();
+
+      // Membership Tier Selection -> Pre-fill Trial Pass Form
+      var selectedTierBanner = document.getElementById('selectedTierBanner');
+      var selectedTierText = document.getElementById('selectedTierText');
+      var clearTierBtn = document.getElementById('clearTierBtn');
+      var trialGoal = document.getElementById('trialGoal');
+      var trialName = document.getElementById('trialName');
+
+      document.querySelectorAll('.select-tier-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tierName = btn.getAttribute('data-tier');
+          var suggestedGoal = btn.getAttribute('data-goal');
+          selectedTierText.textContent = 'Selected Membership Interest: ' + tierName;
+          selectedTierBanner.classList.add('visible');
+          if (suggestedGoal) {
+            trialGoal.value = suggestedGoal;
+          }
+          var trialEl = document.getElementById('trial-pass');
+          if (trialEl) {
+            trialEl.scrollIntoView({ behavior: 'smooth' });
+          }
+          setTimeout(function () {
+            if (trialName) trialName.focus();
+          }, 350);
+        });
+      });
+
+      clearTierBtn.addEventListener('click', function () {
+        selectedTierBanner.classList.remove('visible');
+      });
+
+      // Interactive Trial Pass Form Validation & Pass Code Generator
+      var trialForm = document.getElementById('trialForm');
+      var passCard = document.getElementById('passCard');
+      var trialEmail = document.getElementById('trialEmail');
+      var trialPhone = document.getElementById('trialPhone');
+      var trialTime = document.getElementById('trialTime');
+
+      var errName = document.getElementById('errName');
+      var errEmail = document.getElementById('errEmail');
+      var errPhone = document.getElementById('errPhone');
+      var errGoal = document.getElementById('errGoal');
+      var errTime = document.getElementById('errTime');
+
+      var passCodeDisplay = document.getElementById('passCodeDisplay');
+      var passNameVal = document.getElementById('passNameVal');
+      var passGoalVal = document.getElementById('passGoalVal');
+      var passTimeVal = document.getElementById('passTimeVal');
+      var passContactVal = document.getElementById('passContactVal');
+      var copyPassBtn = document.getElementById('copyPassBtn');
+      var resetPassBtn = document.getElementById('resetPassBtn');
+
+      function setFieldError(inputEl, errorEl, msg) {
+        errorEl.textContent = msg;
+        if (msg) {
+          inputEl.classList.add('invalid');
+          inputEl.setAttribute('aria-invalid', 'true');
+        } else {
+          inputEl.classList.remove('invalid');
+          inputEl.removeAttribute('aria-invalid');
+        }
+      }
+
+      [
+        [trialName, errName],
+        [trialEmail, errEmail],
+        [trialPhone, errPhone],
+        [trialGoal, errGoal],
+        [trialTime, errTime]
+      ].forEach(function (pair) {
+        pair[0].addEventListener('input', function () {
+          setFieldError(pair[0], pair[1], '');
+        });
+        pair[0].addEventListener('change', function () {
+          setFieldError(pair[0], pair[1], '');
+        });
+      });
+
+      function generatePassCode() {
+        var num = Math.floor(1000 + Math.random() * 9000);
+        var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        var tag = letters.charAt(Math.floor(Math.random() * letters.length)) +
+                  letters.charAt(Math.floor(Math.random() * letters.length));
+        return 'ZNT-' + tag + '-' + num;
+      }
+
+      trialForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var valid = true;
+
+        var nameVal = trialName.value.trim();
+        var emailVal = trialEmail.value.trim();
+        var phoneVal = trialPhone.value.trim();
+        var goalVal = trialGoal.value;
+        var timeVal = trialTime.value;
+
+        if (nameVal.length < 2) {
+          setFieldError(trialName, errName, 'Enter your full name.');
+          valid = false;
+        } else {
+          setFieldError(trialName, errName, '');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+          setFieldError(trialEmail, errEmail, 'Enter a valid email address.');
+          valid = false;
+        } else {
+          setFieldError(trialEmail, errEmail, '');
+        }
+
+        var digitCount = phoneVal.replace(/\D/g, '').length;
+        if (digitCount < 7) {
+          setFieldError(trialPhone, errPhone, 'Enter a valid phone number (min 7 digits).');
+          valid = false;
+        } else {
+          setFieldError(trialPhone, errPhone, '');
+        }
+
+        if (!goalVal) {
+          setFieldError(trialGoal, errGoal, 'Select your primary training goal.');
+          valid = false;
+        } else {
+          setFieldError(trialGoal, errGoal, '');
+        }
+
+        if (!timeVal) {
+          setFieldError(trialTime, errTime, 'Select a preferred assessment window.');
+          valid = false;
+        } else {
+          setFieldError(trialTime, errTime, '');
+        }
+
+        if (!valid) {
+          showToast('Please complete the highlighted fields.', 'info');
+          return;
+        }
+
+        var code = generatePassCode();
+        passCodeDisplay.textContent = code;
+        passNameVal.textContent = nameVal;
+        passGoalVal.textContent = goalVal;
+        passTimeVal.textContent = timeVal;
+        passContactVal.textContent = emailVal + ' · ' + phoneVal;
+
+        trialForm.style.display = 'none';
+        passCard.classList.add('visible');
+        showToast('7-Day Trial Pass ' + code + ' issued!', 'success');
+      });
+
+      copyPassBtn.addEventListener('click', function () {
+        var codeText = passCodeDisplay.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codeText).then(function () {
+            showToast('Pass code ' + codeText + ' copied to clipboard.', 'success');
+          }).catch(function () {
+            showToast('Pass code: ' + codeText, 'info');
+          });
+        } else {
+          showToast('Pass code: ' + codeText, 'info');
+        }
+      });
+
+      resetPassBtn.addEventListener('click', function () {
+        trialForm.reset();
+        selectedTierBanner.classList.remove('visible');
+        passCard.classList.remove('visible');
+        trialForm.style.display = 'grid';
+      });
+    })();
+  </script>
+</body>
+</html>

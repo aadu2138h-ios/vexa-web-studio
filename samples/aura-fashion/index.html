@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA // STUDIO — Architectural Streetwear &amp; Capsule Boutique</title>
+  <style>
+    :root {
+      --bg-bone: #F4F1EA;
+      --bg-surface: #FFFFFF;
+      --bg-obsidian: #0B0B0C;
+      --bg-charcoal: #161618;
+      --ink-main: #0B0B0C;
+      --ink-muted: #66625B;
+      --ink-bone: #F4F1EA;
+      --accent-crimson: #C83E2B;
+      --accent-crimson-dark: #A53020;
+      --border-hairline: #D8D2C7;
+      --border-dark: #2B2B30;
+      --font-sans: system-ui, -apple-system, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-bone);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Vexa Studio Preview Bar */
+    .vexa-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .vexa-bar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    .vexa-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-link-back {
+      color: #CBD5E1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .vexa-link-back:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .vexa-link-order {
+      background: #4F46E5;
+      color: #FFFFFF;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .vexa-link-order:hover {
+      background: #4338CA;
+    }
+
+    /* Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 41px;
+      z-index: 1000;
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--ink-main);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-left a:hover {
+      color: var(--accent-crimson);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      padding: 9px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .bag-trigger:hover {
+      background: var(--accent-crimson);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--ink-main);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--ink-main);
+      padding: 16px 24px;
+      background: var(--bg-bone);
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    /* Hero Editorial Split */
+    .hero {
+      border-bottom: 1px solid var(--ink-main);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 580px;
+    }
+
+    .hero-copy {
+      padding: 64px 48px 56px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      border-right: 1px solid var(--ink-main);
+    }
+
+    .drop-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.4vw, 4.7rem);
+      line-height: 0.96;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+
+    .hero-lead {
+      max-width: 470px;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin-top: 20px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn-solid {
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      padding: 14px 28px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent-crimson);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--ink-main);
+      color: var(--ink-main);
+      padding: 14px 26px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink-main);
+      color: var(--ink-bone);
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 20px;
+      gap: 16px;
+    }
+
+    .spec-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+
+    .hero-canvas {
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo-frame {
+      flex: 1;
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      background: #141417;
+      min-height: 360px;
+      max-height: 480px;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .hero-photo-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .canvas-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #A29D95;
+      text-transform: uppercase;
+    }
+
+    /* Ticker */
+    .ticker-bar {
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      border-bottom: 1px solid var(--ink-main);
+      padding: 11px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--ink-main);
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 0;
+      border-top: 1px solid var(--ink-main);
+      border-bottom: 1px solid var(--ink-main);
+      margin-bottom: 36px;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      transition: all 0.15s;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--ink-main);
+    }
+
+    .cat-pill.active {
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      border-color: var(--bg-obsidian);
+    }
+
+    .sort-select {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 1px solid var(--ink-main);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0 var(--ink-main);
+    }
+
+    .product-art {
+      background: #EAE6DD;
+      border-bottom: 1px solid var(--ink-main);
+      aspect-ratio: 4 / 4.2;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .product-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-art img {
+      transform: scale(1.04);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+
+    .product-badge.limited {
+      background: var(--accent-crimson);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .product-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .product-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .product-color {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      display: inline-block;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .size-btn {
+      flex: 1;
+      height: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-muted);
+      transition: all 0.12s;
+    }
+
+    .size-btn.selected {
+      border-color: var(--ink-main);
+      background: var(--ink-main);
+      color: var(--ink-bone);
+      font-weight: 700;
+    }
+
+    .add-bag-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-top: 1px solid var(--ink-main);
+      transition: background 0.18s;
+    }
+
+    .add-bag-btn:hover {
+      background: var(--accent-crimson);
+    }
+
+    .add-bag-btn.added {
+      background: #1B5E3A;
+    }
+
+    /* Lookbook Section */
+    .lookbook-section {
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .look-card {
+      border: 1px solid var(--border-dark);
+      background: var(--bg-charcoal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .look-visual {
+      padding: 0;
+      aspect-ratio: 4 / 3.2;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-dark);
+      background: #141417;
+    }
+
+    .look-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .look-card:hover .look-visual img {
+      transform: scale(1.04);
+    }
+
+    .look-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .look-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-crimson);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Atelier Strip */
+    .atelier-section {
+      padding: 72px 0;
+      background: var(--bg-bone);
+    }
+
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--ink-main);
+      background: var(--bg-surface);
+    }
+
+    .atelier-cell {
+      padding: 32px;
+      border-right: 1px solid var(--ink-main);
+    }
+
+    .atelier-cell:last-child {
+      border-right: none;
+    }
+
+    .atelier-cell h3 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .atelier-cell p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Shopping Bag Slide-Out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(11, 11, 12, 0.62);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2100;
+      width: min(440px, 100vw);
+      background: var(--bg-bone);
+      color: var(--ink-main);
+      border-left: 1px solid var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -20px 0 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--ink-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+
+    .drawer-title {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink-main);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:hover {
+      background: var(--ink-main);
+      color: var(--ink-bone);
+    }
+
+    .shipping-meter {
+      padding: 12px 24px;
+      background: #EBE6DC;
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .meter-track {
+      height: 5px;
+      background: #CFC8BC;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--bg-obsidian);
+      transition: width 0.3s ease;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .bag-thumb {
+      width: 48px;
+      height: 56px;
+      background: #EAE6DD;
+      border: 1px solid var(--ink-main);
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .bag-thumb img {
+      width: 48px;
+      height: 56px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink-main);
+      background: var(--bg-surface);
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .qty-btn:hover {
+      background: var(--ink-main);
+      color: var(--ink-bone);
+    }
+
+    .qty-val {
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .remove-item-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: underline;
+    }
+
+    .remove-item-btn:hover {
+      color: var(--accent-crimson);
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--ink-main);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .summary-line.total {
+      font-size: 1rem;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      padding: 11px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-obsidian);
+      color: #B4AEA3;
+      padding: 48px 0 32px;
+      border-top: 1px solid var(--ink-main);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 1060px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy {
+        padding: 44px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--ink-main);
+      }
+      .lookbook-grid,
+      .atelier-grid {
+        grid-template-columns: 1fr;
+      }
+      .atelier-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ink-main);
+      }
+      .atelier-cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-left {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .nav-row {
+        grid-template-columns: auto 1fr auto;
+      }
+      .site-header {
+        top: 0;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Vexa Studio Preview Bar -->
+  <div class="vexa-preview-bar" role="region" aria-label="Vexa Sample Preview Bar">
+    <div class="vexa-bar-left">
+      <span class="vexa-bar-dot" aria-hidden="true"></span>
+      <span>Built by Vexa · Sample Preview</span>
+    </div>
+    <div class="vexa-bar-actions">
+      <a class="vexa-link-back" href="../../index.html">← Back to Vexa Home</a>
+      <a class="vexa-link-order" href="../../order.html?sample=aura-fashion">Order Similar Website →</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <nav class="nav-left" aria-label="Primary Navigation">
+        <a href="#collection">Collection</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#atelier">Atelier</a>
+      </nav>
+
+      <a href="#top" class="brand-logo" aria-label="AURA Studio Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" stroke="#0B0B0C" stroke-width="2"/>
+          <path d="M12 5L18 19H15.2L12 11.2L8.8 19H6L12 5Z" fill="#0B0B0C"/>
+          <circle cx="12" cy="16.5" r="1.5" fill="#C83E2B"/>
+        </svg>
+        <span>AURA</span>
+      </a>
+
+      <div class="nav-right">
+        <button type="button" class="bag-trigger" id="openBagBtn" aria-label="Open shopping bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>BAG (<span id="bagCount">1</span>)</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobileNavBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#collection">Collection // Drop 04</a>
+      <a href="#lookbook">AW26 Lookbook</a>
+      <a href="#atelier">Tokyo &amp; Copenhagen Atelier</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div>
+            <div class="drop-tag">
+              <span>●</span>
+              <span>CAPSULE 04 // ARCHITECTURAL UNIFORM</span>
+            </div>
+            <h1>Silhouettes Built For Noise &amp; Concrete.</h1>
+            <p class="hero-lead">
+              Numbered small-batch garments tailored from Japanese technical ripstop, 480gsm organic French terry, and garment-dyed heavyweight wool.
+            </p>
+            <div class="hero-btns">
+              <a href="#collection" class="btn-solid">Shop Drop 04</a>
+              <a href="#lookbook" class="btn-outline">Explore Lookbook</a>
+            </div>
+          </div>
+
+          <div class="hero-specs">
+            <div>
+              <div class="spec-num">01 / Fabrication</div>
+              <div class="spec-val">480gsm Milled Cotton</div>
+            </div>
+            <div>
+              <div class="spec-num">02 / Edition</div>
+              <div class="spec-val">150 Units Per Style</div>
+            </div>
+            <div>
+              <div class="spec-num">03 / Dispatch</div>
+              <div class="spec-val">Free Global &gt; $250</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-canvas">
+          <div class="canvas-meta">
+            <span>STYLE REF: AU-409 // QUILTED SHELL + HOODIE</span>
+            <span>NEW ARRIVAL</span>
+          </div>
+
+          <div class="hero-photo-frame">
+            <img src="../../assets/aura-fashion/fashion-hero.jpg" alt="Editorial model wearing black quilted streetwear jacket layered over a crimson hoodie and dark sunglasses" />
+          </div>
+
+          <div class="canvas-meta">
+            <span>TOKYO / COPENHAGEN / NYC</span>
+            <span style="color:#C83E2B;">LOT 044 OF 150</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-bar">
+      <span>AW26 CAPSULE RELEASED</span>
+      <span>•</span>
+      <span>COMPLIMENTARY EXPRESS SHIPPING OVER $250</span>
+      <span>•</span>
+      <span>480GSM ORGANIC MILLED COTTON</span>
+      <span>•</span>
+      <span>30-DAY ARCHIVE RETURNS</span>
+    </div>
+
+    <!-- Product Catalog -->
+    <section class="catalog-section" id="collection">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="drop-tag">Archive &amp; Current Release</div>
+            <h2 class="section-title" style="margin-top:6px;">Capsule 04 Garments</h2>
+          </div>
+          <p style="max-width:390px;color:var(--ink-muted);font-size:0.92rem;">
+            Select a garment size and add directly to your bag. Inventory updates in real time inside the shopping drawer.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="cat-pills" role="tablist" aria-label="Product categories">
+            <button type="button" class="cat-pill active" data-cat="all">All Pieces (8)</button>
+            <button type="button" class="cat-pill" data-cat="outerwear">Outerwear</button>
+            <button type="button" class="cat-pill" data-cat="tops">Hoodies &amp; Tees</button>
+            <button type="button" class="cat-pill" data-cat="bottoms">Bottoms</button>
+            <button type="button" class="cat-pill" data-cat="accessories">Accessories</button>
+          </div>
+
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Lookbook -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="drop-tag">Editorial Study</div>
+            <h2 class="section-title" style="color:#F4F1EA;margin-top:6px;">AW26 Lookbook</h2>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:#A29D95;">SHOT IN SHIBUYA &amp; AARHUS</span>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="look-card">
+            <div class="look-visual">
+              <img src="../../assets/aura-fashion/look-01.jpg" alt="Look 01 Concrete Rain — model wearing black structured moto jacket under overcast urban skies" style="object-position:center 16%;" />
+            </div>
+            <div class="look-info">
+              <div class="look-num">Look 01 // Concrete Rain</div>
+              <h3 style="font-size:1.15rem;text-transform:uppercase;">Black Moto Shell + Wide Cargo</h3>
+              <p style="font-size:0.88rem;color:#A8A29A;">Structured asymmetric zip leather jacket staged against overcast urban weather.</p>
+              <button type="button" class="btn-outline" style="margin-top:auto;border-color:#F4F1EA;color:#F4F1EA;padding:10px 16px;" data-quick-look="1">Add Moto Jacket to Bag ($380)</button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-visual">
+              <img src="../../assets/aura-fashion/look-02.jpg" alt="Look 02 Studio Monochrome — model wearing dark heavyweight black hoodie at dusk" style="object-position:center 22%;" />
+            </div>
+            <div class="look-info">
+              <div class="look-num">Look 02 // Studio Monochrome</div>
+              <h3 style="font-size:1.15rem;text-transform:uppercase;">Heavyweight 480gsm Boxy Hoodie</h3>
+              <p style="font-size:0.88rem;color:#A8A29A;">Enzyme-washed loopback fleece with double-lined hood and dropped architectural shoulder.</p>
+              <button type="button" class="btn-outline" style="margin-top:auto;border-color:#F4F1EA;color:#F4F1EA;padding:10px 16px;" data-quick-look="3">Add Hoodie to Bag ($185)</button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-visual">
+              <img src="../../assets/aura-fashion/look-03.jpg" alt="Look 03 Midnight Transit — model in deep forest cropped wool blouson, dark relaxed wool trousers, and black Cordura sling bag in a brutalist concrete walkway" style="object-position:center 15%;" />
+            </div>
+            <div class="look-info">
+              <div class="look-num">Look 03 // Midnight Transit</div>
+              <h3 style="font-size:1.15rem;text-transform:uppercase;">Cropped Wool Blouson + Sling</h3>
+              <p style="font-size:0.88rem;color:#A8A29A;">Deep forest Italian virgin wool blouson paired with relaxed wool trousers and a ballistic Cordura crossbody sling.</p>
+              <button type="button" class="btn-outline" style="margin-top:auto;border-color:#F4F1EA;color:#F4F1EA;padding:10px 16px;" data-quick-look="2">Add Blouson to Bag ($420)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier Philosophy -->
+    <section class="atelier-section" id="atelier">
+      <div class="container">
+        <div class="atelier-grid">
+          <div class="atelier-cell">
+            <h3>01 / Small-Batch Patterning</h3>
+            <p>Each garment is drafted in-house across 14 prototype fittings before limited numbering begins—zero seasonal overproduction.</p>
+          </div>
+          <div class="atelier-cell">
+            <h3>02 / Tactile Hardware</h3>
+            <p>Custom matte black Riri two-way zippers, Fidlock magnetic buckles, and recycled corozo nut buttons on every piece.</p>
+          </div>
+          <div class="atelier-cell">
+            <h3>03 / Flagship Showrooms</h3>
+            <p>Visit AURA physical spaces in Shibuya (Tokyo), Indre By (Copenhagen), and Mercer St (New York) daily 11am–7pm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#F4F1EA;letter-spacing:0.18em;">AURA // STUDIO</strong>
+        <p style="font-size:0.84rem;margin-top:4px;">Architectural Streetwear &amp; Small-Batch Objects.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.78rem;">
+        Sample storefront designed by <a href="../../index.html" style="color:#F4F1EA;text-decoration:underline;">Vexa Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Slide-Out Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="bagDrawerTitle">Shopping Bag (<span id="drawerCount">1</span>)</h2>
+      <button type="button" class="drawer-close" id="closeBagBtn" aria-label="Close bag drawer">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div id="shippingMsg">Add $0 more for complimentary global express shipping</div>
+      <div class="meter-track">
+        <div class="meter-fill" id="shippingFill" style="width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="bagItemsList"></div>
+
+    <div class="drawer-footer" id="bagFooter">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="bagSubtotal">$0</span>
+      </div>
+      <div class="summary-line">
+        <span>Express Shipping</span>
+        <span id="bagShipping">$0</span>
+      </div>
+      <div class="summary-line total">
+        <span>Estimated Total</span>
+        <span id="bagTotal">$0</span>
+      </div>
+      <button type="button" class="btn-solid" id="checkoutBtn" style="width:100%;margin-top:6px;">Express Checkout</button>
+      <div id="checkoutStatus" style="font-family:var(--font-mono);font-size:0.78rem;color:#1B5E3A;text-align:center;display:none;"></div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBanner">
+    <span id="toastText">Added to Bag</span>
+    <button type="button" id="toastViewBag" style="color:#E87D6F;font-family:monospace;text-decoration:underline;font-size:0.75rem;">OPEN BAG</button>
+  </div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 1,
+          name: "Asymmetric Black Moto Jacket",
+          category: "outerwear",
+          price: 380,
+          color: "Obsidian Grain",
+          swatch: "#141416",
+          badge: "Limited 150",
+          limited: true,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-parka.jpg",
+          alt: "Flatlay of an asymmetric black leather moto jacket with matte silver hardware on white linen",
+          pos: "center center"
+        },
+        {
+          id: 2,
+          name: "Belted Virgin Wool Overcoat",
+          category: "outerwear",
+          price: 420,
+          color: "Obsidian Wool",
+          swatch: "#18181A",
+          badge: "AW26 Runway",
+          limited: false,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-blouson.jpg",
+          alt: "Editorial portrait of a model wearing a belted black virgin wool overcoat in studio",
+          pos: "center 12%"
+        },
+        {
+          id: 3,
+          name: "480gsm Washed Boxy Hoodie",
+          category: "tops",
+          price: 185,
+          color: "Mineral Ash",
+          swatch: "#8B8E92",
+          badge: "Best Seller",
+          limited: false,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-hoodie.jpg",
+          alt: "Back editorial view of a heavyweight heather ash grey pullover hoodie",
+          pos: "center 24%"
+        },
+        {
+          id: 4,
+          name: "Heavyweight Architectural Tee",
+          category: "tops",
+          price: 95,
+          color: "Optical Bone",
+          swatch: "#F2F0EC",
+          badge: "320gsm",
+          limited: false,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-tee.jpg",
+          alt: "Minimal studio shot of a blank heavyweight white crewneck t-shirt",
+          pos: "center 20%"
+        },
+        {
+          id: 5,
+          name: "Double-Pleat Wide Cargo Pant",
+          category: "bottoms",
+          price: 240,
+          color: "Slate Charcoal",
+          swatch: "#2F3136",
+          badge: "Japanese Twill",
+          limited: false,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-cargo.jpg",
+          alt: "Overhead detail of dark slate charcoal cargo pants with gusseted utility flap pockets",
+          pos: "center center"
+        },
+        {
+          id: 6,
+          name: "Tailored Relaxed Wool Trouser",
+          category: "bottoms",
+          price: 265,
+          color: "Charcoal Obsidian",
+          swatch: "#1C2026",
+          badge: "Atelier Cut",
+          limited: false,
+          sizes: ["S", "M", "L", "XL"],
+          img: "../../assets/aura-fashion/prod-trouser.jpg",
+          alt: "Flatlay of dark charcoal-black tailored relaxed trousers on neutral cloth",
+          pos: "center 32%"
+        },
+        {
+          id: 7,
+          name: "Cordura Fidlock Sling Bag",
+          category: "accessories",
+          price: 145,
+          color: "Ballistic Black",
+          swatch: "#121214",
+          badge: "Waterproof",
+          limited: true,
+          sizes: ["OS"],
+          img: "../../assets/aura-fashion/prod-sling.jpg",
+          alt: "Studio product shot of a black ballistic nylon crossbody sling bag with heavy-duty webbing strap",
+          pos: "center center"
+        },
+        {
+          id: 8,
+          name: "Ribbed Merino Watch Cap",
+          category: "accessories",
+          price: 68,
+          color: "Burnt Rust",
+          swatch: "#D85F2C",
+          badge: "100% Merino",
+          limited: false,
+          sizes: ["OS"],
+          img: "../../assets/aura-fashion/prod-beanie.jpg",
+          alt: "Streetwear portrait featuring a burnt rust ribbed knit merino watch cap beanie outdoors",
+          pos: "62% 16%"
+        }
+      ];
+
+      let activeCategory = "all";
+      let sortOrder = "featured";
+      const selectedSizes = {};
+      PRODUCTS.forEach((p) => { selectedSizes[p.id] = p.sizes[1] || p.sizes[0]; });
+
+      // Pre-seed 1 item in bag so prospective buyers immediately see interactive drawer & badge
+      let bag = [
+        { id: 3, size: "M", qty: 1 }
+      ];
+
+      const productGrid = document.getElementById("productGrid");
+      const catPills = document.querySelectorAll(".cat-pill");
+      const sortSelect = document.getElementById("sortSelect");
+
+      function renderCatalog() {
+        let items = PRODUCTS.filter((p) => activeCategory === "all" || p.category === activeCategory);
+        if (sortOrder === "asc") items = items.slice().sort((a, b) => a.price - b.price);
+        if (sortOrder === "desc") items = items.slice().sort((a, b) => b.price - a.price);
+
+        productGrid.innerHTML = items.map((p) => {
+          const sizeBtns = p.sizes.map((sz) => {
+            const cls = selectedSizes[p.id] === sz ? "selected" : "";
+            return '<button type="button" class="size-btn ' + cls + '" data-prod="' + p.id + '" data-size="' + sz + '">' + sz + '</button>';
+          }).join("");
+
+          return (
+            '<article class="product-card">' +
+              '<div class="product-art">' +
+                '<span class="product-badge ' + (p.limited ? "limited" : "") + '">' + p.badge + '</span>' +
+                '<img src="' + p.img + '" alt="' + (p.alt || p.name) + '" style="width:100%;height:100%;object-fit:cover;object-position:' + p.pos + ';" />' +
+              '</div>' +
+              '<div class="product-body">' +
+                '<div class="product-head">' +
+                  '<h3 class="product-name">' + p.name + '</h3>' +
+                  '<div class="product-price">$' + p.price + '</div>' +
+                '</div>' +
+                '<div class="product-color">' +
+                  '<span class="swatch" style="background:' + p.swatch + ';"></span>' +
+                  '<span>' + p.color + '</span>' +
+                '</div>' +
+                '<div class="size-row">' + sizeBtns + '</div>' +
+              '</div>' +
+              '<button type="button" class="add-bag-btn" data-add="' + p.id + '">Add to Bag — $' + p.price + '</button>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      catPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          catPills.forEach((x) => x.classList.remove("active"));
+          pill.classList.add("active");
+          activeCategory = pill.getAttribute("data-cat");
+          renderCatalog();
+        });
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        sortOrder = e.target.value;
+        renderCatalog();
+      });
+
+      productGrid.addEventListener("click", (e) => {
+        const sizeBtn = e.target.closest(".size-btn");
+        if (sizeBtn) {
+          const id = Number(sizeBtn.getAttribute("data-prod"));
+          const size = sizeBtn.getAttribute("data-size");
+          selectedSizes[id] = size;
+          renderCatalog();
+          return;
+        }
+
+        const addBtn = e.target.closest(".add-bag-btn");
+        if (addBtn) {
+          const id = Number(addBtn.getAttribute("data-add"));
+          const size = selectedSizes[id] || "M";
+          addToBag(id, size);
+          addBtn.classList.add("added");
+          const prevText = addBtn.textContent;
+          addBtn.textContent = "Added (" + size + ") ✓";
+          setTimeout(() => {
+            addBtn.classList.remove("added");
+            addBtn.textContent = prevText;
+          }, 950);
+        }
+      });
+
+      // Bag Drawer Logic
+      const bagDrawer = document.getElementById("bagDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const bagItemsList = document.getElementById("bagItemsList");
+      const bagCountEl = document.getElementById("bagCount");
+      const drawerCountEl = document.getElementById("drawerCount");
+      const bagSubtotalEl = document.getElementById("bagSubtotal");
+      const bagShippingEl = document.getElementById("bagShipping");
+      const bagTotalEl = document.getElementById("bagTotal");
+      const shippingMsgEl = document.getElementById("shippingMsg");
+      const shippingFillEl = document.getElementById("shippingFill");
+      const checkoutStatus = document.getElementById("checkoutStatus");
+      const toastBanner = document.getElementById("toastBanner");
+      const toastText = document.getElementById("toastText");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastBanner.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 3200);
+      }
+
+      function addToBag(productId, size) {
+        const existing = bag.find((item) => item.id === productId && item.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({ id: productId, size: size, qty: 1 });
+        }
+        checkoutStatus.style.display = "none";
+        renderBag();
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        showToast(prod.name + " (" + size + ") added to bag");
+      }
+
+      function renderBag() {
+        const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+        bagCountEl.textContent = totalQty;
+        drawerCountEl.textContent = totalQty;
+
+        if (!bag.length) {
+          bagItemsList.innerHTML =
+            '<div style="text-align:center;padding:48px 16px;color:var(--ink-muted);">' +
+              '<p style="font-family:var(--font-mono);font-size:0.86rem;text-transform:uppercase;">Your bag is currently empty.</p>' +
+              '<p style="font-size:0.86rem;margin-top:8px;">Explore Drop 04 garments to build your capsule.</p>' +
+            '</div>';
+        } else {
+          bagItemsList.innerHTML = bag.map((item, idx) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            if (!p) return "";
+            return (
+              '<div class="bag-item">' +
+                '<div class="bag-thumb"><img src="' + p.img + '" alt="' + p.name + '" width="48" height="56" style="object-position:' + p.pos + ';" /></div>' +
+                '<div style="display:flex;flex-direction:column;justify-content:space-between;">' +
+                  '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+                    '<div>' +
+                      '<div style="font-weight:800;font-size:0.86rem;text-transform:uppercase;">' + p.name + '</div>' +
+                      '<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-top:2px;">SIZE: ' + item.size + ' · ' + p.color + '</div>' +
+                    '</div>' +
+                    '<div style="font-family:var(--font-mono);font-weight:700;font-size:0.86rem;">$' + (p.price * item.qty) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
+                    '<div class="qty-controls">' +
+                      '<button type="button" class="qty-btn" data-qty="-1" data-idx="' + idx + '" aria-label="Decrease quantity">-</button>' +
+                      '<span class="qty-val">' + item.qty + '</span>' +
+                      '<button type="button" class="qty-btn" data-qty="1" data-idx="' + idx + '" aria-label="Increase quantity">+</button>' +
+                    '</div>' +
+                    '<button type="button" class="remove-item-btn" data-remove="' + idx + '">Remove</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        const subtotal = bag.reduce((sum, item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        const freeShippingThreshold = 250;
+        const shipping = subtotal === 0 || subtotal >= freeShippingThreshold ? 0 : 18;
+        const total = subtotal + shipping;
+
+        bagSubtotalEl.textContent = "$" + subtotal;
+        bagShippingEl.textContent = subtotal === 0 ? "$0" : (shipping === 0 ? "COMPLIMENTARY" : "$" + shipping);
+        bagTotalEl.textContent = "$" + total;
+
+        const pct = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+        shippingFillEl.style.width = pct + "%";
+        if (subtotal >= freeShippingThreshold) {
+          shippingMsgEl.textContent = "Unlocked: Complimentary Global Express Shipping";
+        } else {
+          shippingMsgEl.textContent = "Add $" + (freeShippingThreshold - subtotal) + " more for complimentary express shipping";
+        }
+      }
+
+      bagItemsList.addEventListener("click", (e) => {
+        const qtyBtn = e.target.closest("[data-qty]");
+        if (qtyBtn) {
+          const idx = Number(qtyBtn.getAttribute("data-idx"));
+          const delta = Number(qtyBtn.getAttribute("data-qty"));
+          if (bag[idx]) {
+            bag[idx].qty += delta;
+            if (bag[idx].qty <= 0) bag.splice(idx, 1);
+            renderBag();
+          }
+          return;
+        }
+        const remBtn = e.target.closest("[data-remove]");
+        if (remBtn) {
+          const idx = Number(remBtn.getAttribute("data-remove"));
+          bag.splice(idx, 1);
+          renderBag();
+        }
+      });
+
+      function openBag() {
+        bagDrawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeBag() {
+        bagDrawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("openBagBtn").addEventListener("click", openBag);
+      document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+      drawerBackdrop.addEventListener("click", closeBag);
+      document.getElementById("toastViewBag").addEventListener("click", () => {
+        toastBanner.classList.remove("show");
+        openBag();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && bagDrawer.classList.contains("open")) closeBag();
+      });
+
+      document.querySelectorAll("[data-quick-look]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-quick-look"));
+          addToBag(id, selectedSizes[id] || "M");
+          openBag();
+        });
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if (!bag.length) {
+          checkoutStatus.style.display = "block";
+          checkoutStatus.style.color = "#C83E2B";
+          checkoutStatus.textContent = "Add at least one piece to continue.";
+          return;
+        }
+        const ref = "AU-" + Math.floor(1000 + Math.random() * 9000);
+        checkoutStatus.style.display = "block";
+        checkoutStatus.style.color = "#1B5E3A";
+        checkoutStatus.textContent = "Order Draft " + ref + " prepared! Express dispatch from Tokyo Atelier.";
+        bag = [];
+        renderBag();
+      });
+
+      // Mobile nav
+      const mobileNavBtn = document.getElementById("mobileNavBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileNavBtn.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        mobileNavBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+      });
+
+      renderCatalog();
+      renderBag();
+    })();
+  </script>
+</body>
+</html>

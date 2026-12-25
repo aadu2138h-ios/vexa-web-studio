@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Artisan Roasters &amp; Bakery — Specialty Coffee &amp; Morning Kitchen</title>
+  <style>
+    :root {
+      --bg-cream: #FBF7F1;
+      --bg-oat: #F3E9DC;
+      --bg-card: #FFFFFF;
+      --bg-espresso: #1E1410;
+      --bg-espresso-deep: #140D0A;
+      --ink-dark: #231712;
+      --ink-muted: #645046;
+      --ink-light: #F7EFE5;
+      --accent-caramel: #C07434;
+      --accent-caramel-hover: #A86025;
+      --accent-caramel-text: #9A5519;
+      --accent-sage: #3D5A45;
+      --accent-sage-soft: #E7EFE9;
+      --vexa-bar-h: 50px;
+      --border-warm: #E5D6C5;
+      --shadow-soft: 0 14px 36px rgba(35, 23, 18, 0.08);
+      --shadow-card: 0 6px 20px rgba(35, 23, 18, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-serif: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :is(a, button, input, select):focus-visible {
+      outline: 2.5px solid var(--accent-caramel-text);
+      outline-offset: 2px;
+    }
+
+    :is(.vexa-preview-bar, .site-footer) :is(a, button, input):focus-visible {
+      outline-color: #E2A36B;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--vexa-bar-h, 50px) + 84px);
+    }
+
+    /* Vexa Studio Preview Bar */
+    .vexa-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .vexa-bar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    .vexa-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vexa-link-back {
+      color: #CBD5E1;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .vexa-link-back:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+    }
+
+    .vexa-link-order {
+      background: #4F46E5;
+      color: #FFFFFF;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .vexa-link-order:hover {
+      background: #4338CA;
+      transform: translateY(-1px);
+    }
+
+    /* Site Header */
+    .site-header {
+      position: sticky;
+      top: var(--vexa-bar-h, 50px);
+      z-index: 1000;
+      background: rgba(251, 247, 241, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-dark);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-caramel-text);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-dark);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent-caramel);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      box-shadow: 0 8px 20px rgba(30, 20, 16, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-caramel);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1.5px solid var(--border-warm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-dark);
+      background: var(--bg-oat);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.87rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dark);
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 16px 24px 22px;
+      border-top: 1px solid var(--border-warm);
+      background: var(--bg-cream);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-oat);
+      border: 1px solid var(--border-warm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-caramel-text);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.8vw, 4rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-caramel);
+      font-weight: 400;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 530px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-visual-card {
+      position: relative;
+      background: linear-gradient(155deg, #2B1D16 0%, #170F0C 100%);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 24px 50px rgba(20, 13, 10, 0.24);
+      border: 1px solid rgba(192, 116, 52, 0.28);
+      color: var(--ink-light);
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.2;
+      background: #1B120E;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 13, 10, 0.45) 0%, rgba(20, 13, 10, 0) 42%, rgba(20, 13, 10, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .hero-origin-pill {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: rgba(20, 13, 10, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 9px 14px;
+      max-width: calc(100% - 32px);
+    }
+
+    .hero-origin-pill .pill-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E2A36B;
+    }
+
+    .hero-origin-pill .pill-val {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: #FFF8F0;
+      margin-top: 2px;
+    }
+
+    .hero-badge-float {
+      position: absolute;
+      bottom: 22px;
+      left: -18px;
+      z-index: 3;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 245px;
+    }
+
+    .badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Roast Ribbon */
+    .roast-strip {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .roast-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .roast-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 8px 12px;
+      border-left: 2px solid rgba(192, 116, 52, 0.45);
+    }
+
+    .roast-origin {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFF8F0;
+    }
+
+    .roast-notes {
+      font-size: 0.85rem;
+      color: #D2C0B2;
+      margin-top: 2px;
+    }
+
+    .roast-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #E2A36B;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-oat);
+      border-top: 1px solid var(--border-warm);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-caramel-text);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      line-height: 1.15;
+      color: var(--ink-dark);
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      max-width: 480px;
+      font-size: 0.98rem;
+    }
+
+    /* Menu Section */
+    .menu-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--accent-caramel);
+      color: var(--ink-dark);
+    }
+
+    .filter-tab.active {
+      background: var(--bg-espresso);
+      color: #FFFFFF;
+      border-color: var(--bg-espresso);
+      box-shadow: 0 4px 12px rgba(30, 20, 16, 0.16);
+    }
+
+    .dietary-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(61, 90, 69, 0.24);
+      transition: all 0.2s;
+    }
+
+    .dietary-toggle:hover {
+      border-color: var(--accent-sage);
+      background: #DCE8DF;
+    }
+
+    .dietary-toggle.active {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(61, 90, 69, 0.24);
+    }
+
+    .dietary-toggle:focus-visible {
+      outline-color: var(--accent-sage);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: #D1B89E;
+    }
+
+    .menu-photo {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-oat) 0%, #EADCCB 100%);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .menu-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-card:hover .menu-photo img {
+      transform: scale(1.06);
+    }
+
+    .menu-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-price {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--accent-caramel-text);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .menu-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .menu-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-warm);
+      font-size: 0.76rem;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .menu-tag {
+      font-family: var(--font-mono);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-oat);
+      color: var(--ink-muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-tag.vegan {
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+    }
+
+    .menu-tag.special {
+      background: #FDF0DF;
+      color: #9A5519;
+    }
+
+    .menu-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-warm);
+      color: var(--ink-muted);
+    }
+
+    /* Story Section */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .story-art-box {
+      background: var(--bg-card);
+      border-radius: 26px;
+      padding: 14px;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-photo-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.1;
+      background: var(--bg-oat);
+    }
+
+    .story-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-art-box:hover .story-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .story-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 12px 8px 4px;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--ink-dark);
+      padding: 18px 22px;
+      margin: 24px 0;
+      border-left: 3px solid var(--accent-caramel);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .pillar-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .pillar-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .pillar-box p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Visit & Hours */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .visit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-warm);
+      font-size: 0.95rem;
+    }
+
+    .hours-list li span:last-child {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .visit-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 10px;
+    }
+
+    .map-card {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 13, 10, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border-warm);
+      position: relative;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-oat);
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-espresso);
+      color: #FFFFFF;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label,
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .form-control {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-caramel-text);
+      box-shadow: 0 0 0 3px rgba(192, 116, 52, 0.18);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: #B91C1C;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .time-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .time-chip {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-warm);
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-dark);
+      transition: all 0.15s;
+    }
+
+    .time-chip:hover {
+      border-color: var(--accent-caramel);
+      background: var(--bg-cream);
+    }
+
+    .time-chip.selected {
+      background: var(--bg-espresso);
+      color: #FFFFFF;
+      border-color: var(--bg-espresso);
+    }
+
+    .form-error {
+      color: #B91C1C;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .res-confirmed {
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .res-ticket {
+      margin: 20px 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px dashed var(--accent-caramel);
+      text-align: left;
+      font-size: 0.92rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-espresso-deep);
+      color: #D7C8BA;
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+    }
+
+    .newsletter-input::placeholder {
+      color: #A69588;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.84rem;
+      color: #9F8E80;
+    }
+
+    /* Responsive */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .story-grid,
+      .visit-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .roast-grid,
+      .menu-grid,
+      .pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-badge-float {
+        position: static;
+        margin-top: 16px;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .nav-cta-group .btn-primary {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .vexa-preview-bar {
+        position: static;
+      }
+
+      .site-header {
+        top: 0;
+      }
+
+      section[id] {
+        scroll-margin-top: 84px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .roast-grid,
+      .menu-grid,
+      .pillars,
+      .form-grid,
+      .visit-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-tab {
+        padding: 8px 13px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding: 40px 0;
+      }
+
+      .hero-metrics {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hours-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .visit-card,
+      .modal-panel {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Vexa Studio Preview Bar -->
+  <div class="vexa-preview-bar" role="region" aria-label="Vexa Sample Preview Bar">
+    <div class="vexa-bar-left">
+      <span class="vexa-bar-dot" aria-hidden="true"></span>
+      <span>Built by Vexa · Sample Preview</span>
+    </div>
+    <div class="vexa-bar-actions">
+      <a class="vexa-link-back" href="../../index.html">← Back to Vexa Home</a>
+      <a class="vexa-link-order" href="../../order.html?sample=lumina-cafe">Order Similar Website →</a>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#1E1410"/>
+          <path d="M12 21C12 26 15.5 29.5 20 29.5C24.5 29.5 28 26 28 21H12Z" fill="#C07434"/>
+          <path d="M28 22H30.2C31.5 22 32.5 23 32.5 24.3C32.5 25.6 31.5 26.6 30.2 26.6H27.4" stroke="#F7EFE5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 16C16 13.8 17.5 12.8 17.5 10.8" stroke="#F7EFE5" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M21 15.5C21 13.3 22.5 12.3 22.5 10.3" stroke="#C07434" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M25.5 16.5C25.5 14.8 26.7 13.8 26.7 12" stroke="#F7EFE5" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-name">LUMINA</span>
+          <span class="brand-sub">Roasters &amp; Bakery</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#menu">Menu</a>
+        <a href="#roasts">Single Origins</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <button class="btn btn-primary btn-sm" type="button" data-open-reserve>Reserve a Table</button>
+        <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <a href="#menu">Seasonal Menu</a>
+      <a href="#roasts">Single Origins</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit &amp; Hours</a>
+      <button class="btn btn-primary btn-sm" type="button" data-open-reserve>Reserve a Table</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Small-Batch Micro-Roastery · Est. 2019</span>
+          <h1>Roasted by sunrise. <em>Poured</em> with patience.</h1>
+          <p class="hero-desc">
+            At Lumina, we roast single-origin harvests in small 12kg batches every Tuesday and laminate organic stone-milled croissants each morning before dawn.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Seasonal Menu</a>
+            <button type="button" class="btn btn-secondary" data-open-reserve>Reserve a Tasting Table</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">92.4</div>
+              <div class="metric-lbl">Avg. SCA Cupping Score</div>
+            </div>
+            <div>
+              <div class="metric-val">48 hrs</div>
+              <div class="metric-lbl">Cold-Fermented Dough</div>
+            </div>
+            <div>
+              <div class="metric-val">06:30</div>
+              <div class="metric-lbl">First Oven Pull Daily</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="hero-photo-frame">
+            <img src="../../assets/lumina-cafe/cafe-hero.jpg" alt="Fresh latte art in a dark ceramic cup alongside a golden flaky croissant and cookie on a rustic cafe table" />
+            <div class="hero-origin-pill">
+              <span class="pill-kicker">Today's Pour-Over</span>
+              <span class="pill-val">Gedeb Worka · Ethiopia</span>
+            </div>
+          </div>
+
+          <div class="hero-badge-float">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+              </svg>
+            </div>
+            <div>
+              <strong style="display:block;font-size:0.86rem;">Roasted 14 Hours Ago</strong>
+              <span style="font-size:0.76rem;color:#645046;">Batch #26-09 · Peak Bloom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single-Origin Roast Strip -->
+    <section class="roast-strip" id="roasts">
+      <div class="container roast-grid">
+        <div class="roast-item">
+          <div>
+            <div class="roast-origin">Ethiopia · Yirgacheffe Worka</div>
+            <div class="roast-notes">Bergamot blossom, white peach, wild honey</div>
+            <div class="roast-meta">Washed · 2,150 MASL · Light Roast</div>
+          </div>
+        </div>
+        <div class="roast-item">
+          <div>
+            <div class="roast-origin">Colombia · Huila Pink Bourbon</div>
+            <div class="roast-notes">Blood orange, panela sugar, silky cacao</div>
+            <div class="roast-meta">Honey Process · 1,850 MASL · Medium-Light</div>
+          </div>
+        </div>
+        <div class="roast-item">
+          <div>
+            <div class="roast-origin">Guatemala · Antigua Bella Vista</div>
+            <div class="roast-notes">Roasted almond, brown butter, dark fig</div>
+            <div class="roast-meta">Natural · 1,680 MASL · Espresso Roast</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Seasonal Kitchen &amp; Espresso Bar</span>
+            <h2 class="section-title">Crafted to pair with every cup</h2>
+          </div>
+          <p class="section-sub">
+            Filter by bar category or highlight plant-based selections. Everything is prepared to order using local dairy, house-made oat milk, and heirloom grains.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Menu Categories">
+            <button class="filter-tab active" id="tab-all" role="tab" type="button" data-category="all" aria-selected="true" aria-controls="menuGrid" tabindex="0">All Offerings</button>
+            <button class="filter-tab" id="tab-espresso" role="tab" type="button" data-category="espresso" aria-selected="false" aria-controls="menuGrid" tabindex="-1">Espresso &amp; Filter</button>
+            <button class="filter-tab" id="tab-signature" role="tab" type="button" data-category="signature" aria-selected="false" aria-controls="menuGrid" tabindex="-1">Signature &amp; Iced</button>
+            <button class="filter-tab" id="tab-bakery" role="tab" type="button" data-category="bakery" aria-selected="false" aria-controls="menuGrid" tabindex="-1">Artisan Bakery</button>
+            <button class="filter-tab" id="tab-plates" role="tab" type="button" data-category="plates" aria-selected="false" aria-controls="menuGrid" tabindex="-1">Morning Plates</button>
+          </div>
+
+          <button class="dietary-toggle" type="button" id="veganFilterBtn" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <span>Plant-Based Only</span>
+          </button>
+        </div>
+
+        <div id="menuLiveStatus" class="sr-only" aria-live="polite"></div>
+        <div class="menu-grid" id="menuGrid" role="tabpanel" aria-labelledby="tab-all"></div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="section section-alt" id="story">
+      <div class="container story-grid">
+        <div class="story-art-box">
+          <div class="story-photo-wrap">
+            <img src="../../assets/lumina-cafe/cafe-roastery.jpg" alt="Commercial golden coffee roasting drum inside the Lumina Roastery facility" />
+          </div>
+          <div class="story-caption">ROASTERY · 742 ALDER ST</div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Our Craft &amp; Story</span>
+          <h2 class="section-title">Slow mornings built on direct farm partnerships</h2>
+          <p style="margin-top:16px;color:var(--ink-muted);">
+            Founded in 2019 by head roaster Clara Vance and pastry chef Mateo Lin, Lumina began as a six-seat espresso counter tucked inside a sunlit timber warehouse. Today, every green bean is sourced through multi-year farm contracts at above-fair-trade prices.
+          </p>
+          <blockquote class="story-quote">
+            “Great coffee shouldn't feel rushed or intimidating. We roast to let the terroir whisper, and bake so the whole block wakes up smiling.”
+          </blockquote>
+          <div class="pillars">
+            <div class="pillar-box">
+              <h4>Direct Origin</h4>
+              <p>94% of harvests sourced directly from family-run micro-lots.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Heirloom Grains</h4>
+              <p>Organic stone-milled flour fermented 48 hours for crisp layers.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Zero Waste Bar</h4>
+              <p>Compostable grounds donated daily to neighborhood urban gardens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Hours -->
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Visit The Roastery</span>
+            <h2 class="section-title">Pull up a chair in the Arts District</h2>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-reserve>Book a Table or Tasting</button>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-card">
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:18px;">Opening Hours</h3>
+              <ul class="hours-list">
+                <li><span>Monday – Thursday</span><span>06:30 AM – 06:00 PM</span></li>
+                <li><span>Friday</span><span>06:30 AM – 08:00 PM</span></li>
+                <li><span>Saturday</span><span>07:00 AM – 08:00 PM</span></li>
+                <li><span>Sunday (Cupping Flight at 10am)</span><span>07:30 AM – 05:00 PM</span></li>
+              </ul>
+            </div>
+
+            <div class="visit-meta-grid">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-caramel-text);text-transform:uppercase;">Address</div>
+                <strong style="display:block;margin-top:4px;">742 Alder Street</strong>
+                <span style="font-size:0.9rem;color:var(--ink-muted);">Arts District, Portland OR</span>
+              </div>
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-caramel-text);text-transform:uppercase;">Concierge</div>
+                <strong style="display:block;margin-top:4px;">(503) 555-0194</strong>
+                <span style="font-size:0.9rem;color:var(--ink-muted);">hello@luminaroasters.co</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.12em;color:#E2A36B;text-transform:uppercase;">District Guide</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin-top:6px;">Sunlit Courtyard &amp; Roastery Bar</h3>
+              <p style="font-size:0.9rem;color:#D2C0B2;margin-top:6px;">Bike racks out front, heated olive-tree patio, and high-speed fiber Wi-Fi until 3 PM.</p>
+            </div>
+
+            <svg viewBox="0 0 420 200" width="100%" role="img" aria-label="Stylized neighborhood map pinpointing Lumina Roasters on Alder Street">
+              <rect width="420" height="200" rx="16" fill="#231712"/>
+              <path d="M0 55 L420 55 M0 125 L420 125 M110 0 L110 200 M275 0 L275 200" stroke="#3B2920" stroke-width="10"/>
+              <path d="M0 55 L420 55 M0 125 L420 125" stroke="#533B2E" stroke-width="2" stroke-dasharray="6 6"/>
+              <rect x="130" y="72" width="125" height="36" rx="8" fill="#2D4233" opacity="0.75"/>
+              <text x="192" y="94" text-anchor="middle" fill="#A9CBB2" font-family="sans-serif" font-size="11">Alder Pocket Park</text>
+              <text x="342" y="48" fill="#9E897C" font-family="monospace" font-size="10">NW EVERETT</text>
+              <text x="342" y="118" fill="#E2A36B" font-family="monospace" font-size="10">ALDER ST</text>
+              <!-- Pin -->
+              <circle cx="275" cy="125" r="22" fill="#C07434" fill-opacity="0.24"/>
+              <circle cx="275" cy="125" r="9" fill="#C07434" stroke="#FFF8F0" stroke-width="2.5"/>
+              <rect x="214" y="146" width="122" height="28" rx="14" fill="#FFF8F0"/>
+              <text x="275" y="164" text-anchor="middle" fill="#1E1410" font-family="sans-serif" font-size="11" font-weight="700">Lumina Flagship</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:#FFF8F0;">LUMINA</div>
+          <p style="margin-top:10px;max-width:340px;font-size:0.9rem;line-height:1.6;">
+            Specialty coffee micro-roastery and morning sourdough bakery crafting intentional daily rituals.
+          </p>
+        </div>
+
+        <div>
+          <strong style="color:#FFF8F0;font-size:0.92rem;">Explore</strong>
+          <ul style="list-style:none;margin-top:12px;display:grid;gap:8px;font-size:0.9rem;">
+            <li><a href="#menu">Seasonal Menu</a></li>
+            <li><a href="#roasts">Current Micro-Lots</a></li>
+            <li><a href="#story">Roasting Philosophy</a></li>
+            <li><a href="#visit">Hours &amp; Location</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color:#FFF8F0;font-size:0.92rem;">First Dibs on Micro-Lots</strong>
+          <p style="font-size:0.86rem;margin-top:8px;">Monthly roast drops &amp; tasting invites—never spam.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="you@domain.com" required aria-label="Email address" />
+            <button type="submit" class="btn btn-sm" style="background:var(--accent-caramel);color:#FFF;">Join</button>
+          </form>
+          <div id="newsletterMsg" role="status" aria-live="polite" style="font-size:0.82rem;color:#A9CBB2;margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Lumina Artisan Roasters &amp; Bakery. All rights reserved.</span>
+        <span>Sample experience crafted by <a href="../../index.html" style="color:#E2A36B;text-decoration:underline;">Vexa Studio</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close reservation dialog">&times;</button>
+
+      <div id="reserveFormWrap">
+        <span class="eyebrow">Table &amp; Tasting Reservations</span>
+        <h2 id="reserveTitle" style="font-family:var(--font-serif);font-size:1.75rem;">Reserve Your Morning Table</h2>
+        <p style="font-size:0.92rem;color:var(--ink-muted);margin-top:6px;">
+          Book a cozy booth, patio seat, or guided 3-origin pour-over flight at the brew bar.
+        </p>
+
+        <form id="reserveForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="resName">Full Name *</label>
+              <input class="form-control" id="resName" type="text" placeholder="Maya Alvarez" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="resEmail">Email or Phone *</label>
+              <input class="form-control" id="resEmail" type="text" placeholder="maya@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Party Size</label>
+              <select class="form-control" id="resGuests">
+                <option value="2 Guests">2 Guests</option>
+                <option value="1 Guest (Brew Bar)">1 Guest (Brew Bar)</option>
+                <option value="3–4 Guests">3–4 Guests</option>
+                <option value="5–6 Guests">5–6 Guests</option>
+                <option value="Tasting Flight (2–4)">Cupping Tasting Flight (2–4)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resSeating">Seating Area</label>
+              <select class="form-control" id="resSeating">
+                <option value="Sunlit Window Booth">Sunlit Window Booth</option>
+                <option value="Heated Olive Patio">Heated Olive Patio</option>
+                <option value="Pour-Over Tasting Bar">Pour-Over Tasting Bar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resDate">Preferred Date *</label>
+              <input class="form-control" id="resDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <span class="form-label" id="timeSlotLabel">Time Slot *</span>
+              <div class="time-chips" id="timeChips" role="group" aria-labelledby="timeSlotLabel">
+                <button type="button" class="time-chip selected" data-time="08:30 AM" aria-pressed="true">08:30 AM</button>
+                <button type="button" class="time-chip" data-time="10:00 AM" aria-pressed="false">10:00 AM</button>
+                <button type="button" class="time-chip" data-time="12:30 PM" aria-pressed="false">12:30 PM</button>
+                <button type="button" class="time-chip" data-time="03:00 PM" aria-pressed="false">03:00 PM</button>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label for="resNotes">Dietary Notes or Special Request</label>
+              <input class="form-control" id="resNotes" type="text" placeholder="Oat milk preference, high chair, celebration..." />
+            </div>
+          </div>
+
+          <div class="form-error" id="reserveError" role="alert" aria-live="assertive">Please enter your name, contact info, and preferred date.</div>
+
+          <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Confirm Reservation</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="reserveSuccessWrap" class="res-confirmed" style="display:none;">
+        <div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--accent-sage-soft);color:var(--accent-sage);display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 style="font-family:var(--font-serif);font-size:1.6rem;">Your Table Is Reserved</h3>
+        <p style="font-size:0.92rem;color:var(--ink-muted);margin-top:6px;">
+          We look forward to pouring for you at Lumina.
+        </p>
+        <div class="res-ticket" id="resSummary"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="resetReserveBtn">Make Another Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MENU_ITEMS = [
+        {
+          id: 1,
+          category: "espresso",
+          name: "Single-Origin Pour Over (Chemex)",
+          price: "$6.50",
+          desc: "Chemex-brewed 260ml Ethiopia Gedeb Worka with bright jasmine aroma and clean stone-fruit finish.",
+          tags: ["Light Roast", "Vegan"],
+          vegan: true,
+          special: false,
+          icon: "pourover",
+          img: "../../assets/lumina-cafe/menu-pourover.jpg",
+          alt: "Glass Chemex pour-over coffee carafe with wooden collar and paper filter beside a matte black gooseneck kettle"
+        },
+        {
+          id: 2,
+          category: "espresso",
+          name: "Velvet Oat Cortado",
+          price: "$5.25",
+          desc: "Double ristretto of Antigua Bella Vista paired with micro-steamed organic oat milk.",
+          tags: ["Barista Classic", "Vegan"],
+          vegan: true,
+          special: false,
+          icon: "cup",
+          img: "../../assets/lumina-cafe/menu-cortado.jpg",
+          alt: "Overhead view of rosetta latte art in a minimalist black ceramic cup and saucer on a warm wooden table"
+        },
+        {
+          id: 3,
+          category: "espresso",
+          name: "Double Espresso & Sparkling Tonic",
+          price: "$5.00",
+          desc: "Pulled at 9 bars over chilled tonic water and ice, topped with dense crema and a dried orange wheel.",
+          tags: ["House Blend", "Vegan"],
+          vegan: true,
+          special: false,
+          icon: "cup",
+          img: "../../assets/lumina-cafe/menu-espresso-tonic.jpg",
+          alt: "Chilled iced espresso tonic with effervescent golden crema foam and a dried orange slice garnish"
+        },
+        {
+          id: 4,
+          category: "signature",
+          name: "Cardamom Brown Sugar Shakerato",
+          price: "$6.75",
+          desc: "Fresh espresso shaken vigorously over ice with toasted green cardamom pods and velvety oat cream foam.",
+          tags: ["Seasonal Special", "Vegan"],
+          vegan: true,
+          special: true,
+          icon: "iced",
+          img: "../../assets/lumina-cafe/menu-shakerato.jpg",
+          alt: "Layered iced shaken espresso topped with thick velvety foam in a fluted glass on a wooden tray"
+        },
+        {
+          id: 5,
+          category: "signature",
+          name: "Ceremonial Uji Matcha Cloud",
+          price: "$6.95",
+          desc: "First-harvest Kyoto green tea whisked over cold milk and ice for a silky, balanced finish.",
+          tags: ["Antioxidant", "Signature"],
+          vegan: false,
+          special: true,
+          icon: "iced",
+          img: "../../assets/lumina-cafe/menu-matcha.jpg",
+          alt: "Iced ceremonial matcha green tea latte blended with cold milk and ice in a fluted glass with a dark straw"
+        },
+        {
+          id: 6,
+          category: "signature",
+          name: "Smoked Maple Cold Brew",
+          price: "$6.25",
+          desc: "18-hour cold-steeped Colombia Huila layered with Vermont amber maple and a float of chilled oat cream.",
+          tags: ["18h Steep", "Vegan"],
+          vegan: true,
+          special: false,
+          icon: "iced",
+          img: "../../assets/lumina-cafe/menu-coldbrew.jpg",
+          alt: "Glass mug of amber cold brew coffee over ice topped with a swirl of cream on a wooden table"
+        },
+        {
+          id: 7,
+          category: "bakery",
+          name: "Cultured Butter Croissant",
+          price: "$4.95",
+          desc: "27 crisp honeycomb layers baked golden with Normandy-style cultured butter and flaky sea salt.",
+          tags: ["06:30 Pull", "House Favorite"],
+          vegan: false,
+          special: false,
+          icon: "pastry",
+          img: "../../assets/lumina-cafe/menu-croissant.jpg",
+          alt: "Close-up of glossy golden flaky butter croissants revealing airy honeycomb interior crumb"
+        },
+        {
+          id: 8,
+          category: "bakery",
+          name: "Spiced Cinnamon & Star Anise Morning Bun",
+          price: "$5.75",
+          desc: "Warm brioche bun baked with aromatic cinnamon and star anise, finished with vanilla and dark cacao drizzle.",
+          tags: ["Seasonal Special"],
+          vegan: false,
+          special: true,
+          icon: "pastry",
+          img: "../../assets/lumina-cafe/menu-morning-bun.jpg",
+          alt: "Glazed spiced morning bun drizzled with vanilla and dark chocolate icing beside cinnamon sticks and star anise on a vintage porcelain plate"
+        },
+        {
+          id: 9,
+          category: "bakery",
+          name: "Cacao & Walnut Banana Loaf",
+          price: "$5.25",
+          desc: "Two thick plant-based slices of tender banana walnut loaf studded with dark cacao chunks and olive oil.",
+          tags: ["Vegan", "Stone Milled"],
+          vegan: true,
+          special: false,
+          icon: "pastry",
+          img: "../../assets/lumina-cafe/menu-fig-loaf.jpg",
+          alt: "Two thick slices of rustic banana walnut loaf studded with dark cacao chunks on a square white ceramic plate"
+        },
+        {
+          id: 10,
+          category: "plates",
+          name: "Avocado & Beet Hummus Tartine",
+          price: "$13.50",
+          desc: "Two slices of country sourdough with vibrant beet-herb spread, fanned avocado, golden cherry tomatoes, and arugula.",
+          tags: ["Vegan", "Sourdough"],
+          vegan: true,
+          special: false,
+          icon: "plate",
+          img: "../../assets/lumina-cafe/menu-avocado-tartine.jpg",
+          alt: "Two slices of vegan sourdough tartine with vibrant magenta beet spread, fanned avocado, golden cherry tomatoes, and arugula on a dark stoneware plate"
+        },
+        {
+          id: 11,
+          category: "plates",
+          name: "Soft-Poached Egg & Avocado Toast",
+          price: "$14.50",
+          desc: "Pasture-raised soft-poached egg dusted with Calabrian chili flakes over fanned avocado and charred artisan sourdough.",
+          tags: ["All-Day Brunch"],
+          vegan: false,
+          special: false,
+          icon: "plate",
+          img: "../../assets/lumina-cafe/menu-egg-toast.jpg",
+          alt: "Soft-poached egg with runny golden yolk dusted with chili flakes over sliced avocado on charred sourdough toast"
+        },
+        {
+          id: 12,
+          category: "plates",
+          name: "Fresh Berry & Toasted Granola Bowl",
+          price: "$12.00",
+          desc: "Creamy coconut yogurt topped with toasted oat and seed granola, sliced fresh strawberries, and ripe blueberries.",
+          tags: ["Vegan", "Gluten-Friendly"],
+          vegan: true,
+          special: true,
+          icon: "plate",
+          img: "../../assets/lumina-cafe/menu-granola-bowl.jpg",
+          alt: "Matte black-and-white stoneware bowl of creamy coconut yogurt topped with toasted granola, sliced strawberries, and blueberries on a wooden tray"
+        }
+      ];
+
+      function getMenuIcon(type) {
+        const icons = {
+          pourover: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8C4F20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-5 8v7H10v-7L5 4z"/><path d="M8 21h8"/></svg>',
+          cup: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8C4F20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+          iced: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3D5A45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10l-1 14H8L7 6z"/><path d="M5 6h14"/><path d="M14 2l-2 4"/></svg>',
+          pastry: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A86025" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 3.5-7 8-7s8 3 8 7c-2 2-5 2-8 2s-6 0-8-2z"/><path d="M9 8.5v8M15 8.5v8"/></svg>',
+          plate: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3D5A45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>'
+        };
+        return icons[type] || icons.cup;
+      }
+
+      let activeCategory = "all";
+      let veganOnly = false;
+      const menuGrid = document.getElementById("menuGrid");
+      const menuLiveStatus = document.getElementById("menuLiveStatus");
+      const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+      const veganBtn = document.getElementById("veganFilterBtn");
+
+      // Keep sticky header offset synced to live Vexa preview bar height
+      const previewBar = document.querySelector(".vexa-preview-bar");
+      function syncPreviewBarHeight() {
+        if (!previewBar) return;
+        const h = Math.round(previewBar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty("--vexa-bar-h", h + "px");
+      }
+      syncPreviewBarHeight();
+      window.addEventListener("resize", syncPreviewBarHeight);
+      if (typeof ResizeObserver !== "undefined" && previewBar) {
+        new ResizeObserver(syncPreviewBarHeight).observe(previewBar);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch]));
+      }
+
+      function renderMenu(announce) {
+        const filtered = MENU_ITEMS.filter((item) => {
+          const catMatch = activeCategory === "all" || item.category === activeCategory;
+          const veganMatch = !veganOnly || item.vegan;
+          return catMatch && veganMatch;
+        });
+
+        if (announce && menuLiveStatus) {
+          const activeTab = filterTabs.find((b) => b.classList.contains("active"));
+          const label = activeTab ? activeTab.textContent.trim() : "menu";
+          menuLiveStatus.textContent = "Showing " + filtered.length + " " + (filtered.length === 1 ? "item" : "items") + " in " + label + (veganOnly ? " (plant-based only)" : "") + ".";
+        }
+
+        if (!filtered.length) {
+          menuGrid.innerHTML = '<div class="menu-empty">No dishes match this filter combination. Try switching categories to explore the full kitchen menu.</div>';
+          return;
+        }
+
+        menuGrid.innerHTML = filtered.map((item) => {
+          const tagsHtml = item.tags.map((tag) => {
+            const cls = tag.toLowerCase().includes("vegan") ? "vegan" : (item.special ? "special" : "");
+            return '<span class="menu-tag ' + cls + '">' + tag + '</span>';
+          }).join("");
+
+          return (
+            '<article class="menu-card">' +
+              '<div class="menu-photo">' +
+                '<img src="' + item.img + '" alt="' + item.alt + '" />' +
+              '</div>' +
+              '<div class="menu-card-body">' +
+                '<div>' +
+                  '<div class="menu-card-top">' +
+                    '<div style="display:flex;align-items:flex-start;gap:10px;">' +
+                      '<div class="menu-icon-wrap" aria-hidden="true">' + getMenuIcon(item.icon) + '</div>' +
+                      '<h3 class="menu-title" style="margin:0;">' + item.name + '</h3>' +
+                    '</div>' +
+                    '<div class="menu-price">' + item.price + '</div>' +
+                  '</div>' +
+                  '<p class="menu-desc" style="margin-top:10px;">' + item.desc + '</p>' +
+                '</div>' +
+                '<div class="menu-footer">' +
+                  '<div class="tag-row">' + tagsHtml + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function activateTab(btn, shouldFocus) {
+        filterTabs.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+          b.setAttribute("tabindex", isActive ? "0" : "-1");
+        });
+        menuGrid.setAttribute("aria-labelledby", btn.id);
+        activeCategory = btn.getAttribute("data-category");
+        if (shouldFocus) btn.focus();
+        renderMenu(true);
+      }
+
+      filterTabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn, false));
+        btn.addEventListener("keydown", (e) => {
+          let nextIdx = -1;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % filterTabs.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + filterTabs.length) % filterTabs.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = filterTabs.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            activateTab(filterTabs[nextIdx], true);
+          }
+        });
+      });
+
+      veganBtn.addEventListener("click", () => {
+        veganOnly = !veganOnly;
+        veganBtn.classList.toggle("active", veganOnly);
+        veganBtn.setAttribute("aria-pressed", String(veganOnly));
+        renderMenu(true);
+      });
+
+      renderMenu(false);
+
+      // Mobile drawer
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Reservation Modal
+      const reserveModal = document.getElementById("reserveModal");
+      const openBtns = document.querySelectorAll("[data-open-reserve]");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const cancelModalBtn = document.getElementById("cancelModalBtn");
+      const reserveForm = document.getElementById("reserveForm");
+      const reserveFormWrap = document.getElementById("reserveFormWrap");
+      const reserveSuccessWrap = document.getElementById("reserveSuccessWrap");
+      const reserveError = document.getElementById("reserveError");
+      const resName = document.getElementById("resName");
+      const resEmail = document.getElementById("resEmail");
+      const resDate = document.getElementById("resDate");
+      const timeChips = Array.from(document.querySelectorAll("#timeChips .time-chip"));
+      const requiredFields = [resName, resEmail, resDate];
+      let selectedTime = "08:30 AM";
+      let lastFocusedTrigger = null;
+
+      function formatLocalDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      const todayStr = formatLocalDate(new Date());
+      const tomorrowStr = formatLocalDate(new Date(Date.now() + 86400000));
+      resDate.min = todayStr;
+      resDate.value = tomorrowStr;
+
+      function setSelectedTime(val) {
+        selectedTime = val;
+        timeChips.forEach((c) => {
+          const isSel = c.getAttribute("data-time") === val;
+          c.classList.toggle("selected", isSel);
+          c.setAttribute("aria-pressed", String(isSel));
+        });
+      }
+
+      timeChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          setSelectedTime(chip.getAttribute("data-time"));
+        });
+      });
+
+      function clearValidationState() {
+        reserveError.style.display = "none";
+        requiredFields.forEach((field) => field.removeAttribute("aria-invalid"));
+      }
+
+      requiredFields.forEach((field) => {
+        field.addEventListener("input", () => {
+          field.removeAttribute("aria-invalid");
+          if (requiredFields.every((f) => f.value.trim())) {
+            reserveError.style.display = "none";
+          }
+        });
+      });
+
+      function getFocusableInModal() {
+        return Array.from(
+          reserveModal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]')
+        ).filter((el) => el.offsetParent !== null);
+      }
+
+      function openModal(e) {
+        lastFocusedTrigger = (e && e.currentTarget) || document.activeElement;
+        reserveModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        const initialFocus = reserveSuccessWrap.style.display === "block"
+          ? document.getElementById("resetReserveBtn")
+          : resName;
+        if (initialFocus) initialFocus.focus();
+      }
+
+      function closeModal() {
+        reserveModal.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+          lastFocusedTrigger.focus();
+        }
+        lastFocusedTrigger = null;
+      }
+
+      openBtns.forEach((b) => b.addEventListener("click", openModal));
+      closeModalBtn.addEventListener("click", closeModal);
+      cancelModalBtn.addEventListener("click", closeModal);
+      reserveModal.addEventListener("click", (e) => {
+        if (e.target === reserveModal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (reserveModal.classList.contains("open")) {
+            closeModal();
+            return;
+          }
+          if (mobileDrawer.classList.contains("open")) {
+            mobileDrawer.classList.remove("open");
+            mobileBtn.setAttribute("aria-expanded", "false");
+            mobileBtn.focus();
+          }
+        }
+        if (e.key === "Tab" && reserveModal.classList.contains("open")) {
+          const focusable = getFocusableInModal();
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      reserveForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearValidationState();
+        const name = resName.value.trim();
+        const contact = resEmail.value.trim();
+        const dateVal = resDate.value;
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+        const digitCount = (contact.match(/\d/g) || []).length;
+        const isPhone = /^[+()\-.\s\d]+$/.test(contact) && digitCount >= 7;
+        const validContact = isEmail || isPhone;
+        let firstInvalid = null;
+        let errMsg = "Please enter your name, contact info, and a valid preferred date.";
+        if (!name) {
+          resName.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || resName;
+        }
+        if (!contact || !validContact) {
+          resEmail.setAttribute("aria-invalid", "true");
+          if (name && contact && !validContact) {
+            errMsg = "Please enter a valid email address or phone number (at least 7 digits).";
+          }
+          firstInvalid = firstInvalid || resEmail;
+        }
+        if (!dateVal || dateVal < todayStr) {
+          resDate.setAttribute("aria-invalid", "true");
+          if (name && validContact) {
+            errMsg = "Please choose today or a future date for your reservation.";
+          }
+          firstInvalid = firstInvalid || resDate;
+        }
+        if (firstInvalid) {
+          reserveError.textContent = errMsg;
+          reserveError.style.display = "block";
+          firstInvalid.focus();
+          return;
+        }
+
+        const code = "LUM-" + Math.floor(100 + Math.random() * 900);
+        const guests = document.getElementById("resGuests").value;
+        const seating = document.getElementById("resSeating").value;
+        const notes = document.getElementById("resNotes").value.trim() || "None";
+
+        const summaryEl = document.getElementById("resSummary");
+        summaryEl.innerHTML =
+          '<div><strong>Confirmation Code:</strong> <span style="font-family:monospace;color:#9A5519;">' + code + '</span></div>' +
+          '<div><strong>Guest:</strong> ' + escapeHtml(name) + ' (' + escapeHtml(guests) + ')</div>' +
+          '<div><strong>Date &amp; Time:</strong> ' + escapeHtml(dateVal) + ' at ' + escapeHtml(selectedTime) + '</div>' +
+          '<div><strong>Seating:</strong> ' + escapeHtml(seating) + '</div>' +
+          '<div><strong>Notes:</strong> ' + escapeHtml(notes) + '</div>';
+
+        reserveFormWrap.style.display = "none";
+        reserveSuccessWrap.style.display = "block";
+        document.getElementById("resetReserveBtn").focus();
+      });
+
+      document.getElementById("resetReserveBtn").addEventListener("click", () => {
+        reserveForm.reset();
+        clearValidationState();
+        resDate.min = todayStr;
+        resDate.value = tomorrowStr;
+        setSelectedTime("08:30 AM");
+        reserveSuccessWrap.style.display = "none";
+        reserveFormWrap.style.display = "block";
+        resName.focus();
+      });
+
+      // Newsletter feedback
+      document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("newsletterEmail");
+        const msg = document.getElementById("newsletterMsg");
+        if (!emailInput.value.trim()) return;
+        msg.textContent = "Welcome to the roast club! Check your inbox for 15% off your first bag.";
+        emailInput.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

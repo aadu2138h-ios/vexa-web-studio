@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexa Admin — Studio Operations &amp; Control Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 9.5L16 23L23 9.5' stroke='%234F46E5' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='9.5' r='2' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+  <!-- Offline File-Protocol Banner -->
+  <div id="offline-banner" class="adm-offline-banner hidden" role="status">
+    <span class="adm-offline-dot" aria-hidden="true"></span>
+    <span>Offline Preview Mode — start <code>server.py</code> for SQLite database persistence</span>
+  </div>
+
+  <!-- Auth Loading Overlay -->
+  <div id="auth-loading" class="adm-auth-loading">
+    <div class="adm-spinner" aria-hidden="true"></div>
+    <p>Connecting to Vexa Studio...</p>
+  </div>
+
+  <!-- =========================================================
+       LOGIN VIEW
+       ========================================================= -->
+  <div id="login-view" class="adm-login-view hidden">
+    <header class="adm-login-topbar">
+      <a href="index.html" class="adm-brand-link">
+        <span class="adm-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 6.5L12 19L19 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="6.5" r="1.8" fill="#10B981"/>
+          </svg>
+        </span>
+        <span class="adm-brand-name">Vexa <span class="adm-brand-tag">Admin</span></span>
+      </a>
+      <a href="index.html" class="adm-btn adm-btn-ghost adm-btn-sm">
+        <span aria-hidden="true">&larr;</span> Back to Public Website
+      </a>
+    </header>
+
+    <main class="adm-login-main">
+      <div class="adm-login-card">
+        <div class="adm-login-header">
+          <div class="adm-login-pill">Studio Owner Console</div>
+          <h1>Sign in to Vexa Admin</h1>
+          <p>Manage client orders, project income &amp; expenses, customer inquiries, live homepage samples, and reviews.</p>
+        </div>
+
+        <form id="login-form" class="adm-form" novalidate>
+          <div id="login-error" class="adm-alert adm-alert-error hidden" role="alert"></div>
+
+          <div class="adm-field">
+            <label for="login-email">Admin Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="admin@vexa.studio" required>
+          </div>
+
+          <div class="adm-field">
+            <label for="login-password">Password</label>
+            <div class="adm-password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" id="toggle-login-pwd" class="adm-pwd-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="adm-btn adm-btn-primary adm-btn-block">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="adm-demo-hint">
+          <div class="adm-demo-hint-text">
+            <strong>Default Owner Credentials</strong>
+            <span><code>admin@vexa.studio</code> &middot; <code>vexa2026</code></span>
+          </div>
+          <button type="button" id="btn-fill-demo" class="adm-btn adm-btn-outline adm-btn-sm">Quick Fill</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTICATED DASHBOARD SHELL
+       ========================================================= -->
+  <div id="dashboard-view" class="adm-shell hidden">
+    <div id="sidebar-backdrop" class="adm-sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="adm-sidebar" aria-label="Admin Navigation">
+      <div class="adm-sidebar-head">
+        <a href="index.html" class="adm-brand-link adm-brand-light">
+          <span class="adm-logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 6.5L12 19L19 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="6.5" r="1.8" fill="#10B981"/>
+            </svg>
+          </span>
+          <span class="adm-brand-name">Vexa <span class="adm-brand-tag">OS</span></span>
+        </a>
+        <button type="button" id="btn-close-sidebar" class="adm-icon-btn adm-mobile-only" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="adm-nav" id="sidebar-nav">
+        <button type="button" class="adm-nav-item active" data-tab="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Orders</span>
+          <span id="nav-badge-orders" class="adm-nav-badge hidden">0</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="income">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Income &amp; Ledger</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="contacts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Customer Contacts</span>
+          <span id="nav-badge-contacts" class="adm-nav-badge adm-badge-warn hidden">0</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="samples">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Homepage Samples</span>
+          <span id="nav-badge-samples" class="adm-nav-badge adm-badge-live">0/0</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="reviews">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Reviews</span>
+        </button>
+
+        <button type="button" class="adm-nav-item" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="adm-sidebar-foot">
+        <div class="adm-user-card">
+          <div class="adm-user-avatar" id="sidebar-avatar">A</div>
+          <div class="adm-user-info">
+            <span class="adm-user-role">Studio Admin</span>
+            <strong id="sidebar-admin-email">admin@vexa.studio</strong>
+          </div>
+        </div>
+
+        <div class="adm-sidebar-links">
+          <a href="index.html" class="adm-btn adm-btn-dark adm-btn-sm adm-btn-block">
+            <span aria-hidden="true">&larr;</span> Public Website
+          </a>
+          <button type="button" id="btn-logout" class="adm-btn adm-btn-danger-ghost adm-btn-sm adm-btn-block">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="adm-main">
+      <!-- Sticky Topbar -->
+      <header class="adm-topbar">
+        <div class="adm-topbar-left">
+          <button type="button" id="btn-mobile-menu" class="adm-icon-btn adm-mobile-only" aria-label="Open navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="topbar-title">Studio Overview</h1>
+            <p id="topbar-subtitle">Real-time revenue, active client builds, and studio operations.</p>
+          </div>
+        </div>
+
+        <div class="adm-topbar-actions">
+          <button type="button" id="btn-quick-sample" class="adm-btn adm-btn-outline adm-btn-sm">+ Add Sample</button>
+          <button type="button" id="btn-quick-tx" class="adm-btn adm-btn-outline adm-btn-sm">+ Transaction</button>
+          <button type="button" id="btn-refresh" class="adm-btn adm-btn-ghost adm-btn-sm" title="Refresh all studio data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Refresh</span>
+          </button>
+          <a href="index.html" target="_blank" rel="noopener" class="adm-btn adm-btn-primary adm-btn-sm">
+            Live Site <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="adm-content">
+
+        <!-- SECTION: OVERVIEW -->
+        <section id="tab-overview" class="adm-section active">
+          <div id="overview-kpis" class="adm-kpi-grid"></div>
+
+          <div class="adm-grid-2-1">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Monthly Income vs Expenses</h2>
+                  <p class="adm-muted">Cash collected vs studio operating expenses</p>
+                </div>
+                <div class="adm-chart-legend">
+                  <span class="adm-legend-item"><i class="adm-dot adm-dot-income"></i>Income</span>
+                  <span class="adm-legend-item"><i class="adm-dot adm-dot-expense"></i>Expenses</span>
+                </div>
+              </div>
+              <div id="overview-chart" class="adm-chart-box"></div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Order Pipeline</h2>
+                  <p class="adm-muted">Status &amp; receivables snapshot</p>
+                </div>
+              </div>
+              <div id="overview-pipeline" class="adm-pipeline-box"></div>
+            </div>
+          </div>
+
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Recent Orders</h2>
+                  <p class="adm-muted">Click any order to manage status or log payment</p>
+                </div>
+                <button type="button" class="adm-link-btn" data-jump-tab="orders">View all &rarr;</button>
+              </div>
+              <div id="overview-recent-orders" class="adm-mini-list"></div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Unread &amp; Active Contacts</h2>
+                  <p class="adm-muted">Respond quickly to prospective clients</p>
+                </div>
+                <button type="button" class="adm-link-btn" data-jump-tab="contacts">Open Inbox &rarr;</button>
+              </div>
+              <div id="overview-recent-contacts" class="adm-mini-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: ORDERS -->
+        <section id="tab-orders" class="adm-section">
+          <div class="adm-toolbar">
+            <div id="orders-status-pills" class="adm-filter-pills"></div>
+            <div class="adm-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="orders-search" type="search" placeholder="Search order code, customer, email, company...">
+            </div>
+          </div>
+
+          <div class="adm-card adm-table-card">
+            <div id="orders-table-wrap" class="adm-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: INCOME & LEDGER -->
+        <section id="tab-income" class="adm-section">
+          <div id="income-kpis" class="adm-kpi-grid adm-kpi-grid-4"></div>
+
+          <div class="adm-grid-2-1">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Monthly Cashflow</h2>
+                  <p class="adm-muted">Recorded ledger income &amp; expenses by month</p>
+                </div>
+                <div class="adm-chart-legend">
+                  <span class="adm-legend-item"><i class="adm-dot adm-dot-income"></i>Income</span>
+                  <span class="adm-legend-item"><i class="adm-dot adm-dot-expense"></i>Expenses</span>
+                </div>
+              </div>
+              <div id="income-chart" class="adm-chart-box"></div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Category Breakdown</h2>
+                  <p class="adm-muted">Top revenue sources &amp; expense lines</p>
+                </div>
+              </div>
+              <div id="income-categories" class="adm-cat-breakdown"></div>
+            </div>
+          </div>
+
+          <!-- Add Transaction Form -->
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <h2>Add Income or Expense Entry</h2>
+                <p class="adm-muted">Log client retainers, final settlements, software tools, or hosting bills</p>
+              </div>
+            </div>
+            <form id="tx-form" class="adm-tx-form">
+              <div class="adm-tx-type-switch" role="group" aria-label="Transaction type">
+                <button type="button" class="adm-seg-btn active" data-tx-type="income">+ Income</button>
+                <button type="button" class="adm-seg-btn" data-tx-type="expense">&minus; Expense</button>
+              </div>
+              <input type="hidden" id="tx-type" name="type" value="income">
+
+              <div class="adm-form-grid-4">
+                <div class="adm-field">
+                  <label for="tx-title">Title *</label>
+                  <input id="tx-title" name="title" type="text" placeholder="e.g. Acme Corp Website Deposit" required>
+                </div>
+                <div class="adm-field">
+                  <label for="tx-category">Category *</label>
+                  <input id="tx-category" name="category" type="text" list="tx-category-suggestions" placeholder="Website Build" required>
+                  <datalist id="tx-category-suggestions">
+                    <option value="Website Build"></option>
+                    <option value="Project Deposit"></option>
+                    <option value="Final Payment"></option>
+                    <option value="Maintenance &amp; Care"></option>
+                    <option value="Cloud Hosting"></option>
+                    <option value="Design Tools"></option>
+                    <option value="Domains &amp; SSL"></option>
+                    <option value="Marketing"></option>
+                  </datalist>
+                </div>
+                <div class="adm-field">
+                  <label for="tx-amount">Amount (USD) *</label>
+                  <input id="tx-amount" name="amount" type="number" step="0.01" min="0.01" placeholder="499.00" required>
+                </div>
+                <div class="adm-field">
+                  <label for="tx-date">Date *</label>
+                  <input id="tx-date" name="tx_date" type="date" required>
+                </div>
+              </div>
+
+              <div class="adm-form-grid-3">
+                <div class="adm-field">
+                  <label for="tx-method">Payment Method</label>
+                  <select id="tx-method" name="payment_method">
+                    <option value="Stripe">Stripe</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Card">Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Cash">Cash</option>
+                  </select>
+                </div>
+                <div class="adm-field">
+                  <label for="tx-customer">Customer / Vendor Name</label>
+                  <input id="tx-customer" name="customer_name" type="text" placeholder="Optional client or vendor">
+                </div>
+                <div class="adm-field">
+                  <label for="tx-notes">Notes</label>
+                  <input id="tx-notes" name="notes" type="text" placeholder="Invoice # or memo">
+                </div>
+              </div>
+
+              <div class="adm-form-actions">
+                <button type="submit" id="tx-submit-btn" class="adm-btn adm-btn-primary">Record Entry</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filterable Ledger -->
+          <div class="adm-card adm-table-card">
+            <div class="adm-ledger-toolbar">
+              <div class="adm-filter-pills" id="tx-type-pills">
+                <button type="button" class="adm-pill active" data-tx-filter="all">All</button>
+                <button type="button" class="adm-pill" data-tx-filter="income">Income</button>
+                <button type="button" class="adm-pill" data-tx-filter="expense">Expenses</button>
+              </div>
+              <div class="adm-ledger-controls">
+                <select id="tx-month-filter" class="adm-select-sm" aria-label="Filter by month">
+                  <option value="">All Months</option>
+                </select>
+                <div class="adm-search-box adm-search-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  <input id="tx-search" type="search" placeholder="Search ledger...">
+                </div>
+                <button type="button" id="btn-export-csv" class="adm-btn adm-btn-outline adm-btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Export CSV
+                </button>
+              </div>
+            </div>
+            <div id="tx-table-wrap" class="adm-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: CUSTOMER CONTACTS -->
+        <section id="tab-contacts" class="adm-section">
+          <div class="adm-toolbar">
+            <div id="contacts-status-pills" class="adm-filter-pills"></div>
+            <div class="adm-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="contacts-search" type="search" placeholder="Search sender name, email, subject, message...">
+            </div>
+          </div>
+
+          <div id="contacts-list-wrap" class="adm-contacts-grid"></div>
+        </section>
+
+        <!-- SECTION: HOMEPAGE SAMPLES MANAGER -->
+        <section id="tab-samples" class="adm-section">
+          <div id="samples-status-bar" class="adm-samples-banner">
+            <div class="adm-samples-banner-info">
+              <div class="adm-live-indicator">
+                <span class="adm-live-dot"></span>
+                <strong id="samples-live-summary">0 of 0 samples currently live on Homepage</strong>
+              </div>
+              <p>Toggle <strong>Show on Homepage</strong> to instantly publish or hide showcase cards on Vexa&rsquo;s homepage, adjust sort order, or add custom URLs for newly launched client websites.</p>
+            </div>
+            <div class="adm-samples-banner-actions">
+              <a href="index.html#samples" target="_blank" rel="noopener" class="adm-btn adm-btn-outline">
+                View Live Homepage <span aria-hidden="true">&#8599;</span>
+              </a>
+              <button type="button" id="btn-new-sample" class="adm-btn adm-btn-primary">
+                + Add Sample Website
+              </button>
+            </div>
+          </div>
+
+          <div id="samples-grid" class="adm-samples-grid"></div>
+        </section>
+
+        <!-- SECTION: REVIEWS MANAGER -->
+        <section id="tab-reviews" class="adm-section">
+          <div class="adm-toolbar">
+            <div id="reviews-filter-pills" class="adm-filter-pills">
+              <button type="button" class="adm-pill active" data-review-filter="all">All Reviews</button>
+              <button type="button" class="adm-pill" data-review-filter="visible">Visible on Site</button>
+              <button type="button" class="adm-pill" data-review-filter="hidden">Hidden</button>
+              <button type="button" class="adm-pill" data-review-filter="featured">Featured on Homepage</button>
+            </div>
+            <div id="reviews-summary-stat" class="adm-muted"></div>
+          </div>
+
+          <div id="reviews-list-wrap" class="adm-reviews-grid"></div>
+        </section>
+
+        <!-- SECTION: SETTINGS -->
+        <section id="tab-settings" class="adm-section">
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Change Admin Password</h2>
+                  <p class="adm-muted">Update the password used to sign in to Vexa Admin</p>
+                </div>
+              </div>
+              <form id="password-form" class="adm-form">
+                <div id="password-alert" class="adm-alert hidden" role="status"></div>
+                <div class="adm-field">
+                  <label for="pwd-current">Current Password *</label>
+                  <input id="pwd-current" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="adm-field">
+                  <label for="pwd-new">New Password *</label>
+                  <input id="pwd-new" type="password" minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters" required>
+                </div>
+                <div class="adm-field">
+                  <label for="pwd-confirm">Confirm New Password *</label>
+                  <input id="pwd-confirm" type="password" minlength="6" autocomplete="new-password" required>
+                </div>
+                <button type="submit" id="pwd-submit-btn" class="adm-btn adm-btn-primary">Update Password</button>
+              </form>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <h2>Studio Environment &amp; Access</h2>
+                  <p class="adm-muted">Current server connection and shortcuts</p>
+                </div>
+              </div>
+              <div class="adm-settings-info">
+                <div class="adm-info-row">
+                  <span>Signed-in Email</span>
+                  <strong id="settings-email">admin@vexa.studio</strong>
+                </div>
+                <div class="adm-info-row">
+                  <span>Persistence Mode</span>
+                  <strong id="settings-mode">SQLite Database (server.py)</strong>
+                </div>
+                <div class="adm-info-row">
+                  <span>Default Test Login</span>
+                  <code>admin@vexa.studio / vexa2026</code>
+                </div>
+                <div class="adm-settings-links">
+                  <a href="index.html" target="_blank" rel="noopener" class="adm-btn adm-btn-outline adm-btn-sm">Open Homepage &#8599;</a>
+                  <a href="order.html" target="_blank" rel="noopener" class="adm-btn adm-btn-outline adm-btn-sm">Open Order Page &#8599;</a>
+                  <a href="contact.html" target="_blank" rel="noopener" class="adm-btn adm-btn-outline adm-btn-sm">Open Contact Page &#8599;</a>
+                  <a href="reviews.html" target="_blank" rel="noopener" class="adm-btn adm-btn-outline adm-btn-sm">Open Reviews Page &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: MANAGE / VIEW ORDER
+       ========================================================= -->
+  <div id="order-modal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="adm-modal-backdrop" data-close-modal="order-modal"></div>
+    <div class="adm-modal-panel adm-modal-lg">
+      <div class="adm-modal-head">
+        <div>
+          <span id="order-modal-code" class="adm-code-pill">VX-1001</span>
+          <h2 id="order-modal-title">Manage Order</h2>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-modal="order-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="adm-modal-body">
+        <div class="adm-order-summary-strip" id="order-modal-customer-strip"></div>
+
+        <div class="adm-grid-2">
+          <!-- Left: Specs + Update Form -->
+          <div class="adm-stack">
+            <div class="adm-subcard">
+              <h3>Project Brief &amp; Selected Specs</h3>
+              <div id="order-modal-specs" class="adm-specs-list"></div>
+              <div class="adm-req-box">
+                <span class="adm-label-xs">Client Requirements</span>
+                <p id="order-modal-requirements"></p>
+              </div>
+            </div>
+
+            <form id="order-update-form" class="adm-subcard adm-form">
+              <h3>Order Status &amp; Pricing</h3>
+              <div class="adm-form-grid-2">
+                <div class="adm-field">
+                  <label for="om-status">Order Status</label>
+                  <select id="om-status" name="status">
+                    <option value="New">New</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Review">Review</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+                <div class="adm-field">
+                  <label for="om-agreed-price">Agreed Price (USD)</label>
+                  <input id="om-agreed-price" name="agreed_price" type="number" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="adm-field">
+                <label for="om-timeline">Delivery Timeline</label>
+                <input id="om-timeline" name="timeline" type="text" placeholder="e.g. 7 days / May 2026">
+              </div>
+              <div class="adm-field">
+                <label for="om-notes">Internal Admin Notes</label>
+                <textarea id="om-notes" name="admin_notes" rows="3" placeholder="Milestone progress, staging links, client feedback..."></textarea>
+              </div>
+              <div class="adm-row-between">
+                <button type="button" id="btn-delete-order" class="adm-btn adm-btn-danger-ghost adm-btn-sm">Delete Order</button>
+                <button type="submit" id="btn-save-order" class="adm-btn adm-btn-primary">Save Order Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Payment Recorder -->
+          <div class="adm-stack">
+            <div class="adm-subcard adm-payment-card">
+              <div class="adm-row-between">
+                <h3>Record Client Payment</h3>
+                <button type="button" id="btn-fill-balance" class="adm-link-btn">Fill Balance Due</button>
+              </div>
+
+              <div id="om-payment-meter" class="adm-pay-meter"></div>
+
+              <form id="order-payment-form" class="adm-form">
+                <div class="adm-form-grid-2">
+                  <div class="adm-field">
+                    <label for="op-amount">Payment Amount (USD) *</label>
+                    <input id="op-amount" name="amount" type="number" step="0.01" min="0.01" required>
+                  </div>
+                  <div class="adm-field">
+                    <label for="op-method">Method</label>
+                    <select id="op-method" name="payment_method">
+                      <option value="Stripe">Stripe</option>
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="PayPal">PayPal</option>
+                      <option value="Card">Card</option>
+                      <option value="UPI">UPI</option>
+                      <option value="Cash">Cash</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="adm-field">
+                  <label for="op-date">Payment Date</label>
+                  <input id="op-date" name="tx_date" type="date" required>
+                </div>
+                <div class="adm-field">
+                  <label for="op-notes">Payment Reference / Note</label>
+                  <input id="op-notes" name="notes" type="text" placeholder="e.g. 50% milestone deposit">
+                </div>
+                <button type="submit" id="btn-record-payment" class="adm-btn adm-btn-emerald adm-btn-block">
+                  Record Payment &amp; Log Income
+                </button>
+              </form>
+              <p class="adm-help-text">Recording a payment atomically updates this order&rsquo;s Paid Amount and adds an Income entry to the Studio Ledger.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL / DRAWER: RESPOND TO CUSTOMER CONTACT
+       ========================================================= -->
+  <div id="contact-modal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="adm-modal-backdrop" data-close-modal="contact-modal"></div>
+    <div class="adm-modal-panel adm-modal-md">
+      <div class="adm-modal-head">
+        <div>
+          <span id="cm-status-badge" class="adm-badge">Unread</span>
+          <h2 id="contact-modal-title">Customer Inquiry</h2>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-modal="contact-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="adm-modal-body">
+        <div id="cm-sender-meta" class="adm-contact-meta"></div>
+
+        <div class="adm-quick-contact-bar" id="cm-quick-actions"></div>
+
+        <div class="adm-subcard">
+          <span class="adm-label-xs">Subject</span>
+          <h3 id="cm-subject" class="adm-cm-subject"></h3>
+          <span class="adm-label-xs">Message</span>
+          <p id="cm-message" class="adm-cm-message"></p>
+        </div>
+
+        <form id="contact-update-form" class="adm-form">
+          <div class="adm-field">
+            <label for="cm-status">Conversation Status</label>
+            <select id="cm-status" name="status">
+              <option value="Unread">Unread</option>
+              <option value="In Conversation">In Conversation</option>
+              <option value="Replied">Replied</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label for="cm-reply">Draft Reply / Follow-up Note</label>
+            <textarea id="cm-reply" name="admin_reply" rows="5" placeholder="Write your reply here. Clicking 'Reply via Email' pre-fills your email client with this message!"></textarea>
+          </div>
+
+          <div class="adm-row-between adm-wrap-gap">
+            <button type="button" id="btn-delete-contact" class="adm-btn adm-btn-danger-ghost adm-btn-sm">Delete</button>
+            <div class="adm-row-gap">
+              <a id="cm-mailto-btn" href="#" class="adm-btn adm-btn-outline">Reply via Email &#8599;</a>
+              <button type="submit" id="btn-save-contact" class="adm-btn adm-btn-primary">Save Status &amp; Reply</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: ADD / EDIT SAMPLE WEBSITE
+       ========================================================= -->
+  <div id="sample-modal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+    <div class="adm-modal-backdrop" data-close-modal="sample-modal"></div>
+    <div class="adm-modal-panel adm-modal-lg">
+      <div class="adm-modal-head">
+        <div>
+          <span class="adm-code-pill">Homepage Showcase</span>
+          <h2 id="sample-modal-title">Add Sample Website</h2>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-modal="sample-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="sample-form" class="adm-modal-body adm-form">
+        <input type="hidden" id="sm-id">
+
+        <div class="adm-grid-2">
+          <div class="adm-stack">
+            <div class="adm-field">
+              <label for="sm-title">Website Title *</label>
+              <input id="sm-title" type="text" placeholder="e.g. Solaris Rooftop Lounge" required>
+            </div>
+
+            <div class="adm-form-grid-2">
+              <div class="adm-field">
+                <label for="sm-slug">URL Slug</label>
+                <input id="sm-slug" type="text" placeholder="solaris-lounge">
+              </div>
+              <div class="adm-field">
+                <label for="sm-category">Category *</label>
+                <input id="sm-category" type="text" list="sm-category-list" placeholder="Food &amp; Cafe" required>
+                <datalist id="sm-category-list">
+                  <option value="Food &amp; Cafe"></option>
+                  <option value="E-Commerce"></option>
+                  <option value="SaaS &amp; Tech"></option>
+                  <option value="Fitness &amp; Studio"></option>
+                  <option value="Real Estate"></option>
+                  <option value="Healthcare"></option>
+                  <option value="Portfolio"></option>
+                  <option value="Agency"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="adm-field">
+              <label for="sm-target-url">Target Redirect URL * <small>(where clicking the box redirects)</small></label>
+              <input id="sm-target-url" type="text" placeholder="samples/lumina-cafe/index.html or https://..." required>
+            </div>
+
+            <div class="adm-field">
+              <label for="sm-description">Description *</label>
+              <textarea id="sm-description" rows="3" placeholder="Concise pitch describing the design and key interactive features..." required></textarea>
+            </div>
+
+            <div class="adm-form-grid-3">
+              <div class="adm-field">
+                <label for="sm-price">Price Label</label>
+                <input id="sm-price" type="text" placeholder="From $799">
+              </div>
+              <div class="adm-field">
+                <label for="sm-turnaround">Turnaround</label>
+                <input id="sm-turnaround" type="text" placeholder="7 days">
+              </div>
+              <div class="adm-field">
+                <label for="sm-sort">Sort Order</label>
+                <input id="sm-sort" type="number" step="1" value="1">
+              </div>
+            </div>
+
+            <div class="adm-field">
+              <label for="sm-tags">Feature Tags <small>(comma-separated)</small></label>
+              <input id="sm-tags" type="text" placeholder="Booking, Dark UI, Mobile First">
+            </div>
+          </div>
+
+          <div class="adm-stack">
+            <div class="adm-field">
+              <label for="sm-theme">Preview Window Theme</label>
+              <select id="sm-theme">
+                <option value="espresso">Espresso (Warm Cafe / Bakery)</option>
+                <option value="noir-fashion">Noir Fashion (Editorial Storefront)</option>
+                <option value="indigo-saas">Indigo SaaS (Dark Cloud / AI)</option>
+                <option value="emerald-fit">Emerald Fit (Athletic / Studio)</option>
+                <option value="sand-estate">Sand Estate (Luxury Real Estate)</option>
+                <option value="teal-clinic">Teal Clinic (Medical / Wellness)</option>
+                <option value="custom">Custom Studio Gradient</option>
+              </select>
+            </div>
+
+            <div class="adm-field">
+              <label for="sm-image-url">Thumbnail Image URL <small>(optional — overrides theme preview)</small></label>
+              <div class="adm-row-gap">
+                <input id="sm-image-url" type="text" placeholder="https://... or upload image below">
+                <button type="button" id="btn-clear-sm-image" class="adm-btn adm-btn-ghost adm-btn-sm hidden">Clear</button>
+              </div>
+            </div>
+
+            <div class="adm-field">
+              <label for="sm-image-file">Or Upload Thumbnail Image</label>
+              <input id="sm-image-file" type="file" accept="image/*" class="adm-file-input">
+            </div>
+
+            <div class="adm-preview-box">
+              <span class="adm-label-xs">Live Card Preview</span>
+              <div id="sample-modal-preview"></div>
+            </div>
+
+            <label class="adm-checkbox-card">
+              <input id="sm-show-home" type="checkbox" checked>
+              <div>
+                <strong>Show on Homepage immediately</strong>
+                <span>Display this sample card in the clickable Showcase Grid on <code>index.html</code></span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="adm-modal-foot">
+          <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="sample-modal">Cancel</button>
+          <button type="submit" id="btn-save-sample" class="adm-btn adm-btn-primary">Save Sample Website</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: REUSABLE DELETE CONFIRMATION
+       ========================================================= -->
+  <div id="confirm-modal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="adm-modal-backdrop" data-close-modal="confirm-modal"></div>
+    <div class="adm-modal-panel adm-modal-sm">
+      <div class="adm-modal-head">
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+        <button type="button" class="adm-icon-btn" data-close-modal="confirm-modal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="adm-modal-body">
+        <p id="confirm-modal-msg" class="adm-confirm-msg"></p>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="confirm-modal">Cancel</button>
+        <button type="button" id="confirm-modal-ok" class="adm-btn adm-btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="adm-toast-container" class="adm-toast-container" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
